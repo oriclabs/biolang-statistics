@@ -1,0 +1,24 @@
+# 10. Samples, and how much they wobble
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch10-sampling.bl
+
+import "statdata" as data
+
+let waiting = col(data.load("faithful"), "waiting")
+println("population mean   " + str(mean(waiting)))
+println("population spread " + str(stdev(waiting)))
+
+set_seed(20260821)
+let one = sample(waiting, 30)
+println("one sample of 30, mean " + str(mean(one)))
+
+set_seed(20260821)
+let means = map(range(0, 2000), |i| mean(sample(waiting, 30)))
+println("mean of the 2000 sample means   " + str(mean(means)))
+println("spread of the 2000 sample means " + str(stdev(means)))
+
+println("predicted spread (sd / sqrt(n)) " + str(stdev(waiting) / sqrt(30)))

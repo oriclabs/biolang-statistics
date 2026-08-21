@@ -1,0 +1,44 @@
+# 13. Comparing groups
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch13-comparing-groups.bl
+
+import "statdata" as data
+
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+
+println("ctrl vs trt1 p " + str(round(ttest(pick("ctrl"), pick("trt1")).p_value, 5)))
+println("ctrl vs trt2 p " + str(round(ttest(pick("ctrl"), pick("trt2")).p_value, 5)))
+println("trt1 vs trt2 p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5)))
+
+let sprays = data.load("InsectSprays")
+let count = col(sprays, "count")
+let spray = col(sprays, "spray")
+for s in ["A", "C", "F"] {
+    let x = map(filter(zip(count, spray), |r| r[1] == s), |r| r[0])
+    println(s + " mean " + str(round(mean(x), 3)) + "  sd " + str(round(stdev(x), 3)))
+}
+
+let a = anova([pick("ctrl"), pick("trt1"), pick("trt2")])
+println("F     " + str(round(a.f_statistic, 4)))
+println("df    " + str(a.df_between) + ", " + str(a.df_within))
+println("p     " + str(round(a.p_value, 5)))
+println("eta2  " + str(round(a.eta_squared, 4)))
+
+let raw = [ttest(pick("ctrl"), pick("trt1")).p_value,
+           ttest(pick("ctrl"), pick("trt2")).p_value,
+           ttest(pick("trt1"), pick("trt2")).p_value]
+println("raw      " + str(map(raw, |p| round(p, 5))))
+println("after bh " + str(map(p_adjust(raw, "bh"), |p| round(p, 5))))
+
+set_seed(20260821)
+let perm = permutation_test(pick("ctrl"), pick("trt2"), "mean_diff")
+println("observed difference " + str(round(perm.observed_statistic, 4)))
+println("permutations        " + str(perm.n_permutations))
+println("p                   " + str(perm.p_value))

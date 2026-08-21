@@ -1,0 +1,32 @@
+# 3. Looking at data
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch03-looking-at-data.bl
+
+import "statdata" as data
+
+let faithful = data.load("faithful")
+let waiting = col(faithful, "waiting")
+
+println(mean(waiting))
+println(median(waiting))
+
+let svg = histogram(waiting, {
+    bins: 24,
+    title: "Waiting time between Old Faithful eruptions (272 eruptions)"
+})
+
+let s = summary(waiting)
+println("count  " + str(s.count))
+println("min    " + str(s.min))
+println("mean   " + str(s.mean))
+println("median " + str(s.median))
+println("max    " + str(s.max))
+println("sd     " + str(s.sd))
+
+histogram(waiting, {bins: 6})
+histogram(waiting, {bins: 24})
+histogram(waiting, {bins: 90})

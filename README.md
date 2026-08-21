@@ -8,16 +8,32 @@ measurements. Every number the book prints is produced by running the code
 beside it, and then checked again against R.
 
 ```
-book/           the book (mdbook)
+book/
+  book.toml         one mdbook; the whole site is this
+  src/
+    introduction.md landing page
+    tutorial/       the short hands-on path, 6 lessons
+    ch01..ch15.md   the book
+    data/           a page per dataset, generated from the CSVs
+    appendix-*.md   misconceptions, glossary, setup, validation
+  theme/            css, and the interactive-figure script
 packages/
-  statdata/     the datasets, as a BioLang package
+  statdata/         the datasets, as a BioLang package
+    datasets/       real CSVs, exported from R
+    PROVENANCE.md   where each one came from
+examples/           every chapter as a runnable .bl, generated
+                    (also the workbench workspace)
 figures/
-  generated/    scripts that draw the data figures
-  concept/      hand-drawn diagrams
-  out/          generated output, committed
-scripts/        build and check
-validation/     the same quantities in BioLang and in R
+  generated/        scripts that draw the data figures
+  out/              their output, committed
+scripts/            build and check
+validation/         the same quantities in BioLang and in R
+site/               build output, not committed
 ```
+
+Three things are generated and committed, so the book builds without R or a
+BioLang toolchain, and three `--check` modes prove they are current: the
+figures, the dataset pages, and the examples.
 
 ## Reading it
 
@@ -25,15 +41,22 @@ validation/     the same quantities in BioLang and in R
 mdbook build book && mdbook serve book
 ```
 
-The built site goes to `./site`, which is not committed.
+The built site goes to `./site`. It is self-contained and every internal link
+is relative, so it works served from a domain root or from a subdirectory of
+another site — see [PUBLISHING.md](PUBLISHING.md).
 
-## Running the examples
+## Running the code
 
-You need BioLang. From this repository's root:
+Every chapter's code is written out as a runnable file:
 
 ```bash
-bl run my-example.bl
+bl run examples/ch04-centre.bl
 ```
+
+Those are generated from the book, so they cannot drift from it. The `.bl.md`
+twins carry the prose as well, and the BioLang workbench opens a folder of
+`.bl`/`.bl.md` files directly — so pointing it at `examples/` gives you the
+whole book as a workspace.
 
 Examples begin `import "statdata" as data`, which resolves because the package
 sits in `packages/`. From elsewhere, point at the data:
@@ -47,12 +70,12 @@ export BIOLANG_STATDATA=$PWD/packages/statdata/datasets
 
 ## The checks
 
-Three, each covering something the others cannot:
-
 ```bash
-node scripts/check-examples.mjs      # the book prints what its code produces
-node scripts/compare-with-r.mjs      # the code agrees with R
-node scripts/build-figures.mjs --check   # figures match their scripts
+node scripts/check-examples.mjs             # the book prints what its code produces
+node scripts/compare-with-r.mjs             # the code agrees with R
+node scripts/build-figures.mjs --check      # figures match their scripts
+node scripts/build-data-pages.mjs --check   # dataset pages match the CSVs
+node scripts/build-examples.mjs --check     # examples match the chapters
 ```
 
 The first exists because a draft chapter once quoted a standard deviation that

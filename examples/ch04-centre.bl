@@ -1,0 +1,34 @@
+# 4. The centre
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch04-centre.bl
+
+import "statdata" as data
+
+let air = data.load("airquality")
+let ozone = filter(col(air, "Ozone"), |v| v != nil and v != "")
+
+println("n      " + str(len(ozone)))
+println("mean   " + str(mean(ozone)))
+println("median " + str(median(ozone)))
+println("max    " + str(max(ozone)))
+
+let speed = col(data.load("morley"), "Speed")
+println("mean   " + str(mean(speed)))
+println("median " + str(median(speed)))
+
+let typo = concat(slice(speed, 0, 99), [8520.0])
+println("mean with typo   " + str(mean(typo)))
+println("median with typo " + str(median(typo)))
+
+let sorted = sort(speed)
+let trimmed = slice(sorted, 10, 90)
+println("10% trimmed mean " + str(mean(trimmed)))
+
+let m = stats_means(ozone)
+println("arithmetic " + str(m.arithmetic_mean))
+println("geometric  " + str(m.geometric_mean))
+println("harmonic   " + str(m.harmonic_mean))

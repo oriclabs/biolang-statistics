@@ -1,7 +1,19 @@
 # Summary
 
-[Introduction](introduction.md)
+[Statistics, Plainly](introduction.md)
 [How to read this book](how-to-read.md)
+
+---
+
+# The short path
+
+- [Two hours, hands on](tutorial/index.md)
+  - [1. Load something and look at it](tutorial/t01-look.md)
+  - [2. The centre that lies](tutorial/t02-centre.md)
+  - [3. One bad keystroke](tutorial/t03-spread.md)
+  - [4. Your answer would have wobbled](tutorial/t04-uncertainty.md)
+  - [5. Ask for a p-value](tutorial/t05-pvalues.md)
+  - [6. Compare two groups properly](tutorial/t06-compare.md)
 
 ---
 
@@ -34,10 +46,29 @@
 
 ---
 
+# The data
+
+- [Every dataset](data/index.md)
+  - [airquality](data/airquality.md)
+  - [berkeley](data/berkeley.md)
+  - [chickwts](data/chickwts.md)
+  - [faithful](data/faithful.md)
+  - [haireye](data/haireye.md)
+  - [InsectSprays](data/InsectSprays.md)
+  - [iris](data/iris.md)
+  - [morley](data/morley.md)
+  - [mtcars](data/mtcars.md)
+  - [PlantGrowth](data/PlantGrowth.md)
+  - [sleep](data/sleep.md)
+  - [swiss](data/swiss.md)
+  - [titanic](data/titanic.md)
+  - [ToothGrowth](data/ToothGrowth.md)
+
+---
+
 # Reference
 
 - [Things people get wrong](appendix-misconceptions.md)
 - [Glossary](appendix-glossary.md)
-- [The datasets](appendix-datasets.md)
-- [Setup, and running the code](appendix-setup.md)
+- [Run the code yourself](appendix-setup.md)
 - [How the numbers were checked](appendix-validation.md)

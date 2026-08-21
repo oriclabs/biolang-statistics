@@ -1,0 +1,53 @@
+# 12. Tests and p-values
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch12-tests-and-p-values.bl
+
+import "statdata" as data
+
+let sleep = data.load("sleep")
+let extra = col(sleep, "extra")
+let drug1 = slice(extra, 0, 10)
+let drug2 = slice(extra, 10, 20)
+
+println("drug 1 mean " + str(mean(drug1)))
+println("drug 2 mean " + str(mean(drug2)))
+
+let wrong = ttest(drug1, drug2)
+println("t  " + str(round(wrong.statistic, 4)))
+println("df " + str(wrong.df))
+println("p  " + str(round(wrong.p_value, 5)))
+
+let right = ttest_paired(drug1, drug2)
+println("t  " + str(round(right.statistic, 4)))
+println("df " + str(right.df))
+println("p  " + str(round(right.p_value, 6)))
+
+let w = col(data.load("faithful"), "waiting")
+
+fn null_p() {
+    let forty = sample(w, 40)
+    ttest(slice(forty, 0, 20), slice(forty, 20, 40)).p_value
+}
+
+set_seed(20260821)
+let p_values = map(range(0, 2000), |i| null_p())
+println("tests run    " + str(len(p_values)))
+println("p below 0.05 " + str(len(filter(p_values, |p| p < 0.05))))
+println("p below 0.01 " + str(len(filter(p_values, |p| p < 0.01))))
+println("p below 0.50 " + str(len(filter(p_values, |p| p < 0.50))))
+
+set_seed(20260821)
+fn study() { len(filter(map(range(0, 20), |i| null_p()), |p| p < 0.05)) > 0 }
+let studies = map(range(0, 1000), |i| study())
+println("studies of 20 comparisons, nothing real " + str(len(studies)))
+println("studies with at least one 'significant' result " + str(len(filter(studies, |s| s))))
+
+set_seed(1)
+let one = map(range(0, 20), |i| null_p())
+println("smallest raw p       " + str(round(min(one), 5)))
+println("smallest after bh    " + str(round(min(p_adjust(one, "bh")), 4)))
+println("smallest after bonf  " + str(round(min(p_adjust(one, "bonferroni")), 4)))

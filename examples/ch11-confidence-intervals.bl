@@ -1,0 +1,56 @@
+# 11. Confidence intervals
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch11-confidence-intervals.bl
+
+import "statdata" as data
+
+let w = col(data.load("faithful"), "waiting")
+set_seed(20260821)
+let s = sample(w, 30)
+let t = ttest_one(s, 0.0)
+
+println("sample mean " + str(mean(s)))
+println("std error   " + str(t.standard_error))
+println("95% CI      " + str(round(t.confidence_lower, 3)) + " to " + str(round(t.confidence_upper, 3)))
+
+let truth = mean(w)
+fn covers(n) {
+    let interval = ttest_one(sample(w, n), 0.0)
+    interval.confidence_lower <= truth and truth <= interval.confidence_upper
+}
+
+set_seed(20260821)
+let hits = filter(map(range(0, 2000), |i| covers(30)), |c| c)
+println("intervals built      2000")
+println("containing the truth " + str(len(hits)))
+
+for n in [10, 30, 100] {
+    set_seed(99)
+    let interval = ttest_one(sample(w, n), 0.0)
+    println("n = " + str(n) + "  width " + str(round(interval.confidence_upper - interval.confidence_lower, 3)))
+}
+
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+
+for name in ["trt1", "trt2"] {
+    let x = pick(name)
+    let interval = ttest_one(x, 0.0)
+    println(name + " mean " + str(round(mean(x), 4)) +
+            "  CI " + str(round(interval.confidence_lower, 3)) +
+            " to " + str(round(interval.confidence_upper, 3)))
+}
+
+println("difference p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5)))
+
+let boot = stats_uncertainty(w, {statistic: "mean", seed: 20260821})
+println("estimate " + str(round(boot.estimate, 4)))
+println("lower    " + str(round(boot.lower, 4)))
+println("upper    " + str(round(boot.upper, 4)))
+println("std err  " + str(round(boot.standard_error, 4)))

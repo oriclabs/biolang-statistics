@@ -38,7 +38,7 @@ missing values, the insect counts keep their unequal variances, and the geyser
 refuses to have a single average — because that is what real data does, and
 those are the moments worth learning from.
 
-Where every dataset came from is recorded in [The datasets](appendix-datasets.md).
+Where every dataset came from is recorded in [The datasets](book/src/data/index.md).
 
 ## Everything here has been checked
 

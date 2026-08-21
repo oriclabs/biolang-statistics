@@ -27,9 +27,10 @@
 //   node scripts/check-examples.mjs ch03       one chapter
 
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import { readChapters } from "./lib/chapters.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const srcDir = join(root, "book", "src");
@@ -56,49 +57,7 @@ function findInterpreter() {
 
 const bl = findInterpreter();
 
-/* Pulls out the bio blocks and the text block that follows each one. */
-function parseBlocks(markdown) {
-  const blocks = [];
-  const fence = /^```(bio|biolang|text)(,[a-z]+)?\s*$/;
-  const lines = markdown.split(/\r?\n/);
-  let current = null;
-  for (const line of lines) {
-    if (current) {
-      if (line.trim() === "```") {
-        blocks.push(current);
-        current = null;
-      } else {
-        current.lines.push(line);
-      }
-      continue;
-    }
-    const match = fence.exec(line);
-    if (match) {
-      current = {
-        kind: match[1] === "text" ? "text" : "code",
-        modifier: (match[2] || "").replace(",", ""),
-        lines: [],
-      };
-    }
-  }
-
-  const pairs = [];
-  for (let i = 0; i < blocks.length; i += 1) {
-    if (blocks[i].kind !== "code") continue;
-    if (blocks[i].modifier === "norun") continue;
-    const next = blocks[i + 1];
-    pairs.push({
-      code: blocks[i].lines.join("\n"),
-      expected: next && next.kind === "text" ? next.lines.join("\n").trimEnd() : null,
-    });
-  }
-  return pairs;
-}
-
-const chapters = readdirSync(srcDir)
-  .filter((name) => name.endsWith(".md") && name !== "SUMMARY.md")
-  .filter((name) => !filter || name.includes(filter))
-  .sort();
+const chapters = readChapters(srcDir, filter);
 
 const scratch = mkdtempSync(join(tmpdir(), "statbook-"));
 let checked = 0;
@@ -106,7 +65,7 @@ let skipped = 0;
 const failures = [];
 
 for (const chapter of chapters) {
-  const pairs = parseBlocks(readFileSync(join(srcDir, chapter), "utf8"));
+  const pairs = chapter.blocks.filter((block) => !block.norun);
   if (pairs.length === 0) continue;
 
   // Every runnable block in the chapter, in order, as one script: a chapter
@@ -120,7 +79,7 @@ for (const chapter of chapters) {
   }
 
   const script = pairs.map((pair) => pair.code).join("\n");
-  const scriptPath = join(scratch, chapter.replace(/\.md$/, ".bl"));
+  const scriptPath = join(scratch, `${chapter.slug}.bl`);
   writeFileSync(scriptPath, script + "\n");
 
   let stdout;
@@ -137,7 +96,7 @@ for (const chapter of chapters) {
     });
   } catch (error) {
     const detail = (error.stderr || error.message || "").toString().trim().split("\n").slice(0, 6);
-    failures.push(`${chapter}: the chapter's code did not run\n    ${detail.join("\n    ")}`);
+    failures.push(`${chapter.file}: the chapter's code did not run\n    ${detail.join("\n    ")}`);
     continue;
   }
 
@@ -162,7 +121,7 @@ for (const chapter of chapters) {
       }
     }
     failures.push(
-      `${chapter}: the printed output is not what the code produces\n${diff.join("\n")}`
+      `${chapter.file}: the printed output is not what the code produces\n${diff.join("\n")}`
     );
   }
 }

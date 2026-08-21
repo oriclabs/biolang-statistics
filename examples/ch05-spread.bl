@@ -1,0 +1,51 @@
+# 5. Spread and position
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch05-spread.bl
+
+import "statdata" as data
+
+let air = data.load("airquality")
+let ozone = filter(col(air, "Ozone"), |v| v != nil and v != "")
+let speed = col(data.load("morley"), "Speed")
+
+fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
+fn mad(x) {
+    let m = median(x)
+    median(map(x, |v| abs(v - m)))
+}
+
+println("ozone  sd " + str(stdev(ozone)) + "  iqr " + str(iqr(ozone)) + "  mad " + str(mad(ozone)))
+println("speed  sd " + str(stdev(speed)) + "  iqr " + str(iqr(speed)) + "  mad " + str(mad(speed)))
+
+let typo = concat(slice(speed, 0, 99), [8520.0])
+println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo)))
+
+println("cv ozone " + str(stdev(ozone) / mean(ozone)))
+println("cv speed " + str(stdev(speed) / mean(speed)))
+
+println("10th " + str(quantile(ozone, 0.10)))
+println("25th " + str(quantile(ozone, 0.25)))
+println("50th " + str(quantile(ozone, 0.50)))
+println("75th " + str(quantile(ozone, 0.75)))
+println("90th " + str(quantile(ozone, 0.90)))
+
+let w = col(data.load("faithful"), "waiting")
+let mu = mean(w)
+let population_variance = sum(map(w, |v| (v - mu) * (v - mu))) / len(w)
+println("true population variance " + str(population_variance))
+
+fn divide_by_n(x) {
+    let m = mean(x)
+    sum(map(x, |v| (v - m) * (v - m))) / len(x)
+}
+
+set_seed(20260821)
+let over_n = map(range(0, 4000), |i| divide_by_n(sample(w, 5)))
+set_seed(20260821)
+let over_n1 = map(range(0, 4000), |i| variance(sample(w, 5)))
+println("average of 4000 estimates, dividing by n     " + str(mean(over_n)))
+println("average of 4000 estimates, dividing by n - 1 " + str(mean(over_n1)))

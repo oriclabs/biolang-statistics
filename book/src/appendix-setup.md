@@ -51,20 +51,41 @@ data.catalogue()
 ```
 
 That prints every dataset with a one-line description. Full sources are in
-[The datasets](appendix-datasets.md).
+[The datasets](book/src/data/index.md).
+
+## Every chapter, ready to run
+
+`examples/` holds each chapter's code as a runnable file:
+
+```bash
+bl run examples/ch04-centre.bl
+```
+
+Those files are generated from the book by
+`node scripts/build-examples.mjs`, so they are exactly the code the chapter
+shows — not a copy that can drift from it. Edit the chapter, not the example.
+
+Each one also has a `.bl.md` twin: the same code with the chapter's prose
+around it.
 
 ## In the workbench
 
-`statdata` is an ordinary BioLang package, so the workbench can load it like
-any other. Point the workbench at this repository, or copy `packages/statdata`
-into `~/.biolang/packages`, and `import "statdata" as data` works in a notebook
-cell.
+The workbench opens a folder of `.bl` and `.bl.md` files, so **point it at
+`examples/`** and you have the whole book as a workspace, code and narration
+together.
+
+For the datasets, `statdata` is an ordinary BioLang package: open this
+repository as the workspace root, or copy `packages/statdata` into
+`~/.biolang/packages`, and `import "statdata" as data` works in any cell.
 
 ## Rebuilding the book
 
 ```bash
 node scripts/build-figures.mjs      # redraw every generated figure
+node scripts/build-data-pages.mjs   # regenerate the dataset pages from the CSVs
+node scripts/build-examples.mjs     # regenerate the runnable examples
 node scripts/check-examples.mjs     # check printed output matches the code
+node scripts/compare-with-r.mjs     # check the code agrees with R
 mdbook build book                   # build the site into ./site
 ```
 
