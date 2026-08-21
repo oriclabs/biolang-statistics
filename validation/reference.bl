@@ -187,3 +187,31 @@ for i in ["1", "2", "3", "4"] {
     emit("anscombe." + i + ".mean.y", mean(qy))
     emit("anscombe." + i + ".var.y", variance(qy))
 }
+
+# Chapters 6 and 7: shape, the Tukey fence, and the two transformations.
+let oz_shape = stats_shape(present).summary
+emit("ozone.skewness", oz_shape.skewness)
+let oz_fence = oz_shape.q3 + 1.5 * (oz_shape.q3 - oz_shape.q1)
+emit("ozone.tukey.upper.fence", oz_fence)
+emit("ozone.beyond.fence", len(filter(present, |v| v > oz_fence)))
+let oz_log = map(present, |v| log(v))
+let oz_log_shape = stats_shape(oz_log).summary
+emit("ozone.log.skewness", oz_log_shape.skewness)
+emit("ozone.log.mean", oz_log_shape.mean)
+emit("ozone.log.median", oz_log_shape.median)
+emit("ozone.log.backtransformed", exp(oz_log_shape.mean))
+
+let iris = data.load("iris")
+let sepal = col(iris, "Sepal.Length")
+let petal = col(iris, "Petal.Width")
+emit("iris.sepal.mean", mean(sepal))
+emit("iris.sepal.sd", stdev(sepal))
+emit("iris.petal.mean", mean(petal))
+emit("iris.petal.sd", stdev(petal))
+emit("iris.sepal.z1", (sepal[0] - mean(sepal)) / stdev(sepal))
+emit("iris.petal.z1", (petal[0] - mean(petal)) / stdev(petal))
+
+for s in ["A", "C", "F"] {
+    let g = map(filter(zip(spray_count, spray_name), |r| r[1] == s), |r| r[0])
+    emit("spray." + s + ".sqrt.sd", stdev(map(g, |v| sqrt(v))))
+}

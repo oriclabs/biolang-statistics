@@ -160,3 +160,30 @@ for (i in 1:4) {
   emit(paste0("anscombe.", i, ".mean.y"), mean(y))
   emit(paste0("anscombe.", i, ".var.y"), var(y))
 }
+
+# Chapters 6 and 7: shape, the Tukey fence, and the two transformations.
+# BioLang's stats_shape reports the adjusted Fisher-Pearson coefficient (G1),
+# which base R does not provide, so it is spelled out here rather than assumed.
+g1 <- function(x) {
+  n <- length(x); m <- mean(x); s2 <- mean((x - m)^2)
+  sqrt(n * (n - 1)) / (n - 2) * mean((x - m)^3) / s2^1.5
+}
+emit("ozone.skewness", g1(oc))
+emit("ozone.tukey.upper.fence", quantile(oc, 0.75, names = FALSE) + 1.5 * IQR(oc, type = 7))
+emit("ozone.beyond.fence", sum(oc > quantile(oc, 0.75, names = FALSE) + 1.5 * IQR(oc, type = 7)))
+emit("ozone.log.skewness", g1(log(oc)))
+emit("ozone.log.mean", mean(log(oc)))
+emit("ozone.log.median", median(log(oc)))
+emit("ozone.log.backtransformed", exp(mean(log(oc))))
+
+emit("iris.sepal.mean", mean(iris$Sepal.Length))
+emit("iris.sepal.sd", sd(iris$Sepal.Length))
+emit("iris.petal.mean", mean(iris$Petal.Width))
+emit("iris.petal.sd", sd(iris$Petal.Width))
+emit("iris.sepal.z1", (iris$Sepal.Length[1] - mean(iris$Sepal.Length)) / sd(iris$Sepal.Length))
+emit("iris.petal.z1", (iris$Petal.Width[1] - mean(iris$Petal.Width)) / sd(iris$Petal.Width))
+
+for (s in c("A", "C", "F")) {
+  g <- InsectSprays$count[InsectSprays$spray == s]
+  emit(paste0("spray.", s, ".sqrt.sd"), sd(sqrt(g)))
+}

@@ -1,0 +1,34 @@
+# Figure: the ozone measurements before and after taking logs.
+#
+# The same 116 days, twice. On the left, the long right tail from chapter 4. On
+# the right, the same data on a log scale: roughly symmetric, and the gap
+# between mean and median has all but closed. Nothing was removed to achieve
+# this -- the axis was changed, not the data.
+
+import "statdata" as data
+import "lib" as fig
+
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+let logged = map(ozone, |v| log(v))
+
+# Two histograms side by side. The plot builtins draw one at a time, so the
+# panels are drawn separately and stitched, shifting the right one across.
+let raw = fig.label_axes(histogram(ozone, {bins: 20, width: 430.0, height: 330.0,
+    title: "ozone as measured"}), "ozone (ppb)", "days")
+let log_panel = fig.label_axes(histogram(logged, {bins: 20, width: 430.0, height: 330.0,
+    title: "the same data, log scale"}), "log(ozone)", "days")
+
+fn body(svg) {
+    # Strip the <svg ...> wrapper and the opaque white background rect, leaving
+    # the drawing itself so it can be placed inside a wider canvas.
+    let inner = substr(svg, index_of(svg, ">") + 1, len(svg) - 6)
+    replace(inner, "<rect width=\"430\" height=\"330\" fill=\"white\" />", "")
+}
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"870\" height=\"330\" viewBox=\"0 0 870 330\"" +
+  " role=\"img\" aria-label=\"Ozone before and after a log transformation: a long right tail becomes roughly symmetric\">" +
+  "<rect width=\"870\" height=\"330\" fill=\"white\" />" +
+  "<g>" + body(raw) + "</g>" +
+  "<g transform=\"translate(440,0)\">" + body(log_panel) + "</g>" +
+  "</svg>")

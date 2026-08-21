@@ -1,0 +1,21 @@
+# 6. Shape, skew and outliers
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch06-shape-and-outliers.bl
+
+import "statdata" as data
+
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+let shape = stats_shape(ozone).summary
+
+println("skewness " + str(round(shape.skewness, 4)))
+println("mean " + str(round(shape.mean, 3)) + "  median " + str(round(shape.median, 3)))
+
+let iqr = shape.q3 - shape.q1
+println("q1 " + str(shape.q1) + "   q3 " + str(shape.q3) + "   iqr " + str(iqr))
+println("upper fence " + str(shape.q3 + 1.5 * iqr))
+let beyond = filter(ozone, |v| v > shape.q3 + 1.5 * iqr)
+println("beyond it: " + str(len(beyond)) + " days — " + str(sort(beyond)))

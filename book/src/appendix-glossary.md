@@ -122,6 +122,11 @@ chance produces a difference as large as the observed one. Assumes very little.
 **Power** — the probability of detecting an effect that is genuinely there,
 1 − β. Low-powered studies miss real effects, and overstate the ones they find.
 
+**Q-Q plot** — observed values plotted against the values a reference
+distribution would have produced at the same positions. Straight means the
+shapes match; it needs no bin width and shows the tails clearly. See
+[chapter 6](ch06-shape-and-outliers.md).
+
 **R-squared** — the share of variation in the outcome accounted for by the
 model, measured on the data the model was fitted to. Not a measure of
 predictive accuracy.
@@ -148,9 +153,17 @@ are not.
 samples. Not the distribution of your data; the distribution of your *answer*.
 See [chapter 10](ch10-sampling.md).
 
+**Sensitivity analysis** — reporting a result with and without a disputed
+observation, instead of deciding whether to delete it. Impossible to do
+dishonestly, which is the point.
+
 **Simpson's paradox** — an association present in every subgroup reversing when
 the subgroups are pooled. Real, and not rare: Berkeley's 1973 admissions favour
 men overall and women in four of six departments.
+
+**Skewness** — a single number for asymmetry; positive means a tail to the
+right. A flag, not a verdict. BioLang reports the adjusted Fisher-Pearson
+coefficient (G1).
 
 **Spearman's correlation** — Pearson's r computed on ranks. Measures whether a
 relationship is consistently increasing without requiring it to be straight,
@@ -163,12 +176,24 @@ average.
 repeated samples. Roughly the standard deviation divided by √n. Confusing it
 with the standard deviation misstates your precision by a factor of √n.
 
+**Standardising** — subtracting the mean and dividing by the standard deviation,
+giving z-scores. Makes variables on different scales comparable. Does not change
+shape. See [chapter 7](ch07-transformations.md).
+
 **Summary statistic** — a single number standing in for a distribution. Every
 one answers a specific question, and returns a plausible-looking number even
 when that question is meaningless for the data.
 
+**Transformation** — applying a non-linear function to change shape: logs for
+multiplicative quantities, square roots for counts. Changes what your answer
+means, so back-transformed results need naming carefully.
+
 **Trimmed mean** — the mean after discarding a declared percentage from each
 end. Costs almost nothing on clean data and protects against bad values.
+
+**Tukey's fence** — the 1.5 x IQR rule for flagging extreme values. It measures
+distance from the middle, not error, and flags the tail of any skewed
+distribution automatically.
 
 **Type I error** — rejecting a null that is true; a false positive. Its rate is
 α, the threshold you chose.
@@ -176,5 +201,11 @@ end. Costs almost nothing on clean data and protects against bad values.
 **Type II error** — failing to reject a null that is false; a false negative.
 Its rate is β.
 
+**Variance stabilising** — transforming so that groups with different means stop
+having different spreads. The square root does this for counts.
+
 **Welch's t-test** — a two-sample t-test that does not assume equal variances.
 The better default. BioLang's `ttest` is the equal-variance version.
+
+**Z-score** — how many standard deviations an observation sits from the mean.
+Only means "unusual" if the shape was normal to begin with.

@@ -1,0 +1,11 @@
+# Figure: a normal Q-Q plot of the ozone measurements.
+#
+# Each point puts an observed value against the value a normal distribution
+# would have put in that position. On a straight line means the shape matches.
+# Ozone's tail curves away upward, which is what right skew looks like here:
+# the largest observations are much larger than a normal distribution predicts.
+
+import "statdata" as data
+
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+println(normal_qq_plot(ozone))

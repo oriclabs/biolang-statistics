@@ -21,6 +21,8 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch03-looking-at-data.bl` | 3. Looking at data |
 | `ch04-centre.bl` | 4. The centre |
 | `ch05-spread.bl` | 5. Spread and position |
+| `ch06-shape-and-outliers.bl` | 6. Shape, skew and outliers |
+| `ch07-transformations.bl` | 7. Transformations and standardising |
 | `ch10-sampling.bl` | 10. Samples, and how much they wobble |
 | `ch11-confidence-intervals.bl` | 11. Confidence intervals |
 | `ch12-tests-and-p-values.bl` | 12. Tests and p-values |

@@ -1,0 +1,49 @@
+# 7. Transformations and standardising
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch07-transformations.bl
+
+import "statdata" as data
+
+let iris = data.load("iris")
+let sepal = col(iris, "Sepal.Length")
+let petal = col(iris, "Petal.Width")
+
+println("sepal length  mean " + str(round(mean(sepal), 3)) + "  sd " + str(round(stdev(sepal), 3)))
+println("petal width   mean " + str(round(mean(petal), 3)) + "  sd " + str(round(stdev(petal), 3)))
+
+fn z(x) {
+    let m = mean(x)
+    let s = stdev(x)
+    map(x, |v| (v - m) / s)
+}
+
+let zs = z(sepal)
+println("standardised: mean " + str(round(mean(zs), 10)) + "  sd " + str(round(stdev(zs), 10)))
+println("first flower: sepal " + str(sepal[0]) + " -> z " + str(round(zs[0], 4)))
+println("              petal " + str(petal[0]) + " -> z " + str(round(z(petal)[0], 4)))
+
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+let logged = map(ozone, |v| log(v))
+let after = stats_shape(logged).summary
+
+println("skewness before " + str(round(stats_shape(ozone).summary.skewness, 4)))
+println("skewness after  " + str(round(after.skewness, 4)))
+println("mean " + str(round(after.mean, 4)) + "   median " + str(round(after.median, 4)))
+
+let sprays = data.load("InsectSprays")
+let count = col(sprays, "count")
+let spray = col(sprays, "spray")
+fn group(s) { map(filter(zip(count, spray), |r| r[1] == s), |r| r[0]) }
+
+for s in ["A", "C", "F"] {
+    let g = group(s)
+    println(s + "  raw sd " + str(round(stdev(g), 3)) +
+            "   sqrt sd " + str(round(stdev(map(g, |v| sqrt(v))), 3)))
+}
+
+println("mean of the logs        " + str(round(after.mean, 4)))
+println("exp of that             " + str(round(exp(after.mean), 4)))
