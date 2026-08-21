@@ -294,3 +294,26 @@ for s in ["setosa", "versicolor", "virginica"] {
 # pinned to the same reference by the tests in crates/bl-runtime/src/plot.rs.
 let bw_spread = min([stdev(w), (quantile(w, 0.75) - quantile(w, 0.25)) / 1.34])
 emit("faithful.waiting.bw.nrd0", 0.9 * bw_spread * pow(float(len(w)), -0.2))
+
+# Chapter 13: Student against Welch, where the groups differ in both size and
+# spread. The book's claim that BioLang's Welch agrees with R rests on these.
+let ozone_month = col(air_all, "Month")
+let ozone_raw = col(air_all, "Ozone")
+fn ozone_in(m) {
+    map(filter(zip(ozone_raw, ozone_month),
+               |r| r[1] == m and r[0] != nil and r[0] != ""), |r| float(r[0]))
+}
+let ozjun = ozone_in(6)
+let ozaug = ozone_in(8)
+emit("ozone.june.n", len(ozjun))
+emit("ozone.august.n", len(ozaug))
+emit("ozone.june.sd", stdev(ozjun))
+emit("ozone.august.sd", stdev(ozaug))
+let ozone_student = ttest(ozjun, ozaug)
+let ozone_welch = ttest(ozjun, ozaug, {variance: "welch"})
+emit("ozone.student.t", ozone_student.statistic)
+emit("ozone.student.df", ozone_student.df)
+emit("ozone.student.p", ozone_student.p_value)
+emit("ozone.welch.t", ozone_welch.statistic)
+emit("ozone.welch.df", ozone_welch.df)
+emit("ozone.welch.p", ozone_welch.p_value)

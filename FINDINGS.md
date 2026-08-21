@@ -1,6 +1,6 @@
 # BioLang findings from writing this book
 
-Thirteen issues found while writing the fifteen chapters against the runtime,
+Fourteen issues found while writing the fifteen chapters against the runtime,
 each hit by trying to do something a statistics course needs and each verified
 against R 4.6.1 or against the source.
 
@@ -11,39 +11,48 @@ told -- the first four by returning a different number, the last three by
 drawing a different picture. The rest are traps, precision limits, or
 ergonomics.
 
-Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the five
-items marked fixed were fixed in `3c47bde`, `9b128ae` and `4a64476`.
+Six are fixed. Items 2, 3, 4, 5, 7 and 8 are open.
+
+Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the six
+items marked fixed were fixed in `3c47bde`, `9b128ae`, `4a64476` and the commit
+that added this line.
 
 ---
 
-## 1. `ttest` is Student's only, and silently ignores an options record
+## 1. Inference builtins silently ignored options they did not read — **fixed**
 
-**Severity: changes answers.**
+**Severity: a correct-looking call answered a different question.**
 
-`ttest(a, b)` is the equal-variance (Student) test. There is no Welch option,
-and Welch is the better default — it is what R gives you unless you ask
-otherwise, and it costs almost nothing when variances are equal.
-
-Worse, an options record is accepted and discarded:
+An options record was accepted whole and never checked, so any key the builtin
+did not read was dropped without a word:
 
 ```bio
-ttest(a, b, {welch: true})   // returns the Student result, no warning
+ttest(a, b, {welch: true})        // returned the Student result, no warning
+ttest(a, b, {varianse: "welch"})  // so did the typo
 ```
 
-On two groups with a five-fold difference in spread:
+This is the worst way to be wrong. The call reads as deliberate on the page, it
+runs, it returns a plausible number, and nothing anywhere says the request went
+nowhere.
 
-| | p |
-|---|---|
-| BioLang `ttest` | 0.005241 |
-| R `t.test(var.equal = TRUE)` | 0.005241 |
-| R `t.test()` — Welch | **0.018431** |
+**Correction to an earlier version of this note.** It claimed `ttest` had no
+Welch option at all. It has one, spelled `{variance: "welch"}`, and it agrees
+with R exactly — on ozone in June against ozone in August, both give
+t = -3.05, df = 29.989449, p = 0.004269. The bug was never a missing test; it
+was that `{welch: true}` looked like a request and was not one.
 
-A factor of 3.5, in the direction of overstating significance. Unequal spread is
-the normal case for counts, where variance grows with the mean.
+**Fixed.** Each of the nine inference builtins now declares the keys it reads,
+and anything else is refused by name with the accepted list and a "did you
+mean" for a near miss. The lists differ per builtin — `anova` reads neither
+`alternative` nor `confidence` — because accepting them everywhere would put
+the silence straight back.
 
-**Suggested:** add `{welch: true}`, and reject unknown option keys rather than
-ignoring them. The silent-ignore is arguably the worse half — it makes a
-correct-looking call return the wrong test.
+**Still worth considering:** BioLang defaults to Student's where R defaults to
+Welch. That is a defensible choice rather than a bug, but it is a difference
+anyone porting code will hit, and Welch is the better default: it costs almost
+nothing when the variances are equal. Chapter 13 shows what it is worth — a
+factor of eight on the ozone comparison above, where the groups differ in both
+size (9 against 26) and spread (18 against 40).
 
 ## 2. `wilcoxon` omits the tie and continuity corrections
 
@@ -233,6 +242,30 @@ dataset was drawn as though it had no outliers. Chapter 6 teaches Tukey's
 
 **Fixed.** Both now share one type-7 helper, whiskers stop at the last value
 within 1.5 IQR of the box, and anything beyond is drawn as its own mark.
+
+## 14. Every explicit hint was printed twice — **fixed**
+
+`format_with_source` built its output by starting from the `Display` rendering
+and then appending the suggestions after the source excerpt. `Display` prints
+the suggestions itself, so each one appeared twice with the file location
+wedged between:
+
+```
+NameError: undefined variable 'nrows'
+  hint: did you mean 'nrow'?
+  at line 2, column 9
+  | println(nrows(t))
+  |         ^
+  hint: did you mean 'nrow'?
+```
+
+Only explicit `with_suggestion` hints were affected — the centrally derived
+ones go down a different branch — which is why it survived so long. It shows on
+the commonest error there is.
+
+**Fixed** by giving both renderings a shared header helper instead of one
+calling the other. The hint now appears once, below the source excerpt, which
+is also the better place for it.
 
 ---
 

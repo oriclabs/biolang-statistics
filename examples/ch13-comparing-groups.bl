@@ -25,6 +25,20 @@ for s in ["A", "C", "F"] {
     println(s + " mean " + str(round(mean(x), 3)) + "  sd " + str(round(stdev(x), 3)))
 }
 
+let air = data.load("airquality")
+let ozone_all = col(air, "Ozone")
+let month = col(air, "Month")
+
+let by_month = |m| map(filter(zip(ozone_all, month), |r|
+        r[1] == m and r[0] != nil and r[0] != ""), |r| float(r[0]))
+let june = by_month(6)
+let august = by_month(8)
+
+println("n       " + str(len(june)) + " and " + str(len(august)))
+println("sd      " + str(round(stdev(june), 3)) + " and " + str(round(stdev(august), 3)))
+println("student p " + str(round(ttest(june, august).p_value, 6)))
+println("welch   p " + str(round(ttest(june, august, {variance: "welch"}).p_value, 6)))
+
 let a = anova([pick("ctrl"), pick("trt1"), pick("trt2")])
 println("F     " + str(round(a.f_statistic, 4)))
 println("df    " + str(a.df_between) + ", " + str(a.df_within))

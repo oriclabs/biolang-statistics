@@ -241,3 +241,20 @@ for (s in levels(iris$Species)) emit(paste0("iris.", s, ".n"), sum(iris$Species 
 
 # Chapter 3: the default kernel bandwidth, which decides what figure 3.3 shows.
 emit("faithful.waiting.bw.nrd0", bw.nrd0(faithful$waiting))
+
+# Chapter 13: Student against Welch, where the groups differ in both size and
+# spread. The book's claim that BioLang's Welch agrees with R rests on these.
+ozjun <- airquality$Ozone[airquality$Month == 6 & !is.na(airquality$Ozone)]
+ozaug <- airquality$Ozone[airquality$Month == 8 & !is.na(airquality$Ozone)]
+emit("ozone.june.n", length(ozjun))
+emit("ozone.august.n", length(ozaug))
+emit("ozone.june.sd", sd(ozjun))
+emit("ozone.august.sd", sd(ozaug))
+st <- t.test(ozjun, ozaug, var.equal = TRUE)
+we <- t.test(ozjun, ozaug)
+emit("ozone.student.t", st$statistic)
+emit("ozone.student.df", st$parameter)
+emit("ozone.student.p", st$p.value)
+emit("ozone.welch.t", we$statistic)
+emit("ozone.welch.df", we$parameter)
+emit("ozone.welch.p", we$p.value)

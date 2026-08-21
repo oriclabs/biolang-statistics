@@ -74,17 +74,42 @@ for s in ["A", "C", "F"] {
 Spray C has a third of the spread of spray F. This is the usual pattern for
 counts: groups with bigger means have bigger variance.
 
-**Careful.** BioLang's `ttest` is Student's equal-variance test — it is not
-Welch, and it does not currently offer Welch.
+**BioLang's default is Student's; Welch is one option away.** `ttest(a, b)` is
+the equal-variance test, and `ttest(a, b, {variance: "welch"})` is Welch's.
+R defaults the other way, which is worth knowing when you port code.
 
-This matters when you port code. On two groups with a five-fold difference in
-spread, R's Welch test gives p = 0.018 where Student's gives p = 0.0052 — a
-factor of three and a half, in the direction of overstating significance.
+Here is what the choice is worth. Ozone in June against ozone in August:
 
-`ttest` also accepts an options record without complaining and ignores it, so
-`ttest(a, b, {welch: true})` returns the Student result with no warning. Until
-that changes, treat `ttest` as Student's, and prefer a permutation test when
-spreads differ noticeably.
+```bio
+let air = data.load("airquality")
+let ozone_all = col(air, "Ozone")
+let month = col(air, "Month")
+
+let by_month = |m| map(filter(zip(ozone_all, month), |r|
+        r[1] == m and r[0] != nil and r[0] != ""), |r| float(r[0]))
+let june = by_month(6)
+let august = by_month(8)
+
+println("n       " + str(len(june)) + " and " + str(len(august)))
+println("sd      " + str(round(stdev(june), 3)) + " and " + str(round(stdev(august), 3)))
+println("student p " + str(round(ttest(june, august).p_value, 6)))
+println("welch   p " + str(round(ttest(june, august, {variance: "welch"}).p_value, 6)))
+```
+
+A factor of eight, from the same 35 measurements. The groups differ in *both*
+size (9 against 26) and spread (18 against 40), and that combination is what
+makes the two tests part company — with equal group sizes they agree closely
+even when the variances do not.
+
+Notice the direction: here Student's is the *larger* p. The smaller group is
+also the less variable one, and Student's pooled estimate borrows August's
+spread to describe June, making June look noisier than it is. Reverse which
+group is small and the error reverses with it. Student's is not reliably
+conservative or reliably anti-conservative; it is reliably answering a
+different question.
+
+Use Welch unless you have a reason not to. It costs almost nothing when the
+variances really are equal, and it is the reason R made it the default.
 
 ## Several groups: why not just test every pair?
 
@@ -219,7 +244,8 @@ residuals, and pick a robust method on its merits rather than as a punishment.
 - Every test here is the same ratio: between-group difference over within-group
   noise.
 - Plot the groups first. Overlap tells you more than a p-value.
-- Prefer Welch when spreads differ — and note BioLang's `ttest` is Student's.
+- Prefer Welch when spreads differ, and remember BioLang defaults to Student's:
+  ask for `{variance: "welch"}`.
 - ANOVA says *something* differs, never *what*.
 - Report η² or another effect size, not just F and p.
 - Adjust the follow-up comparisons. Three is already enough to matter.

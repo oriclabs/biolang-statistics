@@ -119,7 +119,7 @@ appear as claims to be corrected rather than as text to be quoted.
 
 Complete and checked: the introduction, all fifteen chapters, all six tutorial
 lessons and the reference appendices. Every one of the 87 code blocks runs and
-prints what the book shows, and 182 quantities are cross-checked against R
+prints what the book shows, and 192 quantities are cross-checked against R
 4.6.1 — see [how the numbers were checked](book/src/appendix-validation.md).
 
 What is not covered by a script is stated there too: the hand-drawn concept

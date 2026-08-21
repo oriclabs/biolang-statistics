@@ -40,7 +40,7 @@ node scripts/compare-with-r.mjs
 ```
 
 ```text
-182 quantities agree with R to 1e-9 relative
+192 quantities agree with R to 1e-9 relative
 ```
 
 The two lists live in `validation/reference.bl` and `validation/reference.R`. A
