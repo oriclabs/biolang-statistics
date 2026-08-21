@@ -25,7 +25,7 @@ let once = ttest(left, right)
 println("one split: p = " + str(round(once.p_value, 4)))
 ```
 
-p = 0.26. Nothing found, which is correct: there is nothing there.
+p = 0.27. Nothing found, which is correct: there is nothing there.
 
 ## Now do it a thousand times
 
@@ -44,7 +44,7 @@ println("  median p      " + str(round(median(ps), 3)))
 ```
 
 **Fifty-nine "significant" results out of a thousand, from data with nothing in
-it.** Nine of them clear the stricter 0.01 bar. One reaches p = 0.0027, which in
+it.** Seven of them clear the stricter 0.01 bar. One reaches p = 0.003, which in
 most papers would be reported as strong evidence.
 
 That is not a bug in the test. It is the test working exactly as designed:
@@ -52,7 +52,7 @@ That is not a bug in the test. It is the test working exactly as designed:
 observed 5.9% is that 5% plus the wobble you would expect from a thousand
 tries.
 
-Notice also the median: 0.515. When nothing is going on, p-values are spread
+Notice also the median: 0.516. When nothing is going on, p-values are spread
 evenly between 0 and 1. Half of them are below 0.5, one in twenty below 0.05,
 one in a hundred below 0.01 — by construction.
 

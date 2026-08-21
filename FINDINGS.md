@@ -1,6 +1,6 @@
 # BioLang findings from writing this book
 
-Fourteen issues found while writing the fifteen chapters against the runtime,
+Fifteen issues found while writing the fifteen chapters against the runtime,
 each hit by trying to do something a statistics course needs and each verified
 against R 4.6.1 or against the source.
 
@@ -11,11 +11,12 @@ told -- the first four by returning a different number, the last three by
 drawing a different picture. The rest are traps, precision limits, or
 ergonomics.
 
-Six are fixed. Items 2, 3, 4, 5, 7 and 8 are open.
+All of them are fixed except item 6, which is a language design decision rather
+than a defect.
 
-Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the six
-items marked fixed were fixed in `3c47bde`, `9b128ae`, `4a64476` and the commit
-that added this line.
+Verified against R 4.6.1. The book's own
+[numerical check](book/src/appendix-validation.md) now compares 211 quantities
+at 1 part in 10^9 with no exceptions -- it used to need two, both for `pnorm`.
 
 ---
 
@@ -54,77 +55,99 @@ nothing when the variances are equal. Chapter 13 shows what it is worth — a
 factor of eight on the ozone comparison above, where the groups differ in both
 size (9 against 26) and spread (18 against 40).
 
-## 2. `wilcoxon` omits the tie and continuity corrections
+## 2. `wilcoxon` defaulted to the least accurate of its three answers — **fixed**
 
-**Severity: changes answers, anti-conservatively.**
+**Severity: changed answers.**
 
-On PlantGrowth ctrl vs trt2, both implementations agree the statistic is
-U = 25. The p-values do not agree:
+On PlantGrowth ctrl vs trt2, `wilcoxon` reported p = 0.05878 where R's
+`wilcox.test` reports 0.06301.
+
+**Correction to an earlier version of this note.** It said the tie and
+continuity corrections were missing. Both were implemented, and so was the
+exact test — all three of R's modes were present and each matched R to within
+4e-14. What was wrong was the **default**: the normal approximation with no
+continuity correction, which is the least accurate of the three and was chosen
+for none of them.
 
 | | p |
 |---|---|
-| BioLang `wilcoxon` | 0.05878 |
-| R `wilcox.test` | 0.06301 |
+| exact (R's default here) | 0.063012838554634 |
+| normal, corrected | 0.064022101283027 |
+| normal, uncorrected — the old BioLang default | 0.058781721355359 |
 
-The data contains ties. R corrects the variance of U for ties and applies a
-continuity correction; BioLang reports `continuity_correction: false` and does
-neither. R's is the standard treatment, and BioLang's p-value is the smaller of
-the two.
+**Fixed.** The default is now R's rule: the exact distribution when both groups
+are under 50 and no two values are tied, the corrected normal approximation
+otherwise. Ties matter because the exact rank distribution assumes distinct
+values. `{method: "normal"}`, `{method: "exact"}` and `{continuity: false}`
+still select any of the three explicitly, and asking for `continuity` implies
+the approximation it corrects.
 
-The book describes this rather than quoting the number as a result.
+## 3. There was no contingency-table chi-square — **fixed**
 
-## 3. `chi_square` reports goodness-of-fit degrees of freedom
-
-**Severity: changes answers when used on a contingency table.**
+**Severity: changed answers when used on a table.**
 
 `chi_square(observed, expected)` returns `df = k - 1`, correct for testing k
-counts against k *fixed* proportions. It is wrong for a contingency table, where
+counts against k *fixed* proportions and wrong for a contingency table, where
 the expected counts were estimated from the observed margins and the answer is
-`(rows - 1)(columns - 1)`.
+`(rows - 1)(columns - 1)`. On the Berkeley 2x2 aggregate the statistic was right
+(92.2053, matching R) but `df = 3` where R's `chisq.test` gives 1.
 
-On the Berkeley 2x2 aggregate the statistic is right (92.2053, matching R) but
-`df = 3` where R's `chisq.test` gives `df = 1`, so p = 7.5e-20 instead of
-7.8e-22.
+Building a 2x2 table and reaching for `chi_square` is the obvious thing to do,
+and there was nothing else to reach for.
 
-**Suggested:** document it as goodness-of-fit only, and add a separate
-contingency-table entry point. Building a 2x2 table and reaching for
-`chi_square` is the obvious thing to do and currently gives a wrong df.
+**Fixed** with `chi_square_contingency(table, opts?)`, taking an r x c table as
+a Table or a list of rows. Degrees of freedom are `(r-1)(c-1)`, expected counts
+come from the margins, and Yates' continuity correction is applied to 2x2 tables
+by default and to no other shape — the same rule R uses. Berkeley now gives
+91.6096 on 1 df with the correction and 92.2053 without, both matching
+`chisq.test`.
 
-## 4. `chi_square` p-values underflow to exactly zero
+## 4. Every upper tail was computed by subtraction, and underflowed — **fixed**
 
-**Severity: destroys downstream work.**
+**Severity: destroyed downstream work.**
 
-Measured against `pchisq(x, 1, lower.tail = FALSE)`:
+A p-value is an upper tail, and every one of them was computed as
+`1.0 - some_cdf(x)`. That subtraction has no digits left where the answer is
+interesting: measured against `pchisq(x, 1, lower.tail = FALSE)`, the results
+drifted below 1e-15 and hit exactly 0.0 past it.
 
-| chi2 | BioLang | R | |
+| chi2 | before | R | now |
 |---|---|---|---|
-| 4 | 0.0455003 | 0.0455003 | ✓ |
-| 16 | 6.334e-05 | 6.334e-05 | ✓ |
-| 36 | 1.9732e-09 | 1.9732e-09 | ✓ |
-| 64 | 1.2212e-15 | 1.2444e-15 | drifting |
-| 81 | **0.0** | 2.2571e-19 | underflow |
+| 36 | 1.9732e-09 | 1.9732e-09 | 1.9732e-09 |
+| 64 | 1.2212e-15 | 1.2442e-15 | 1.2442e-15 |
+| 81 | **0.0** | 2.2572e-19 | 2.2572e-19 |
+| 500 | **0.0** | 9.5054e-111 | 9.5054e-111 |
 
 A p-value of zero is not a stronger result, it is a missing one, and it breaks
-anything that takes a logarithm — which genomics does constantly (`-log10(p)`
-is the y-axis of every volcano plot, including `volcano_plot` in this runtime).
+anything that takes a logarithm — which genomics does constantly, `-log10(p)`
+being the y axis of every volcano plot including this runtime's own.
+`spearman` returned exactly 0.0 on n = 272 for the same reason; it now returns
+1.9895e-56, matching R.
 
-`spearman` returns `p_value: 0.0` on n = 272 too, so this is probably not
-confined to `chi_square`.
+**Fixed** by computing each tail from the side that has the digits:
+`regularized_gamma_q`, `chi_square_sf`, `normal_sf` and `students_t_sf` are now
+first-class rather than one minus their opposite, and every call site that
+subtracted was converted.
 
-## 5. `pnorm` is a ~7-significant-figure approximation
+## 5. `pnorm` was a ~7-significant-figure approximation — **fixed**
 
-**Severity: precision limit, worth documenting.**
+**Severity: precision limit, and worse in the tail than it looked.**
 
 ```
-pnorm(1) - pnorm(-1):  BioLang 0.6826894723352726
-                       R       0.682689492137086     (1.98e-8 relative)
+pnorm(1) - pnorm(-1):  before  0.6826894723352726
+                       R       0.6826894921370858     (1.98e-8 relative)
+                       now     0.6826894921370565     (4.3e-14 relative)
 ```
 
-Fine for reporting, not fine for extreme tails, and very likely the same code
-behind item 4. This book's numerical check carries a named exception for it
-rather than relaxing its global 1e-9 tolerance.
+It was the Abramowitz & Stegun rational approximation, good to about 1.5e-7
+absolute everywhere — which is a fixed *absolute* error, so in the tail it is
+the whole answer. `pnorm(-10)` is 7.6199e-24; an approximation with 1e-7 error
+cannot represent it at all.
 
-**Suggested:** document the accuracy, or move to a higher-precision erf.
+**Fixed** by computing the normal tail from the incomplete gamma already in the
+module — `Phi(x) = Q(1/2, x^2/2)` for the lower tail — which converges to
+machine precision and adds no second approximation to maintain. This book's
+numerical check no longer carries any named exception.
 
 ## 6. `Int / Int` floors, silently
 
@@ -141,39 +164,57 @@ anyone doing categorical statistics hits. `3 / 2` is `1`.
 Defensible as a language decision, but it deserves to be prominent in the docs.
 Chapter 14 of the book opens with it.
 
-## 7. `permutation_test` is registered twice, and the dead copy wins the arity check
+## 7. `permutation_test` was registered twice, and the dead copy won the arity check — **fixed**
 
 **Severity: unusable as documented.**
 
-Two implementations exist:
+Two implementations existed:
 
 - `crates/bl-runtime/src/statistics.rs` — `(a, b, n_permutations: Int)`, with
   `Arity::Exact(3)`
 - `crates/bl-runtime/src/stats.rs` — `(a, b, statistic: Str, n?)`, with
   `Arity::Range(3, 4)`
 
-`stats.rs` provides the live implementation, but the `Exact(3)` arity is
-enforced, so the optional permutation-count argument is rejected:
+Dispatch reached `stats.rs` first, so it provided the behaviour. But both
+registries feed one arity table and `statistics.rs` is appended second, so its
+`Exact(3)` decided the arity — and the optional permutation count was rejected
+before any code that could have used it ran:
 
 ```
 permutation_test(a, b, "mean_diff", 20000)  -> ArityError: expected 3, got 4
 permutation_test(a, b, 5000)                -> TypeError: requires Str, got Int
 ```
 
-The valid statistic names are `mean_diff`, `median_diff`, `ks`, `t`, discoverable
-only by triggering the error. The published signature is
-`permutation_test(arg1, arg2, arg3)`.
+`fisher_exact` and `chi_square` were duplicated the same way; they happened to
+agree on arity, so nothing showed.
 
-**Suggested:** delete the `statistics.rs` copy, and document the statistic names.
+**Fixed.** All three are gone from `statistics.rs`, along with four helpers that
+nothing else used, and a test now asserts they stay gone. The two tests that had
+been guarding the unreachable copies have been rewritten against the live ones,
+and `permutation_test` gained the six it never had — including one that calls it
+with four arguments.
 
-## 8. `fisher_exact` returns the sample odds ratio, R returns the conditional MLE
+## 8. `fisher_exact` reported only the sample odds ratio — **fixed**
 
-**Severity: reporting difference, not a bug.**
+**Severity: reporting gap.**
 
-On the Titanic 2x2: BioLang 10.147 (the raw sample ratio), R `fisher.test`
-10.1319 (conditional maximum likelihood). Both are standard estimators
-answering slightly different questions. Worth documenting, because anyone
-cross-checking against R will find the mismatch and wonder which is wrong.
+BioLang returned the cross-product `ad/bc`; R's `fisher.test` reports the
+conditional maximum likelihood estimate. Both are standard and they answer
+slightly different questions, but only one was on offer, so anyone
+cross-checking against R found a mismatch and had to work out which was wrong.
+
+**Fixed.** `fisher_exact` now returns both, each under its own name:
+`odds_ratio` (unchanged, `sample_cross_product`) and `conditional_odds_ratio`,
+with `conditional_confidence_interval` obtained by inverting the same
+conditional test rather than from the Wald interval on the log of the sample
+ratio.
+
+Worth knowing for anyone comparing: on the Titanic 2x2 this gives 9.963354209
+where `fisher.test` prints 9.965185. The difference is R's, not BioLang's —
+`fisher.test` finds the root with `uniroot`'s default tolerance of about
+1.2e-4. Solved tightly in R, the answer is 9.963354209, and the same holds for
+the interval: [2.753383, 301.462338] against `fisher.test`'s
+[2.753438, 300.682787] on the 10/2/3/15 table.
 
 ## 9. Plot builtins hardcoded their axis labels — **fixed**
 
@@ -266,6 +307,27 @@ the commonest error there is.
 **Fixed** by giving both renderings a shared header helper instead of one
 calling the other. The hint now appears once, below the source excerpt, which
 is also the better place for it.
+
+## 15. Student's t handed the tail to the normal above 100 degrees of freedom — **fixed**
+
+**Severity: changed answers, in the direction that overstates significance.**
+
+Found while fixing item 4, not while writing a chapter. `students_t_cdf`
+short-circuited to `normal_cdf` for df > 100. The t distribution has heavier
+tails than the normal at *every* finite df, so this returned p-values too small:
+
+| df | t | true 2-sided p | what the normal gives | |
+|---:|---:|---|---|---|
+| 101 | 3 | 0.0034005 | 0.0026998 | 0.79x |
+| 101 | 5 | 2.4199e-06 | 5.7330e-07 | **0.24x** |
+| 2000 | 5 | 6.2329e-07 | 5.7330e-07 | 0.92x |
+
+A factor of four at df = 101, which is an entirely ordinary sample size, and
+still 8% out at df = 2000. Every t-test, correlation test and regression
+coefficient on a sample above 100 was affected.
+
+**Fixed** by deleting the short-circuit. The incomplete beta is right at any df
+and costs a few dozen iterations.
 
 ---
 

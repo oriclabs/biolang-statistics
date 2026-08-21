@@ -146,23 +146,39 @@ approximation needs every expected count to be at least about 5. Cells that are
 observed as zero are fine; cells *expected* to be near zero are not. When the
 table is sparse, use Fisher's exact test, which needs no approximation.
 
-**Careful.** BioLang's `chi_square` is a goodness-of-fit test, and its `df` and
-`p_value` should not be used for a contingency table.
+## Two chi-square tests, and which degrees of freedom
 
-It reports `df = 3` here, which is right for testing four counts against four
-fixed proportions (k − 1). For a 2×2 contingency table the correct value is
-(rows − 1)(columns − 1) = **1**, because the expected counts were estimated from
-the observed margins rather than given in advance. R's `chisq.test` reports
-df = 1 and p = 7.8 × 10⁻²², where the goodness-of-fit reading gives 7.5 × 10⁻²⁰.
+That calculation used `chi_square(observed, expected)`, which is a **goodness of
+fit** test: it compares k counts against k proportions you fixed in advance, and
+it has k − 1 degrees of freedom. Four counts, three degrees of freedom.
 
-There is a second problem. `chi_square`'s p-value is accurate down to about
-10⁻⁹, loses precision by 10⁻¹⁵, and **underflows to exactly `0.0`** beyond
-that — a χ² of 81 reports `p_value: 0.0` where the true value is 2.3 × 10⁻¹⁹.
-A p-value of zero is not a stronger result; it is a missing one, and it destroys
-anything downstream that takes a logarithm.
+But the expected counts above were not fixed in advance. They were computed from
+the table's own margins, and estimating them costs degrees of freedom — one for
+each row total and one for each column total that had to be matched. What is
+left is (rows − 1)(columns − 1), which for a 2×2 table is **1**, not 3.
 
-Use the statistic from `chi_square`, and take the significance from
-`fisher_exact` for 2×2 tables.
+The right entry point knows that:
+
+```bio
+let table = [[1198.0, 1493.0], [557.0, 1278.0]]
+let test = chi_square_contingency(table)
+
+println("chi2 " + str(round(test.chi2, 4)))
+println("df   " + str(test.df))
+println("p    " + str(test.p_value))
+println("yates correction " + str(test.yates_correction))
+```
+
+The statistic is slightly smaller than the 92.2053 above because a 2×2 table
+gets **Yates' continuity correction** by default, which shaves half a unit off
+each deviation before squaring it — the same idea as the continuity correction
+in [chapter 13](ch13-comparing-groups.md), and the same default R uses. Pass
+`{correct: false}` for the uncorrected 92.2053.
+
+**The rule.** Counts against proportions you decided beforehand:
+`chi_square`. A table of counts cross-classified by two variables:
+`chi_square_contingency`. Reaching for the first when you mean the second gives
+a statistic that is right and a p-value that is not.
 
 ## The trap: Berkeley, 1973
 
@@ -251,8 +267,8 @@ information about change.
 - Report the risk difference. It is the one with practical meaning.
 - An odds ratio is not a risk ratio, and is always further from 1.
 - Expected counts under 5 break χ²; Fisher's exact test does not need them.
-- BioLang's `chi_square` is goodness-of-fit — take 2×2 significance from
-  `fisher_exact`.
+- `chi_square` is goodness of fit; a cross-classified table wants
+  `chi_square_contingency`, and the difference is the degrees of freedom.
 - A pooled table can reverse every subgroup in it.
 - Deciding what to put in the table is the biggest assumption you will make.
 

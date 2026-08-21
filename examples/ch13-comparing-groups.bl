@@ -51,6 +51,13 @@ let raw = [ttest(pick("ctrl"), pick("trt1")).p_value,
 println("raw      " + str(map(raw, |p| round(p, 5))))
 println("after bh " + str(map(p_adjust(raw, "bh"), |p| round(p, 5))))
 
+let ctrl = pick("ctrl")
+let trt2 = pick("trt2")
+
+println("default     " + str(round(wilcoxon(ctrl, trt2).p_value, 6)))
+println("normal      " + str(round(wilcoxon(ctrl, trt2, {continuity: false}).p_value, 6)))
+println("with cc     " + str(round(wilcoxon(ctrl, trt2, {continuity: true}).p_value, 6)))
+
 set_seed(20260821)
 let perm = permutation_test(pick("ctrl"), pick("trt2"), "mean_diff")
 println("observed difference " + str(round(perm.observed_statistic, 4)))

@@ -96,20 +96,20 @@ within 1 sd 0.6827
 within 2 sd 0.9545
 ```
 
-<div class="not-true">
+<div class="plainly">
 
-**Worth knowing.** BioLang's `pnorm` is an approximation, good to about seven
-significant figures.
+**Where these numbers come from.** `pnorm` has no closed form — there is no
+formula for the area under a bell curve — so every implementation computes it,
+and how well it does so is a real property of the software.
 
-It agrees with R to 1.98 x 10^-8 on the figure above -- far beyond the four
-decimals this book reports, and far short of what an extreme tail probability
-needs. The book's [numerical check](appendix-validation.md) records this as a
-named exception with a loosened tolerance rather than quietly relaxing the
-comparison for everything.
+BioLang's agrees with R to about 4 x 10^-14 here, and stays accurate a long way
+into the tail: `pnorm(-10)` is 7.6199 x 10^-24 rather than the zero that a
+seven-figure approximation would round it to. That matters more than it sounds,
+because [chapter 14](ch14-counts-and-tables.md) needs p-values below 10^-20 and
+anything taking a logarithm of one needs it not to be zero.
 
-It is very likely the same approximation behind `chi_square`'s p-value losing
-precision below 10^-15 and underflowing to zero past it, described in
-[chapter 14](ch14-counts-and-tables.md).
+Every figure in this chapter is [checked against R](appendix-validation.md) to
+1 part in 10^9.
 
 </div>
 

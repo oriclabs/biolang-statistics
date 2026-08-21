@@ -239,24 +239,42 @@ be significant when the medians are identical.
 
 </div>
 
-<div class="not-true">
+<div class="plainly">
 
-**A disagreement worth knowing about.** BioLang's `wilcoxon` does not match R.
+**Three answers, and which one you get.** A rank test can be evaluated three
+ways, and they do not agree:
 
-On control versus treatment 2 both agree that U = 25, but BioLang reports
-p = 0.0588 where R's `wilcox.test` reports p = 0.0630.
+```bio
+let ctrl = pick("ctrl")
+let trt2 = pick("trt2")
 
-The cause is that these data contain tied values, and R corrects the variance
-of U for ties and applies a continuity correction; BioLang's implementation
-reports `continuity_correction: false` and does neither. R's is the standard
-treatment, and BioLang's p-value is the smaller of the two — erring towards
-significance.
+println("default     " + str(round(wilcoxon(ctrl, trt2).p_value, 6)))
+println("normal      " + str(round(wilcoxon(ctrl, trt2, {continuity: false}).p_value, 6)))
+println("with cc     " + str(round(wilcoxon(ctrl, trt2, {continuity: true}).p_value, 6)))
+```
 
-The number is not quoted as a result in this book for that reason. It is
-described here because it is a live example of the thing this book keeps
-recommending: when a result matters, compute it a second way. That is also why
-every other number in these chapters is
-[checked against R](appendix-validation.md).
+```text
+default     0.063013
+normal      0.058782
+with cc     0.064022
+```
+
+The **exact** answer enumerates every way the twenty values could have been
+split between the groups and counts how many are as lopsided as what happened.
+It is the right answer and it is only affordable for small groups.
+
+The **normal approximation** replaces that enumeration with a bell curve, which
+is close but not the same. Adding a **continuity correction** compensates for
+using a continuous curve to approximate something that only takes whole-number
+values.
+
+BioLang picks for you, by the same rule R uses: exact when both groups are
+under 50 and no two values are tied, the corrected approximation otherwise. Ties
+matter because the exact distribution assumes every value is distinct — average
+a tied rank and the enumeration no longer describes the data.
+
+Here nothing is tied and the groups have ten each, so you get 0.063013, which is
+what R's `wilcox.test` prints for the same twenty numbers.
 
 </div>
 

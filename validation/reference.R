@@ -258,3 +258,45 @@ emit("ozone.student.p", st$p.value)
 emit("ozone.welch.t", we$statistic)
 emit("ozone.welch.df", we$parameter)
 emit("ozone.welch.p", we$p.value)
+
+# Chapter 9 and 14: the tails that used to underflow, and the contingency test.
+for (x in c(4, 16, 36, 64, 81, 200, 500)) {
+  emit(paste0("chisq.tail.df1.", x), pchisq(x, 1, lower.tail = FALSE))
+}
+emit("normal.tail.at.10", pnorm(-10))
+emit("normal.within.3sd", pnorm(3) - pnorm(-3))
+ucb2 <- matrix(c(1198, 1493, 557, 1278), nrow = 2, byrow = TRUE)
+yates <- chisq.test(ucb2)
+plain <- chisq.test(ucb2, correct = FALSE)
+emit("berkeley.yates.chi2", yates$statistic)
+emit("berkeley.yates.df", yates$parameter)
+emit("berkeley.yates.p", yates$p.value)
+emit("berkeley.plain.chi2", plain$statistic)
+emit("berkeley.plain.p", plain$p.value)
+
+# Chapter 13: the three ways a rank test can be evaluated.
+ct <- PlantGrowth$weight[PlantGrowth$group == "ctrl"]
+t2 <- PlantGrowth$weight[PlantGrowth$group == "trt2"]
+emit("wilcoxon.exact.p", suppressWarnings(wilcox.test(ct, t2))$p.value)
+emit("wilcoxon.normal.p",
+     suppressWarnings(wilcox.test(ct, t2, exact = FALSE, correct = FALSE))$p.value)
+emit("wilcoxon.continuity.p",
+     suppressWarnings(wilcox.test(ct, t2, exact = FALSE, correct = TRUE))$p.value)
+
+# Chapter 14: the two odds ratios. fisher.test's own estimate is solved with
+# uniroot's default tolerance of about 1.2e-4, so the reference here is the same
+# root computed tightly -- see FINDINGS.
+titanic_mle <- local({
+  a <- 308; b <- 142; cc <- 154; d <- 709
+  m <- a + b; n <- cc + d; k <- a + cc
+  support <- max(0, k - n):min(k, m)
+  logdc <- dhyper(support, m, n, k, log = TRUE)
+  mnhyper <- function(ncp) {
+    w <- logdc + log(ncp) * support
+    w <- exp(w - max(w))
+    sum(support * w) / sum(w)
+  }
+  uniroot(function(t) mnhyper(t) - a, c(1e-8, 1e8), tol = 1e-12)$root
+})
+emit("titanic.sample.odds.ratio", (308 * 709) / (142 * 154))
+emit("titanic.conditional.odds.ratio", titanic_mle)

@@ -66,6 +66,14 @@ println("observed " + str(obs))
 println("expected " + str(map(expected, |e| round(e, 1))))
 println("chi2     " + str(round(chi_square(obs, expected).chi2, 4)))
 
+let table = [[1198.0, 1493.0], [557.0, 1278.0]]
+let test = chi_square_contingency(table)
+
+println("chi2 " + str(round(test.chi2, 4)))
+println("df   " + str(test.df))
+println("p    " + str(test.p_value))
+println("yates correction " + str(test.yates_correction))
+
 let dept = col(ucb, "Dept")
 
 fn total(g, outcome, d) {

@@ -317,3 +317,36 @@ emit("ozone.student.p", ozone_student.p_value)
 emit("ozone.welch.t", ozone_welch.statistic)
 emit("ozone.welch.df", ozone_welch.df)
 emit("ozone.welch.p", ozone_welch.p_value)
+
+# Chapter 9 and 14: the tails that used to underflow, and the contingency test.
+for x in [4.0, 16.0, 36.0, 64.0, 81.0, 200.0, 500.0] {
+    let gap = sqrt(x * 50.0)
+    emit("chisq.tail.df1." + str(int(x)),
+         chi_square([100.0 + gap, 100.0 - gap], [100.0, 100.0]).p_value)
+}
+emit("normal.tail.at.10", pnorm(-10.0))
+emit("normal.within.3sd", pnorm(3.0) - pnorm(-3.0))
+let ucb2 = [[1198.0, 1493.0], [557.0, 1278.0]]
+let ucb_yates = chi_square_contingency(ucb2)
+let ucb_plain = chi_square_contingency(ucb2, {correct: false})
+emit("berkeley.yates.chi2", ucb_yates.chi2)
+emit("berkeley.yates.df", ucb_yates.df)
+emit("berkeley.yates.p", ucb_yates.p_value)
+emit("berkeley.plain.chi2", ucb_plain.chi2)
+emit("berkeley.plain.p", ucb_plain.p_value)
+
+# Chapter 13: the three ways a rank test can be evaluated.
+let pg = data.load("PlantGrowth")
+let pg_weight = col(pg, "weight")
+let pg_group = col(pg, "group")
+fn pg_pick(g) { map(filter(zip(pg_weight, pg_group), |r| r[1] == g), |r| r[0]) }
+let pg_ctrl = pg_pick("ctrl")
+let pg_trt2 = pg_pick("trt2")
+emit("wilcoxon.exact.p", wilcoxon(pg_ctrl, pg_trt2).p_value)
+emit("wilcoxon.normal.p", wilcoxon(pg_ctrl, pg_trt2, {continuity: false}).p_value)
+emit("wilcoxon.continuity.p", wilcoxon(pg_ctrl, pg_trt2, {continuity: true}).p_value)
+
+# Chapter 14: the two odds ratios.
+let titanic_fisher = fisher_exact(308, 142, 154, 709)
+emit("titanic.sample.odds.ratio", titanic_fisher.odds_ratio)
+emit("titanic.conditional.odds.ratio", titanic_fisher.conditional_odds_ratio)

@@ -35,16 +35,15 @@ const TOLERANCE = 1e-9;
 // per quantity rather than by relaxing the default -- which would hide every
 // other disagreement at the same time. Anything listed here is described in
 // the book where it is used.
-const EXCEPTIONS = new Map([
-  // BioLang's pnorm uses a closed-form approximation to the normal CDF rather
-  // than a high-precision erf. It agrees with R to about seven significant
-  // figures, which is far beyond what the book reports (four decimals) and far
-  // short of what an extreme tail probability needs. The same approximation is
-  // the likely reason chi_square's p-value loses precision below 1e-15 and
-  // underflows to zero past that -- see chapter 14.
-  ["normal.within.1sd", { tolerance: 1e-6, why: "pnorm is a ~7-figure approximation" }],
-  ["normal.within.2sd", { tolerance: 1e-6, why: "pnorm is a ~7-figure approximation" }],
-]);
+// Empty, and worth keeping as a place rather than deleting.
+//
+// It used to hold the two 68/95 figures, because BioLang's pnorm was a
+// closed-form approximation good to about seven significant figures and could
+// not meet the 1e-9 the rest of the book is checked to. That was reported as a
+// finding, the runtime moved to computing the tail from the incomplete gamma,
+// and the exception stopped being needed -- which is the outcome an exception
+// with a written reason is for.
+const EXCEPTIONS = new Map([]);
 
 function findRscript() {
   if (process.env.R_SCRIPT) return process.env.R_SCRIPT;

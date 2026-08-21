@@ -40,7 +40,7 @@ node scripts/compare-with-r.mjs
 ```
 
 ```text
-192 quantities agree with R to 1e-9 relative
+211 quantities agree with R to 1e-9 relative
 ```
 
 The two lists live in `validation/reference.bl` and `validation/reference.R`. A
@@ -52,12 +52,18 @@ The tolerance is `1e-9` relative. The two implementations sum in different
 orders, so the last bit or two of a double differs; anything larger is a real
 disagreement.
 
-Two quantities carry a named exception with a looser tolerance and a recorded
-reason: BioLang's `pnorm` is a closed-form approximation good to about seven
-significant figures, so the 68/95 figures in
-[chapter 9](ch09-distributions.md) agree with R to 1e-6 rather than 1e-9. The
-exception is per quantity rather than a relaxed default, because a relaxed
-default would hide every other disagreement at the same time.
+No quantity carries an exception, which was not true when this book was first
+written. Two did: BioLang's `pnorm` was a closed-form approximation good to
+about seven significant figures and could not meet 1e-9 on the 68/95 figures in
+[chapter 9](ch09-distributions.md). The exceptions were per quantity, with a
+written reason, rather than a relaxed global tolerance — and that is what made
+them worth reporting rather than living with. The runtime now computes the
+normal tail from the incomplete gamma, agrees to about 4e-14, and the
+exceptions are gone.
+
+The list includes the seven chi-square tail probabilities down to 9.5e-111 that
+used to underflow to zero, and both odds-ratio estimators from Fisher's exact
+test.
 
 ## Check three: figures come from the data
 
