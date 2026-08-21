@@ -30,3 +30,15 @@ println("sd     " + str(s.sd))
 histogram(waiting, {bins: 6})
 histogram(waiting, {bins: 24})
 histogram(waiting, {bins: 90})
+
+ecdf_plot(waiting, {
+    xlabel: "minutes until the next eruption",
+    ylabel: "proportion of eruptions at or below"
+})
+
+# bandwidth chosen for you: 3.99
+density_plot(waiting)
+# eight bumps
+density_plot(waiting, {bandwidth: 1.0})
+# one
+density_plot(waiting, {bandwidth: 12.0})

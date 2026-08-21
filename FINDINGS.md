@@ -1,6 +1,6 @@
 # BioLang findings from writing this book
 
-Nine issues found while writing thirteen chapters against the runtime, each hit
+Ten issues found while writing thirteen chapters against the runtime, each hit
 by trying to do something a statistics course needs and each verified against R
 4.6.1 or against the source.
 
@@ -9,7 +9,8 @@ because a callout in a statistics book helps that book's readers and does
 nothing for the runtime. Items 1 to 4 change answers; the rest are traps,
 precision limits, or ergonomics.
 
-Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`.
+Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the two
+items marked fixed were fixed in `3c47bde` and `9b128ae`.
 
 ---
 
@@ -175,6 +176,18 @@ unit.
 scripts previously string-replaced the rendered SVG; that workaround is now
 deleted.
 
+## 10. There was no way to show a distribution without choosing a bin width — **fixed**
+
+The histogram was the only distribution plot, and chapter 3 is largely about
+the fact that a histogram's shape is partly the author's choice. The book could
+make that argument and then had nothing to offer instead.
+
+**Fixed** by adding `ecdf_plot` and `density_plot`. The ECDF has no smoothing
+parameter and is drawn as a genuine step function; the density's bandwidth is
+an explicit option whose default is R's `bw.nrd0`, matched to twelve places
+including the fallback chain for columns where every measure of spread is zero.
+Fifteen mutants, all caught.
+
 ---
 
 ## On replacing the plotting stack
@@ -198,8 +211,14 @@ beside the work making a 4.2 MiB GPU stack removable from a 38 MiB binary, and
 badly beside the `-> Str (SVG)` contract that lets figures be inlined into a
 book and printed.
 
-**Suggested order:** finish the `plot.rs` options (scatter, ecdf, density are
-still missing); consider `plotters` as an optional backend for publication-grade
-static charts; and emit ECharts option JSON for the workbench, where a browser
-is already present and interactivity is the actual win. That last one needs no
+**Suggested order:** finish the `plot.rs` options — `ecdf_plot` and
+`density_plot` are now in, and `scatter` is reachable as
+`plot(table, {type: "scatter"})`, which leaves the multi-panel and multi-series
+cases; consider `plotters` as an optional backend for publication-grade static
+charts; and emit ECharts option JSON for the workbench, where a browser is
+already present and interactivity is the actual win. That last one needs no
 Rust dependency at all.
+
+The four hand-written figures have become five: chapter 3's three-bandwidth
+comparison is also hand-drawn, because comparing curves on one pair of axes is
+exactly the multi-series case no builtin covers.

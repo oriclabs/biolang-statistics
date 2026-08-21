@@ -1,0 +1,17 @@
+# Figure: the same 272 waiting times, drawn without a bin width.
+#
+# The histogram on this page needed a `bins` setting, and the picture changed
+# with it. The ECDF has no setting at all: every observation is one step up,
+# and the flat stretch across the middle is the gap between the two humps --
+# the same fact the histogram showed, with nothing chosen by the person
+# drawing it.
+
+import "statdata" as data
+
+let waiting = col(data.load("faithful"), "waiting")
+
+println(ecdf_plot(waiting, {
+    title: "Waiting times, as an empirical CDF (272 eruptions)",
+    xlabel: "minutes until the next eruption",
+    ylabel: "proportion of eruptions at or below"
+}))

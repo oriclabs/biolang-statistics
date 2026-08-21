@@ -149,6 +149,84 @@ picture is mostly noise. Neither is dishonest; both are the same data. When you
 read someone else's histogram, the bin width is part of the argument they are
 making.
 
+## The plot with nothing to choose
+
+There is a way to draw a distribution that has no setting to get wrong. For
+each value on the axis, plot the **proportion of the data at or below it**.
+That is the *empirical cumulative distribution function*, and it uses every
+observation exactly as it is.
+
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch03-faithful-ecdf.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 3.2.</span> The same 272
+waiting times. Each eruption is one step up. The steep stretches are the two
+clusters; the flat stretch across the middle is the gap between them. Nothing
+in this picture was chosen by the person who drew it.</figcaption>
+</figure>
+
+```bio
+ecdf_plot(waiting, {
+    xlabel: "minutes until the next eruption",
+    ylabel: "proportion of eruptions at or below"
+})
+```
+
+It is a staircase because the data is: the curve is genuinely flat between one
+observation and the next, because no eruption waited that long. Reading it
+takes a moment of practice, and then it repays the effort:
+
+- **Steep** means many values close together — a cluster.
+- **Flat** means a gap where nothing happened.
+- Where the curve crosses 0.5, that is the **median**. Here it is around 76,
+  and you can read it straight off the axis.
+- The height at any value is the proportion below it. At 65 minutes the curve
+  is near 0.35, so just over a third of waits are shorter than 65.
+
+Both plots show the same two humps. The histogram shows them more obviously and
+the ECDF shows them more honestly, which is why it is worth having both.
+
+<div class="not-true">
+
+**Not true.** A smooth density curve avoids the bin-width problem.
+
+It looks like it has escaped the choice. It has renamed it. Instead of a bin
+width a density has a **bandwidth**, and the picture changes with it in exactly
+the same way:
+
+```bio
+# bandwidth chosen for you: 3.99
+density_plot(waiting)
+# eight bumps
+density_plot(waiting, {bandwidth: 1.0})
+# one
+density_plot(waiting, {bandwidth: 12.0})
+```
+
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch03-bandwidth-choice.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 3.3.</span> The same 272
+waiting times, smoothed three ways, on one shared pair of axes. The ticks along
+the bottom are the eruptions themselves. At bandwidth 1 the curve has eight
+bumps and is mostly counting individual eruptions; at 12 it has one and the gap
+has been smoothed away; the default finds the two that are really
+there.</figcaption>
+</figure>
+
+A smooth curve is not more trustworthy than a bar chart. It is a bar chart with
+the choice moved somewhere less visible, and with the added suggestion that
+something was measured between the points where nothing was.
+
+The default is worth knowing rather than trusting. BioLang picks it with
+**Silverman's rule** — roughly, the spread of the data divided by a power of how
+much data there is — which is the same rule R uses and is a reasonable guess for
+one hump. It has no way of knowing your data has two. Draw more than one.
+
+</div>
+
 ## The other reason to look
 
 The second job of a plot is catching the things that are not statistics
@@ -166,7 +244,9 @@ tell you; the test will just quietly return a wrong answer.
 - A single number cannot describe a distribution with two humps, and will not
   warn you that it failed.
 - Match the plot to the type and number of variables.
-- Bin width is an argument, not a setting.
+- Bin width is an argument, not a setting — and a density's bandwidth is the
+  same argument in smoother clothes.
+- The ECDF has no such setting at all, and is worth learning to read.
 - Most data problems are visible and are not statistical.
 
 Next: [the centre](ch04-centre.md) — the mean, the median, and how to tell
