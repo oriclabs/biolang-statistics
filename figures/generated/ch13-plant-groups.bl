@@ -1,0 +1,12 @@
+# Figure: dried plant weight under a control and two treatments.
+#
+# Ten plants per group. The groups overlap heavily, which is the honest picture
+# of what a difference of this size looks like in data this small -- and the
+# reason the eye is a poor judge of whether the treatments did anything.
+
+import "statdata" as data
+
+let pg = data.load("PlantGrowth")
+println(stats_group_plot(col(pg, "weight"), col(pg, "group"), {
+    title: "Dried plant weight by treatment group (10 plants each)"
+}))

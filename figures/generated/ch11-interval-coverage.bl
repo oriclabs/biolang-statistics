@@ -1,0 +1,77 @@
+# Figure: one hundred 95% confidence intervals for the same fixed quantity.
+#
+# There is no plot builtin for this, so the SVG is assembled here. It is the
+# one picture that makes a confidence interval mean what it actually means:
+# the intervals move from sample to sample, the truth does not, and about five
+# in a hundred miss.
+
+import "statdata" as data
+
+let w = col(data.load("faithful"), "waiting")
+let truth = mean(w)
+
+set_seed(20260821)
+let intervals = map(range(0, 100), |i| {
+    let t = ttest_one(sample(w, 30), 0.0)
+    {lower: t.confidence_lower, upper: t.confidence_upper}
+})
+
+# Axis limits, rounded outward so no interval is clipped.
+let lows = map(intervals, |v| v.lower)
+let highs = map(intervals, |v| v.upper)
+let lo = min(lows) - 1.0
+let hi = max(highs) + 1.0
+
+let width = 860.0
+let height = 520.0
+let left = 55.0
+let right = width - 20.0
+let top = 46.0
+let bottom = height - 42.0
+
+fn x_of(value) { left + (right - left) * (value - lo) / (hi - lo) }
+
+let parts = map(enumerate(intervals), |item| {
+    let i = item[0]
+    let v = item[1]
+    let y = top + (bottom - top) * i / 100.0
+    let misses = v.upper < truth or v.lower > truth
+    let colour = if misses { "#d1495b" } else { "#8fa8c4" }
+    let thickness = if misses { "2.4" } else { "1.4" }
+    "<line x1=\"" + str(round(x_of(v.lower), 2)) + "\" y1=\"" + str(round(y, 2)) +
+      "\" x2=\"" + str(round(x_of(v.upper), 2)) + "\" y2=\"" + str(round(y, 2)) +
+      "\" stroke=\"" + colour + "\" stroke-width=\"" + thickness + "\" />"
+})
+
+let missed = len(filter(intervals, |v| v.upper < truth or v.lower > truth))
+
+let axis_ticks = map([50, 60, 70, 80, 90], |t|
+    "<line x1=\"" + str(round(x_of(t), 2)) + "\" y1=\"" + str(bottom) +
+      "\" x2=\"" + str(round(x_of(t), 2)) + "\" y2=\"" + str(bottom + 5.0) +
+      "\" stroke=\"#333\" stroke-width=\"1\" />" +
+    "<text x=\"" + str(round(x_of(t), 2)) + "\" y=\"" + str(bottom + 19.0) +
+      "\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\">" + str(t) + "</text>")
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"One hundred 95 percent confidence intervals for the mean waiting time; " +
+  str(missed) + " of them miss the true value\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"25\" text-anchor=\"middle\" font-size=\"16\" font-family=\"sans-serif\">" +
+  "One hundred 95% intervals for the same fixed mean</text>" +
+  join(parts, "") +
+  "<line x1=\"" + str(round(x_of(truth), 2)) + "\" y1=\"" + str(top - 8.0) +
+  "\" x2=\"" + str(round(x_of(truth), 2)) + "\" y2=\"" + str(bottom) +
+  "\" stroke=\"#333\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\" />" +
+  "<text x=\"" + str(round(x_of(truth) + 8.0, 2)) + "\" y=\"" + str(top - 12.0) +
+  "\" font-size=\"12\" font-family=\"sans-serif\">true mean 70.90</text>" +
+  "<line x1=\"" + str(left) + "\" y1=\"" + str(bottom) + "\" x2=\"" + str(right) +
+  "\" y2=\"" + str(bottom) + "\" stroke=\"#333\" stroke-width=\"1\" />" +
+  join(axis_ticks, "") +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"" + str(height - 8.0) +
+  "\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\">mean waiting time (minutes)</text>" +
+  "<text x=\"" + str(left) + "\" y=\"" + str(height - 8.0) +
+  "\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#d1495b\">" + str(missed) +
+  " of 100 miss</text>" +
+  "</svg>")

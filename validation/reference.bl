@@ -79,3 +79,43 @@ emit("sleep.unpaired.p", unpaired.p_value)
 emit("sleep.paired.t", paired.statistic)
 emit("sleep.paired.df", paired.df)
 emit("sleep.paired.p", paired.p_value)
+
+# Chapters 11 and 13: intervals, ANOVA and the adjusted follow-ups.
+let pg = data.load("PlantGrowth")
+let pg_weight = col(pg, "weight")
+let pg_group = col(pg, "group")
+fn pick(g) { map(filter(zip(pg_weight, pg_group), |r| r[1] == g), |r| r[0]) }
+
+for name in ["ctrl", "trt1", "trt2"] {
+    let x = pick(name)
+    let ci = ttest_one(x, 0.0)
+    emit("plant." + name + ".mean", mean(x))
+    emit("plant." + name + ".ci.lower", ci.confidence_lower)
+    emit("plant." + name + ".ci.upper", ci.confidence_upper)
+}
+
+let fit = anova([pick("ctrl"), pick("trt1"), pick("trt2")])
+emit("plant.anova.f", fit.f_statistic)
+emit("plant.anova.df.between", fit.df_between)
+emit("plant.anova.df.within", fit.df_within)
+emit("plant.anova.p", fit.p_value)
+emit("plant.anova.eta2", fit.eta_squared)
+
+let pairs = [ttest(pick("ctrl"), pick("trt1")).p_value,
+             ttest(pick("ctrl"), pick("trt2")).p_value,
+             ttest(pick("trt1"), pick("trt2")).p_value]
+let adjusted = p_adjust(pairs, "bh")
+emit("plant.pair.ctrl.trt1.p", pairs[0])
+emit("plant.pair.ctrl.trt2.p", pairs[1])
+emit("plant.pair.trt1.trt2.p", pairs[2])
+emit("plant.pair.ctrl.trt2.bh", adjusted[1])
+emit("plant.pair.trt1.trt2.bh", adjusted[2])
+
+let sprays = data.load("InsectSprays")
+let spray_count = col(sprays, "count")
+let spray_name = col(sprays, "spray")
+for s in ["A", "C", "F"] {
+    let x = map(filter(zip(spray_count, spray_name), |r| r[1] == s), |r| r[0])
+    emit("spray." + s + ".mean", mean(x))
+    emit("spray." + s + ".sd", stdev(x))
+}

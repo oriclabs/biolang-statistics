@@ -2,25 +2,271 @@
 
 <div class="plainly">
 
-**Not written yet.** This chapter is planned and outlined; the prose, the code
-and the figures are not done. The outline below is what it will cover, so the
-shape of the book is visible while it is being written.
+**In one sentence.** An estimate on its own is a guess with the uncertainty
+deleted; a confidence interval puts the uncertainty back, and the "95%" describes
+the *method*, not the particular interval you are holding.
 
 </div>
 
-Turning a standard error into an interval; what the 95% refers to; intervals for means, proportions and differences; the bootstrap.
+[Chapter 10](ch10-sampling.md) established that every estimate would have come
+out differently with a different sample, and gave us a number for how
+differently: the standard error. This chapter turns that into something you can
+report.
 
-## Planned sections
+## From an estimate to a range
 
-- From standard error to interval
-- What the 95% is actually a property of
-- Intervals for means, proportions and differences
-- Margin of error and critical values
-- Bootstrap intervals when the formula does not apply
+Take 30 Old Faithful waiting times and ask what the mean waiting time is.
 
-## Status
+```bio
+import "statdata" as data
 
-Nothing in this chapter has been written, run or checked. When it is, every
-number it prints will be produced by the code beside it and verified against R,
-the same way as [chapter 3](ch03-looking-at-data.md) and
-[chapter 10](ch10-sampling.md).
+let w = col(data.load("faithful"), "waiting")
+set_seed(20260821)
+let s = sample(w, 30)
+let t = ttest_one(s, 0.0)
+
+println("sample mean " + str(mean(s)))
+println("std error   " + str(t.standard_error))
+println("95% CI      " + str(round(t.confidence_lower, 3)) + " to " + str(round(t.confidence_upper, 3)))
+```
+
+```text
+sample mean 69.13333333333334
+std error   2.5707163156363495
+95% CI      63.876 to 74.391
+```
+
+The recipe is the obvious one: take the estimate and go out a couple of standard
+errors either side.
+
+> interval = estimate ± (critical value × standard error)
+
+For a mean the critical value comes from the t-distribution — about 2 for
+moderate samples, larger for small ones because small samples are less certain
+about their own spread. That is the whole formula.
+
+We happen to know the truth here: the mean of all 272 eruptions is 70.897. Our
+interval, 63.9 to 74.4, contains it. Good — but that was one sample. The
+interesting question is what happens across many.
+
+## What the 95% actually refers to
+
+Here is the experiment that settles it. Draw a sample of 30, build a 95%
+interval, and check whether it contains the true mean. Two thousand times.
+
+```bio
+let truth = mean(w)
+fn covers(n) {
+    let interval = ttest_one(sample(w, n), 0.0)
+    interval.confidence_lower <= truth and truth <= interval.confidence_upper
+}
+
+set_seed(20260821)
+let hits = filter(map(range(0, 2000), |i| covers(30)), |c| c)
+println("intervals built      2000")
+println("containing the truth " + str(len(hits)))
+```
+
+```text
+intervals built      2000
+containing the truth 1907
+```
+
+1907 out of 2000 — **95.35%**. The procedure does what it says on the tin.
+
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch11-interval-coverage.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 11.1.</span> One hundred 95%
+intervals, each from its own sample of 30. The dashed line is the true mean,
+which never moves. The intervals move. Four of these hundred miss it entirely,
+and are drawn in red.</figcaption>
+</figure>
+
+Look at what varies in that picture and what does not. **The true mean is
+fixed** — it is a property of the geyser, not of our sampling. **The intervals
+move**, because each comes from a different sample.
+
+That is the whole reason for the awkward phrasing statisticians insist on:
+
+<div class="not-true">
+
+**Not true.** There is a 95% probability the true value lies inside this
+interval.
+
+The true value is a fixed number. This particular interval either contains it or
+does not — the probability is 1 or 0, and you do not know which. Four of the
+hundred intervals in Figure 11.1 do not contain it, and nothing about those four
+looks any different from the rest.
+
+What is 95% is the **procedure**: intervals built this way capture the truth
+95% of the time. You are not making a probability statement about the truth;
+you are using a method with a known long-run success rate.
+
+If you genuinely want "there is a 95% probability the parameter lies in here",
+that is a Bayesian credible interval. It is a different object, it requires you
+to state a prior, and it answers a different question. Both are legitimate; they
+are not interchangeable.
+
+</div>
+
+In practice, "we are 95% confident the mean lies between 63.9 and 74.4" is
+acceptable shorthand, as long as you know what it is shorthand *for*. The
+misreading becomes dangerous when people start treating the interval as a
+probability distribution over the parameter and reasoning about "the chance it's
+above 70".
+
+## Width is the useful part
+
+```bio
+for n in [10, 30, 100] {
+    set_seed(99)
+    let interval = ttest_one(sample(w, n), 0.0)
+    println("n = " + str(n) + "  width " + str(round(interval.confidence_upper - interval.confidence_lower, 3)))
+}
+```
+
+```text
+n = 10  width 18.655
+n = 30  width 10.541
+n = 100  width 5.381
+```
+
+Ten observations buy you an answer good to ±9 minutes. A hundred buy ±2.7. The
+√n law from chapter 10 again: ten times the data, about three times narrower.
+
+**The width is the honest summary of what a study achieved.** A narrow interval
+means the study pinned the answer down. A wide one means it did not, whatever
+the point estimate says and whatever the p-value says.
+
+This is why the interval is the right thing to report when a test comes back
+non-significant:
+
+- "No significant difference (95% CI −0.2 to +0.3 hours)" — the study looked,
+  and any real effect must be small.
+- "No significant difference (95% CI −4 to +9 hours)" — the study learned
+  nothing.
+
+Both have p > 0.05. They are completely different results, and the p-value
+cannot tell them apart.
+
+## Two intervals are not a comparison
+
+Plant growth was measured under a control and two treatments.
+
+```bio
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+
+for name in ["trt1", "trt2"] {
+    let x = pick(name)
+    let interval = ttest_one(x, 0.0)
+    println(name + " mean " + str(round(mean(x), 4)) +
+            "  CI " + str(round(interval.confidence_lower, 3)) +
+            " to " + str(round(interval.confidence_upper, 3)))
+}
+```
+
+```text
+trt1 mean 4.661  CI 4.093 to 5.229
+trt2 mean 5.526  CI 5.209 to 5.843
+```
+
+The two intervals **overlap**: trt1 reaches up to 5.229, trt2 starts at 5.209.
+The standard move at this point is to conclude the treatments do not differ
+significantly.
+
+```bio
+println("difference p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5)))
+```
+
+```text
+difference p 0.00752
+```
+
+p = 0.0075. Strongly significant, from data whose intervals overlap.
+
+<div class="not-true">
+
+**Not true.** Overlapping confidence intervals mean the difference is not
+significant.
+
+Comparing two separate intervals is not the same as testing the difference. The
+uncertainty in a difference is smaller than the sum of the two individual
+uncertainties, so the interval you need is the one built around the difference
+itself — not the two built around the separate means.
+
+Overlap can go with a significant difference, as here. The reverse — non-overlap
+with a non-significant difference — is much rarer but also possible.
+
+**If the question is about a difference, put the interval on the difference.**
+
+</div>
+
+The correct interval to report for this comparison is on the difference in
+means, and the paired case in [chapter 12](ch12-tests-and-p-values.md) makes
+the same point from the other direction.
+
+## When there is no formula
+
+The ± formula assumes you know the sampling distribution of your statistic. For
+a mean, theory supplies it. For a median, a trimmed mean, a correlation, a ratio
+of two quantities, or almost anything else you might actually want, it may not.
+
+The **bootstrap** sidesteps the theory. Treat your sample as a stand-in for the
+population, resample from it with replacement many times, and look at the spread
+of the statistic across those resamples.
+
+```bio
+let boot = stats_uncertainty(w, {statistic: "mean", seed: 20260821})
+println("estimate " + str(round(boot.estimate, 4)))
+println("lower    " + str(round(boot.lower, 4)))
+println("upper    " + str(round(boot.upper, 4)))
+println("std err  " + str(round(boot.standard_error, 4)))
+```
+
+```text
+estimate 70.8971
+lower    69.3009
+upper    72.5077
+std err  0.8351
+```
+
+The bootstrap requires no formula for the standard error of a mean, and would
+have worked identically had we asked for a median.
+
+What it cannot do is rescue a broken sample. Resampling your data reproduces
+whatever is in your data — including its bias. If your sample was collected
+badly, the bootstrap will give you a confident, narrow, wrong interval. It
+quantifies *sampling* uncertainty and nothing else: not measurement error, not
+confounding, not selection.
+
+## Proportions, briefly
+
+For a proportion the same shape applies with a different standard error:
+
+> SE = √( p(1−p) / n )
+
+with two warnings. The approximation is poor when p is near 0 or 1, or when n is
+small — better intervals exist for that case. And an interval for a proportion
+can extend below 0 or above 1, which is a signal you are using the wrong method,
+not a discovery about the world.
+
+## What to remember
+
+- Report an interval, not just an estimate. An estimate alone hides the
+  uncertainty.
+- The 95% is a property of the procedure across repeated samples, not of the
+  interval in front of you.
+- The truth is fixed; the intervals move. That is what Figure 11.1 shows.
+- Width is the honest measure of what a study achieved — especially when
+  nothing came out significant.
+- Do not compare two intervals. Put an interval on the difference.
+- The bootstrap gives an interval when no formula does, and cannot fix bias.
+
+Next: [tests and p-values](ch12-tests-and-p-values.md), which is the same
+machinery pointed at a different question — and the place where it most often
+goes wrong.

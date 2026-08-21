@@ -76,3 +76,40 @@ emit("sleep.unpaired.p", unpaired$p.value)
 emit("sleep.paired.t", paired$statistic)
 emit("sleep.paired.df", paired$parameter)
 emit("sleep.paired.p", paired$p.value)
+
+# Chapters 11 and 13: intervals, ANOVA and the adjusted follow-ups.
+# Simulated quantities are not compared here -- the two runtimes have different
+# generators, so a coverage rate would only ever agree approximately. What is
+# compared is everything with a closed form.
+g <- function(x) PlantGrowth$weight[PlantGrowth$group == x]
+for (name in c("ctrl", "trt1", "trt2")) {
+  x <- g(name)
+  ci <- t.test(x)
+  emit(paste0("plant.", name, ".mean"), mean(x))
+  emit(paste0("plant.", name, ".ci.lower"), ci$conf.int[1])
+  emit(paste0("plant.", name, ".ci.upper"), ci$conf.int[2])
+}
+fit <- summary(aov(weight ~ group, data = PlantGrowth))[[1]]
+emit("plant.anova.f", fit[1, 4])
+emit("plant.anova.df.between", fit[1, 1])
+emit("plant.anova.df.within", fit[2, 1])
+emit("plant.anova.p", fit[1, 5])
+emit("plant.anova.eta2", fit[1, 2] / (fit[1, 2] + fit[2, 2]))
+
+pairs <- c(
+  t.test(g("ctrl"), g("trt1"), var.equal = TRUE)$p.value,
+  t.test(g("ctrl"), g("trt2"), var.equal = TRUE)$p.value,
+  t.test(g("trt1"), g("trt2"), var.equal = TRUE)$p.value
+)
+adjusted <- p.adjust(pairs, "BH")
+emit("plant.pair.ctrl.trt1.p", pairs[1])
+emit("plant.pair.ctrl.trt2.p", pairs[2])
+emit("plant.pair.trt1.trt2.p", pairs[3])
+emit("plant.pair.ctrl.trt2.bh", adjusted[2])
+emit("plant.pair.trt1.trt2.bh", adjusted[3])
+
+for (s in c("A", "C", "F")) {
+  x <- InsectSprays$count[InsectSprays$spray == s]
+  emit(paste0("spray.", s, ".mean"), mean(x))
+  emit(paste0("spray.", s, ".sd"), sd(x))
+}

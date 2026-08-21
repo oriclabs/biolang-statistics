@@ -2,6 +2,9 @@
 
 <div class="plainly">
 
+**ANOVA** — analysis of variance: a single test of whether any of several group
+means differ. It never says which ones. See [chapter 13](ch13-comparing-groups.md).
+
 **Being written alongside the chapters.** Terms are added here as the chapter
 that introduces them is written, so that every entry is one the book actually
 uses and defines. The entries below cover the chapters that are finished.
@@ -11,6 +14,10 @@ uses and defines. The entries below cover the chapters that are finished.
 **Bimodal** — having two humps. A bimodal distribution usually means two
 different things have been mixed together, and its mean can be a value that
 almost never occurs. See [chapter 3](ch03-looking-at-data.md).
+
+**Bootstrap** — estimating uncertainty by resampling your own data with
+replacement, instead of relying on a formula. Quantifies sampling uncertainty
+only; it cannot repair a biased sample.
 
 **Central limit theorem** — the result that the distribution of a sample mean
 becomes bell-shaped as the sample grows, whatever shape the underlying data has.
@@ -22,8 +29,19 @@ that variability can be compared across quantities on different scales. Needs a
 true zero; meaningless for temperatures in Celsius. See
 [chapter 5](ch05-spread.md).
 
+**Confidence interval** — a range built by a procedure that captures the true
+value a stated percentage of the time across repeated samples. The percentage
+describes the procedure, not the interval in your hand. See
+[chapter 11](ch11-confidence-intervals.md).
+
+**Credible interval** — the Bayesian counterpart, which *does* say there is a
+95% probability the parameter lies inside. Requires a prior.
+
 **Distribution** — the full account of which values occur and how often, as
 opposed to any single summary of it.
+
+**Eta squared (η²)** — the share of total variation explained by group
+membership. An effect size for ANOVA.
 
 **Experimental unit** — the thing that was independently sampled or assigned.
 Measuring one subject six times gives six measurements but one unit, and
@@ -57,6 +75,9 @@ is. See [chapter 12](ch12-tests-and-p-values.md).
 **p-value** — the probability of a result at least as extreme as the one
 observed, assuming the null hypothesis is true. Not the probability that the
 null is true; not the probability the result was chance.
+
+**Permutation test** — shuffling the group labels many times to see how often
+chance produces a difference as large as the observed one. Assumes very little.
 
 **Population** — everything you would like to draw a conclusion about.
 
@@ -95,3 +116,6 @@ end. Costs almost nothing on clean data and protects against bad values.
 
 **Type II error** — failing to reject a null that is false; a false negative.
 Its rate is β.
+
+**Welch's t-test** — a two-sample t-test that does not assume equal variances.
+The better default. BioLang's `ttest` is the equal-variance version.
