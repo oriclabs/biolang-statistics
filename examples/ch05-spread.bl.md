@@ -71,16 +71,16 @@ skew has already dragged sideways. Comparing them is another free diagnostic.
 
 ## The same keystroke again
 
-In [chapter 4](ch04-centre.md), one mistyped value moved the mean by 76 and
+In [chapter 4](ch04-centre.md), one mistyped value moved the mean by 78 and
 left the median alone. Here is what it does to spread:
 
 ```bio
-let typo = concat(slice(speed, 0, 99), [8520.0])
+let typo = concat(slice(speed, 0, 99), [8700.0])
 println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo)))
 ```
 
-The standard deviation went from 79 to 771. **Ten times bigger, from one wrong
-digit in a hundred values.**
+The standard deviation went from 79 to 789 — **ten times bigger, to the digit,
+from one wrong keystroke in a hundred values.**
 
 The IQR moved from 85 to 92.5 and the MAD from 45 to 50 — barely, and only
 because adding a value shifts which observations sit at the quartiles.

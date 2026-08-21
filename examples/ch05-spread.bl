@@ -21,7 +21,7 @@ fn mad(x) {
 println("ozone  sd " + str(stdev(ozone)) + "  iqr " + str(iqr(ozone)) + "  mad " + str(mad(ozone)))
 println("speed  sd " + str(stdev(speed)) + "  iqr " + str(iqr(speed)) + "  mad " + str(mad(speed)))
 
-let typo = concat(slice(speed, 0, 99), [8520.0])
+let typo = concat(slice(speed, 0, 99), [8700.0])
 println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo)))
 
 println("cv ozone " + str(stdev(ozone) / mean(ozone)))

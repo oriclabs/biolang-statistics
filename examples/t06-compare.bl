@@ -1,0 +1,35 @@
+# Lesson 6: Compare two groups properly
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/t06-compare.bl
+
+import "statdata" as data
+
+let extra = col(data.load("sleep"), "extra")
+let drug1 = slice(extra, 0, 10)
+let drug2 = slice(extra, 10, 20)
+
+println("drug 1 mean " + str(mean(drug1)))
+println("drug 2 mean " + str(round(mean(drug2), 2)))
+println("difference  " + str(round(mean(drug2) - mean(drug1), 2)))
+
+let wrong = ttest(drug1, drug2)
+println("as 20 patients: p = " + str(round(wrong.p_value, 5)))
+
+println("patient  drug 1  drug 2  gain")
+for i in range(0, 10) {
+    println(pad_left(str(i + 1), 6, " ") + "  " +
+            pad_left(str(float(drug1[i])), 6, " ") + "  " +
+            pad_left(str(float(drug2[i])), 6, " ") + "  " +
+            pad_left(str(round(float(drug2[i]) - float(drug1[i]), 1)), 4, " "))
+}
+
+println("spread between patients " + str(round(stdev(drug1), 2)))
+println("spread of the gains     " +
+        str(round(stdev(map(range(0, 10), |i| float(drug2[i]) - float(drug1[i]))), 2)))
+
+let right = ttest_paired(drug1, drug2)
+println("as 10, twice  : p = " + str(round(right.p_value, 6)))

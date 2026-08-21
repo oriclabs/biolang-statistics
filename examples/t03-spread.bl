@@ -1,0 +1,25 @@
+# Lesson 3: One bad keystroke
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/t03-spread.bl
+
+import "statdata" as data
+
+let speed = col(data.load("morley"), "Speed")
+
+fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
+
+println("mean   " + str(mean(speed)))
+println("median " + str(median(speed)))
+println("sd     " + str(round(stdev(speed), 1)))
+println("iqr    " + str(iqr(speed)))
+
+let typo = concat(slice(speed, 0, 99), [8700.0])
+
+println("mean   " + str(mean(speed)) + " -> " + str(mean(typo)))
+println("median " + str(median(speed)) + " -> " + str(median(typo)))
+println("sd     " + str(round(stdev(speed), 1)) + " -> " + str(round(stdev(typo), 1)))
+println("iqr    " + str(iqr(speed)) + " -> " + str(iqr(typo)))

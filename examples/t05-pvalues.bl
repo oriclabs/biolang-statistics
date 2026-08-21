@@ -1,0 +1,31 @@
+# Lesson 5: Ask for a p-value
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/t05-pvalues.bl
+
+import "statdata" as data
+
+let waiting = col(data.load("faithful"), "waiting")
+
+set_seed(20260821)
+let shuffled = sample(waiting, 272)
+let left = slice(shuffled, 0, 136)
+let right = slice(shuffled, 136, 272)
+
+let once = ttest(left, right)
+println("one split: p = " + str(round(once.p_value, 4)))
+
+set_seed(20260821)
+let ps = map(range(0, 1000), |i| {
+    let s = sample(waiting, 272)
+    ttest(slice(s, 0, 136), slice(s, 136, 272)).p_value
+})
+
+println("1000 splits of the same data:")
+println("  p below 0.05  " + str(len(filter(ps, |p| p < 0.05))))
+println("  p below 0.01  " + str(len(filter(ps, |p| p < 0.01))))
+println("  smallest p    " + str(round(min(ps), 5)))
+println("  median p      " + str(round(median(ps), 3)))

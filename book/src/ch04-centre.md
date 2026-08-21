@@ -108,20 +108,20 @@ median 850.0
 ```
 
 Symmetric data: the two agree, as they should. Now suppose the last value was
-mistyped — 852 entered as 8520, one extra zero:
+mistyped — 870 entered as 8700, one extra zero:
 
 ```bio
-let typo = concat(slice(speed, 0, 99), [8520.0])
+let typo = concat(slice(speed, 0, 99), [8700.0])
 println("mean with typo   " + str(mean(typo)))
 println("median with typo " + str(median(typo)))
 ```
 
 ```text
-mean with typo   928.9
+mean with typo   930.7
 median with typo 850.0
 ```
 
-One keystroke moved the mean by 76 — a shift far larger than the real
+One keystroke moved the mean by 78 — a shift far larger than the real
 experimental variation the whole study was trying to measure. The median did
 not move at all.
 

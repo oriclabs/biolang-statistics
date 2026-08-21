@@ -83,6 +83,5 @@ same picture on every machine.
 - **The prose.** No script can tell you an explanation is wrong. The
   [misconceptions list](appendix-misconceptions.md) was checked against standard
   references by hand.
-- **Lessons not yet written.** All fifteen chapters are written and checked.
-  Tutorial lessons 2 to 6 are still marked *not written yet* and have been
-  through none of this.
+- **Nothing else.** All fifteen chapters and all six tutorial lessons are
+  written, and every code block in them goes through check one.

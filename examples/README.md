@@ -34,3 +34,8 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch14-counts-and-tables.bl` | 14. Counts and tables |
 | `ch15-correlation-and-regression.bl` | 15. Correlation and regression |
 | `t01-look.bl` | Lesson 1: Load something and look at it |
+| `t02-centre.bl` | Lesson 2: The centre that lies |
+| `t03-spread.bl` | Lesson 3: One bad keystroke |
+| `t04-uncertainty.bl` | Lesson 4: Your answer would have wobbled |
+| `t05-pvalues.bl` | Lesson 5: Ask for a p-value |
+| `t06-compare.bl` | Lesson 6: Compare two groups properly |

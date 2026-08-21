@@ -20,7 +20,7 @@ let speed = col(data.load("morley"), "Speed")
 println("mean   " + str(mean(speed)))
 println("median " + str(median(speed)))
 
-let typo = concat(slice(speed, 0, 99), [8520.0])
+let typo = concat(slice(speed, 0, 99), [8700.0])
 println("mean with typo   " + str(mean(typo)))
 println("median with typo " + str(median(typo)))
 

@@ -1,0 +1,24 @@
+# Lesson 2: The centre that lies
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/t02-centre.bl
+
+import "statdata" as data
+
+let air = data.load("airquality")
+let ozone = filter(col(air, "Ozone"), |v| v != nil and v != "")
+
+println("days measured " + str(len(ozone)))
+println("mean          " + str(round(mean(ozone), 2)))
+println("median        " + str(median(ozone)))
+
+println("biggest        " + str(max(ozone)))
+println("smallest       " + str(min(ozone)))
+println("above the mean " + str(len(filter(ozone, |v| v > mean(ozone)))))
+println("below the mean " + str(len(filter(ozone, |v| v < mean(ozone)))))
+
+let logged = map(ozone, |v| log(float(v)))
+println("geometric mean " + str(round(exp(mean(logged)), 2)))
