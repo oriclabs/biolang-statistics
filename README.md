@@ -117,9 +117,13 @@ appear as claims to be corrected rather than as text to be quoted.
 
 ## Status
 
-Written and checked: the introduction, chapters 3 to 15 — the whole
-course — and the reference appendices. Chapters 1 and 2 are front matter and
-are outlined; tutorial lessons 2 to 6 are outlined. Both say so in the book. Nothing is presented as finished when it is not.
+Complete and checked: the introduction, all fifteen chapters, all six tutorial
+lessons and the reference appendices. Every one of the 87 code blocks runs and
+prints what the book shows, and 182 quantities are cross-checked against R
+4.6.1 — see [how the numbers were checked](book/src/appendix-validation.md).
+
+What is not covered by a script is stated there too: the hand-drawn concept
+diagrams, and the prose itself.
 
 ## Licence
 
