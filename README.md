@@ -84,9 +84,9 @@ appear as claims to be corrected rather than as text to be quoted.
 
 ## Status
 
-Written and checked: the introduction, chapter 3, chapter 10, and the reference
-appendices. The remaining chapters are outlined and marked as unwritten in the
-book itself. Nothing is presented as finished when it is not.
+Written and checked: the introduction, chapters 3, 4, 5, 10 and 12, and the
+reference appendices. The remaining nine chapters are outlined and marked as
+unwritten in the book itself. Nothing is presented as finished when it is not.
 
 ## Licence
 

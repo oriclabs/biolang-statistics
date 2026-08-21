@@ -1,0 +1,18 @@
+# Figure: Michelson's 100 speed-of-light measurements.
+#
+# Symmetric, unlike the ozone data in chapter 4, and the point of the figure is
+# how wide it is: the measurements range over roughly 400 km/s while the
+# quantity being measured did not change at all. That width is the experiment's
+# uncertainty, and it is what a measure of spread has to capture.
+
+import "statdata" as data
+import "lib" as fig
+
+let speed = col(data.load("morley"), "Speed")
+
+let svg = histogram(speed, {
+    bins: 20,
+    title: "Michelson's measured speed of light, 1879 (100 runs, km/s less 299000)"
+})
+
+println(fig.label_axes(svg, "measured speed (km/s less 299000)", "number of runs"))

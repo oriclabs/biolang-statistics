@@ -42,3 +42,40 @@ let o = col(data.load("airquality"), "Ozone")
 let present = filter(o, |v| v != nil and v != "")
 emit("airquality.ozone.missing", len(o) - len(present))
 emit("airquality.ozone.mean.complete", mean(present))
+
+# Chapter 4: the other means, and how far skew separates them.
+let means = stats_means(present)
+emit("ozone.median", median(present))
+emit("ozone.geometric", means.geometric_mean)
+emit("ozone.harmonic", means.harmonic_mean)
+
+# Chapter 5: robust spread, and the coefficient of variation.
+fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
+fn mad_raw(x) {
+    let mid = median(x)
+    median(map(x, |v| abs(v - mid)))
+}
+emit("ozone.iqr", iqr(present))
+emit("ozone.mad.raw", mad_raw(present))
+emit("ozone.cv", stdev(present) / mean(present))
+emit("ozone.q10", quantile(present, 0.10))
+emit("ozone.q90", quantile(present, 0.90))
+emit("morley.iqr", iqr(m))
+emit("morley.mad.raw", mad_raw(m))
+emit("morley.cv", stdev(m) / mean(m))
+emit("morley.trimmed10", mean(slice(sort(m), 10, 90)))
+
+# Chapter 12: Student's sleep data, tested the wrong way and the right way.
+let extra = col(data.load("sleep"), "extra")
+let a = slice(extra, 0, 10)
+let bb = slice(extra, 10, 20)
+let unpaired = ttest(a, bb)
+let paired = ttest_paired(a, bb)
+emit("sleep.drug1.mean", mean(a))
+emit("sleep.drug2.mean", mean(bb))
+emit("sleep.unpaired.t", unpaired.statistic)
+emit("sleep.unpaired.df", unpaired.df)
+emit("sleep.unpaired.p", unpaired.p_value)
+emit("sleep.paired.t", paired.statistic)
+emit("sleep.paired.df", paired.df)
+emit("sleep.paired.p", paired.p_value)

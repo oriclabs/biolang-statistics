@@ -1,0 +1,25 @@
+# Figure: what p-values look like when nothing is going on.
+#
+# Two thousand t-tests between two groups that came from the same pot. Every
+# "difference" tested here is noise, by construction. The histogram is flat:
+# under the null, a p-value is equally likely to be anywhere between 0 and 1,
+# which is why a fixed fraction of null tests land under any threshold you pick.
+
+import "statdata" as data
+import "lib" as fig
+
+let w = col(data.load("faithful"), "waiting")
+
+set_seed(20260821)
+fn null_p() {
+    let forty = sample(w, 40)
+    ttest(slice(forty, 0, 20), slice(forty, 20, 40)).p_value
+}
+let p_values = map(range(0, 2000), |i| null_p())
+
+let svg = histogram(p_values, {
+    bins: 20,
+    title: "2000 t-tests where the two groups are the same population"
+})
+
+println(fig.label_axes(svg, "p-value", "number of tests"))

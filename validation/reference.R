@@ -43,3 +43,36 @@ emit("toothgrowth.len.sd", sd(s))
 o <- airquality$Ozone
 emit("airquality.ozone.missing", sum(is.na(o)))
 emit("airquality.ozone.mean.complete", mean(o, na.rm = TRUE))
+
+# Chapter 4: the other means, and how far skew separates them.
+oc <- na.omit(airquality$Ozone)
+emit("ozone.median", median(oc))
+emit("ozone.geometric", exp(mean(log(oc))))
+emit("ozone.harmonic", 1 / mean(1 / oc))
+
+# Chapter 5: robust spread, and the coefficient of variation. R's mad() applies
+# a 1.4826 consistency constant by default, so the raw definition is used here
+# to match what the book computes and explains.
+emit("ozone.iqr", IQR(oc, type = 7))
+emit("ozone.mad.raw", median(abs(oc - median(oc))))
+emit("ozone.cv", sd(oc) / mean(oc))
+emit("ozone.q10", quantile(oc, 0.10, names = FALSE))
+emit("ozone.q90", quantile(oc, 0.90, names = FALSE))
+emit("morley.iqr", IQR(m, type = 7))
+emit("morley.mad.raw", median(abs(m - median(m))))
+emit("morley.cv", sd(m) / mean(m))
+emit("morley.trimmed10", mean(m, trim = 0.1))
+
+# Chapter 12: Student's sleep data, tested the wrong way and the right way.
+a <- sleep$extra[1:10]
+b <- sleep$extra[11:20]
+unpaired <- t.test(a, b, var.equal = TRUE)
+paired <- t.test(a, b, paired = TRUE)
+emit("sleep.drug1.mean", mean(a))
+emit("sleep.drug2.mean", mean(b))
+emit("sleep.unpaired.t", unpaired$statistic)
+emit("sleep.unpaired.df", unpaired$parameter)
+emit("sleep.unpaired.p", unpaired$p.value)
+emit("sleep.paired.t", paired$statistic)
+emit("sleep.paired.df", paired$parameter)
+emit("sleep.paired.p", paired$p.value)

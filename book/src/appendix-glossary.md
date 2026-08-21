@@ -17,6 +17,11 @@ becomes bell-shaped as the sample grows, whatever shape the underlying data has.
 It is not a rule that switches on at any particular sample size. See
 [chapter 10](ch10-sampling.md).
 
+**Coefficient of variation** — the standard deviation divided by the mean, so
+that variability can be compared across quantities on different scales. Needs a
+true zero; meaningless for temperatures in Celsius. See
+[chapter 5](ch05-spread.md).
+
 **Distribution** — the full account of which values occur and how often, as
 opposed to any single summary of it.
 
@@ -24,13 +29,46 @@ opposed to any single summary of it.
 Measuring one subject six times gives six measurements but one unit, and
 treating them as six is one of the most common ways to overstate a result.
 
+**Geometric mean** — the *n*th root of the product of the values, equivalently
+the mean computed on a log scale. The right average for ratios, growth rates
+and fold-changes. See [chapter 4](ch04-centre.md).
+
+**Harmonic mean** — the reciprocal of the mean of the reciprocals. The right
+average for rates over a fixed distance.
+
+**Interquartile range (IQR)** — the width of the middle half of the data: the
+75th percentile minus the 25th. Unaffected by extreme values.
+
+**MAD** — median absolute deviation: the median distance from the median. The
+median's counterpart to the standard deviation. (R's `mad()` multiplies this by
+1.4826 by default; this book uses the raw definition.)
+
 **Mean** — the balance point of the values: their sum divided by how many there
 are. Sensitive to every value, including wrong ones.
 
 **Median** — the middle value when sorted. Unaffected by how extreme the
 extremes are.
 
+**Null hypothesis** — the specific, boring model a test assumes while computing
+a p-value: no effect, no difference, same population. A p-value is computed
+*given* that this is true, which is why it cannot report the probability that it
+is. See [chapter 12](ch12-tests-and-p-values.md).
+
+**p-value** — the probability of a result at least as extreme as the one
+observed, assuming the null hypothesis is true. Not the probability that the
+null is true; not the probability the result was chance.
+
 **Population** — everything you would like to draw a conclusion about.
+
+**Power** — the probability of detecting an effect that is genuinely there,
+1 − β. Low-powered studies miss real effects, and overstate the ones they find.
+
+**Right-skewed** — piled up at the low end with a long tail to the right. The
+mean sits above the median. The commonest shape in real data.
+
+**Robust** — describing a statistic that a small number of arbitrary values
+cannot move far. The median and IQR are robust; the mean and standard deviation
+are not.
 
 **Sample** — the part of it you actually measured.
 
@@ -48,3 +86,12 @@ with the standard deviation misstates your precision by a factor of √n.
 **Summary statistic** — a single number standing in for a distribution. Every
 one answers a specific question, and returns a plausible-looking number even
 when that question is meaningless for the data.
+
+**Trimmed mean** — the mean after discarding a declared percentage from each
+end. Costs almost nothing on clean data and protects against bad values.
+
+**Type I error** — rejecting a null that is true; a false positive. Its rate is
+α, the threshold you chose.
+
+**Type II error** — failing to reject a null that is false; a false negative.
+Its rate is β.
