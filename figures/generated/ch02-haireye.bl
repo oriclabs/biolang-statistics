@@ -1,0 +1,38 @@
+# Figure: hair and eye colour of 592 statistics students.
+#
+# The chapter prints this as a table of counts. The same numbers as bars make
+# the association visible at a glance: blond hair is overwhelmingly blue-eyed,
+# black hair overwhelmingly brown-eyed, and the two middle groups are mixed.
+#
+# Counts, not rates, so the bar heights are also the group sizes -- brown hair
+# is simply the commonest, which is worth seeing before any test is run on it.
+
+import "statdata" as data
+
+let hair = data.load("haireye")
+let h = col(hair, "Hair")
+let e = col(hair, "Eye")
+let f = col(hair, "Freq")
+
+fn cell(hv, ev) {
+    sum(map(filter(range(0, len(h)), |i| h[i] == hv and e[i] == ev), |i| f[i]))
+}
+
+let counts = table(map(["Black", "Brown", "Red", "Blond"], |hv| {
+    hair: hv,
+    Brown: cell(hv, "Brown"),
+    Blue: cell(hv, "Blue"),
+    Hazel: cell(hv, "Hazel"),
+    Green: cell(hv, "Green")
+}))
+
+println(plot(counts, {
+    type: "bar",
+    x: "hair",
+    y: ["Brown", "Blue", "Hazel", "Green"],
+    title: "Eye colour within each hair colour (592 students)",
+    xlabel: "hair colour",
+    ylabel: "students",
+    width: 820.0,
+    height: 420.0
+}))

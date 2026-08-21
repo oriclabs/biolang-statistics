@@ -1,16 +1,18 @@
 # BioLang findings from writing this book
 
-Ten issues found while writing the fifteen chapters against the runtime, each hit
-by trying to do something a statistics course needs and each verified against R
-4.6.1 or against the source.
+Thirteen issues found while writing the fifteen chapters against the runtime,
+each hit by trying to do something a statistics course needs and each verified
+against R 4.6.1 or against the source.
 
 They are recorded here rather than only in the chapters that mention them,
 because a callout in a statistics book helps that book's readers and does
-nothing for the runtime. Items 1 to 4 change answers; the rest are traps,
-precision limits, or ergonomics.
+nothing for the runtime. Items 1 to 4 and 11 to 13 change what the reader is
+told -- the first four by returning a different number, the last three by
+drawing a different picture. The rest are traps, precision limits, or
+ergonomics.
 
-Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the two
-items marked fixed were fixed in `3c47bde` and `9b128ae`.
+Verified with `bl` built from `crates/bl-runtime` at commit `a54b766`; the five
+items marked fixed were fixed in `3c47bde`, `9b128ae` and `4a64476`.
 
 ---
 
@@ -188,6 +190,50 @@ an explicit option whose default is R's `bw.nrd0`, matched to twelve places
 including the fallback chain for columns where every measure of spread is zero.
 Fifteen mutants, all caught.
 
+## 11. A bar chart's y axis did not start at zero — **fixed**
+
+**Severity: the picture said something the data did not.**
+
+`plot(table, {type: "bar"})` scaled its vertical axis to the range of the data,
+like a scatter plot. Counts of 100 and 104 were therefore drawn as a bar of
+nothing beside a full-height one: a four percent difference rendered as forty
+times.
+
+A bar's length is read as the quantity, which only works from zero. This is the
+best-known way to mislead with a chart and it was the default.
+
+**Fixed.** A bar chart's range now includes zero, and a negative bar hangs below
+the line instead of collapsing. Line and scatter plots still frame the data they
+have, which is right for them because nothing there is read as a length.
+
+## 12. A bar chart could not label its categories — **fixed**
+
+The x column went through the numeric reader, so a column of department names
+became `NaN` and the axis was drawn running 0.0 to 1.0 underneath bars that had
+nothing to do with those numbers. There was no way to get the categories onto
+the axis, which is most of the reason four of this book's figures are
+hand-drawn.
+
+**Fixed** with a category axis for `type: "bar"`, thinning the labels when there
+are more of them than the axis can fit.
+
+## 13. The box plot disagreed with `quantile()` about the quartiles — **fixed**
+
+**Severity: changes the picture, and contradicts the numbers printed beside it.**
+
+`plot(table, {type: "box"})` took `sorted[n / 4]` and `sorted[3 * n / 4]` — the
+nearest-rank rule — while `quantile()` interpolates (type 7, as R does). On this
+book's ozone column that drew the top of the box at 64 next to a printed third
+quartile of 63.25; on ten values 1 to 10 the two rules give 3 and 8 against 3.25
+and 7.75.
+
+The whiskers were worse: they reached to the minimum and maximum, so every
+dataset was drawn as though it had no outliers. Chapter 6 teaches Tukey's
+1.5 x IQR rule, and the runtime's own box plot did not use it.
+
+**Fixed.** Both now share one type-7 helper, whiskers stop at the last value
+within 1.5 IQR of the box, and anything beyond is drawn as its own mark.
+
 ---
 
 ## On replacing the plotting stack
@@ -211,14 +257,26 @@ beside the work making a 4.2 MiB GPU stack removable from a 38 MiB binary, and
 badly beside the `-> Str (SVG)` contract that lets figures be inlined into a
 book and printed.
 
-**Suggested order:** finish the `plot.rs` options — `ecdf_plot` and
-`density_plot` are now in, and `scatter` is reachable as
-`plot(table, {type: "scatter"})`, which leaves the multi-panel and multi-series
-cases; consider `plotters` as an optional backend for publication-grade static
-charts; and emit ECharts option JSON for the workbench, where a browser is
-already present and interactivity is the actual win. That last one needs no
-Rust dependency at all.
+**Suggested order:** finish the `plot.rs` options, then consider `plotters` as
+an optional backend for publication-grade static charts, then emit ECharts
+option JSON for the workbench, where a browser is already present and
+interactivity is the actual win. That last one needs no Rust dependency at all.
 
-The four hand-written figures have become five: chapter 3's three-bandwidth
-comparison is also hand-drawn, because comparing curves on one pair of axes is
-exactly the multi-series case no builtin covers.
+Most of the first step is done. `ecdf_plot` and `density_plot` are in, `scatter`
+is reachable as `plot(table, {type: "scatter"})`, and `y` now takes a list of
+columns, which was the gap behind most of the hand-drawn figures. Chapter 2's
+grouped bar chart is drawn by the builtin, and writing it is what turned up
+items 11 to 13.
+
+Five figures are still hand-written, and they name what is left:
+
+| Figure | What the builtins cannot do |
+|---|---|
+| ch11, 100 confidence intervals | a segment per observation, coloured by a condition |
+| ch14, Berkeley admission rates | gridlines, a second row of labels, an annotated divider |
+| ch15, Anscombe's quartet | small multiples on shared scales |
+| ch07, the log transformation | two panels composed into one figure |
+| ch03, three bandwidths | a rug of the raw observations under the curves |
+
+Small multiples and a rug are the two worth adding next; the other three are
+annotation, which a plotting builtin is arguably the wrong place for.

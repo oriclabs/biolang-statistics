@@ -165,6 +165,53 @@ eyes and 7 have brown. Of the 108 with black hair, 68 have brown eyes and 20
 have blue. That is a strong association, and [chapter 14](ch14-counts-and-tables.md)
 is about measuring it and deciding whether it could be chance.
 
+The same sixteen numbers as bars:
+
+each hair colour. Blond and blue on the right, black and brown on the left, and
+the two middle groups mixed. The heights are counts rather than rates, so the
+groups are also unequal in size — brown hair is simply the commonest, which is
+worth seeing before any test is run on it.</figcaption>
+
+```bio
+fn cell(hv, ev) {
+    sum(map(filter(range(0, len(h)), |i| h[i] == hv and e[i] == ev), |i| f[i]))
+}
+
+let counts = table(map(["Black", "Brown", "Red", "Blond"], |hv| {
+    hair: hv,
+    Brown: cell(hv, "Brown"),
+    Blue: cell(hv, "Blue"),
+    Hazel: cell(hv, "Hazel"),
+    Green: cell(hv, "Green")
+}))
+
+plot(counts, {
+    type: "bar",
+    x: "hair",
+    y: ["Brown", "Blue", "Hazel", "Green"],
+    xlabel: "hair colour",
+    ylabel: "students"
+})
+```
+
+Naming four columns in `y` draws four bars per group on one shared scale, which
+is what makes the groups comparable.
+
+**Not true.** The bars start where the data starts, so the picture is fine.
+
+A bar's length is read as the quantity, which only works if the axis starts at
+zero. Counts of 100 and 104 drawn on an axis running from 100 to 104 become a
+bar of nothing beside a full-height one, and the reader sees a difference of
+forty times where the data holds four percent.
+
+This is the commonest way to mislead with a chart, and it is usually not
+deliberate — most plotting tools scale to the data by default, because that is
+right for a scatter plot and they do not distinguish. Check the axis on every
+bar chart you are shown, including your own.
+
+(A line or scatter plot is a different case: nothing there is read as a length,
+so framing the data it has is the correct behaviour.)
+
 Note what the table is not: it has no mean, no standard deviation and no
 correlation, because none of those exist for labels. Everything you can say
 about this data is a statement about counts and proportions.

@@ -41,3 +41,23 @@ for hv in unique(h) {
         pad_right(str(sum(map(filter(range(0, len(h)), |i| h[i] == hv and e[i] == ev), |i| f[i]))), 8, " "))
     println(pad_right(hv, 12, " ") + join(cells, ""))
 }
+
+fn cell(hv, ev) {
+    sum(map(filter(range(0, len(h)), |i| h[i] == hv and e[i] == ev), |i| f[i]))
+}
+
+let counts = table(map(["Black", "Brown", "Red", "Blond"], |hv| {
+    hair: hv,
+    Brown: cell(hv, "Brown"),
+    Blue: cell(hv, "Blue"),
+    Hazel: cell(hv, "Hazel"),
+    Green: cell(hv, "Green")
+}))
+
+plot(counts, {
+    type: "bar",
+    x: "hair",
+    y: ["Brown", "Blue", "Hazel", "Green"],
+    xlabel: "hair colour",
+    ylabel: "students"
+})
