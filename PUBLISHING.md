@@ -12,7 +12,10 @@ mdbook build book        # -> ./site
 
 ## On lang.bio, as part of the BioLang docs
 
-This is the recommended route, and it needs no infrastructure here.
+**This is wired up.** `biolang-website` commit `45c9e35` adds the checkout, the
+build and the URL assertion. It stays inert until this repository exists at
+`oriclabs/biolang-statistics`, because the workflow cannot check out a
+repository that is not there.
 
 `biolang-website` already publishes six books this way: it checks out the
 content repository at build time, runs `mdbook build`, and copies the result
