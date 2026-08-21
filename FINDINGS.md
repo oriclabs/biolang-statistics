@@ -1,6 +1,6 @@
 # BioLang findings from writing this book
 
-Ten issues found while writing thirteen chapters against the runtime, each hit
+Ten issues found while writing the fifteen chapters against the runtime, each hit
 by trying to do something a statistics course needs and each verified against R
 4.6.1 or against the source.
 

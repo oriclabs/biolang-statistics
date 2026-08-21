@@ -1,0 +1,43 @@
+# 2. Kinds of data
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch02-kinds-of-data.bl
+
+import "statdata" as data
+
+let morley = data.load("morley")
+println("mean of Expt " + str(mean(col(morley, "Expt"))))
+
+let cars = data.load("mtcars")
+
+println("mean of cyl  " + str(round(mean(col(cars, "cyl")), 4)))
+println("mean of am   " + str(round(mean(col(cars, "am")), 4)))
+println("mean of gear " + str(round(mean(col(cars, "gear")), 4)))
+
+let tooth = data.load("ToothGrowth")
+
+println("doses " + str(unique(col(tooth, "dose"))))
+println("supp  " + str(unique(col(tooth, "supp"))))
+
+println("classes " + str(unique(col(data.load("titanic"), "Class"))))
+
+let species = col(data.load("iris"), "Species")
+
+for s in unique(species) {
+    println(s + "  " + str(len(filter(species, |v| v == s))))
+}
+
+let hair = data.load("haireye")
+let h = col(hair, "Hair")
+let e = col(hair, "Eye")
+let f = col(hair, "Freq")
+
+println("            " + join(map(unique(e), |x| pad_right(x, 8, " ")), ""))
+for hv in unique(h) {
+    let cells = map(unique(e), |ev|
+        pad_right(str(sum(map(filter(range(0, len(h)), |i| h[i] == hv and e[i] == ev), |i| f[i]))), 8, " "))
+    println(pad_right(hv, 12, " ") + join(cells, ""))
+}

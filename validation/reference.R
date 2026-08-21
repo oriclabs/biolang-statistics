@@ -216,3 +216,28 @@ for (s in c("A", "C", "F")) {
   g <- InsectSprays$count[InsectSprays$spray == s]
   emit(paste0("spray.", s, ".variance"), var(g))
 }
+
+# Chapter 1: Michelson's five experiments, and the uncertainty on his mean.
+emit("morley.speed.se", sd(morley$Speed) / sqrt(length(morley$Speed)))
+emit("morley.speed.bias", mean(morley$Speed) - 792.458)
+for (k in 1:5) emit(paste0("morley.expt", k, ".mean"), mean(morley$Speed[morley$Expt == k]))
+emit("airquality.rows", nrow(airquality))
+emit("airquality.ozone.present", sum(!is.na(airquality$Ozone)))
+emit("insectsprays.rows", nrow(InsectSprays))
+emit("plantgrowth.rows", nrow(PlantGrowth))
+
+# Chapter 2: means of coded columns, and the hair/eye contingency table.
+emit("mtcars.cyl.mean", mean(mtcars$cyl))
+emit("mtcars.am.mean", mean(mtcars$am))
+emit("mtcars.gear.mean", mean(mtcars$gear))
+emit("morley.expt.mean", mean(morley$Expt))
+he <- margin.table(HairEyeColor, c(1, 2))
+for (hv in dimnames(he)[[1]]) {
+  for (ev in dimnames(he)[[2]]) {
+    emit(paste0("haireye.", tolower(hv), ".", tolower(ev)), he[hv, ev])
+  }
+}
+for (s in levels(iris$Species)) emit(paste0("iris.", s, ".n"), sum(iris$Species == s))
+
+# Chapter 3: the default kernel bandwidth, which decides what figure 3.3 shows.
+emit("faithful.waiting.bw.nrd0", bw.nrd0(faithful$waiting))

@@ -40,7 +40,7 @@ node scripts/compare-with-r.mjs
 ```
 
 ```text
-147 quantities agree with R to 1e-9 relative
+182 quantities agree with R to 1e-9 relative
 ```
 
 The two lists live in `validation/reference.bl` and `validation/reference.R`. A
@@ -83,5 +83,6 @@ same picture on every machine.
 - **The prose.** No script can tell you an explanation is wrong. The
   [misconceptions list](appendix-misconceptions.md) was checked against standard
   references by hand.
-- **Chapters not yet written.** A chapter still marked *not written yet* has
-  been through none of this.
+- **Lessons not yet written.** All fifteen chapters are written and checked.
+  Tutorial lessons 2 to 6 are still marked *not written yet* and have been
+  through none of this.

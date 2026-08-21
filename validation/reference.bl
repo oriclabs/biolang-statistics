@@ -250,3 +250,47 @@ for s in ["A", "C", "F"] {
     let g = map(filter(zip(spray_count, spray_name), |r| r[1] == s), |r| r[0])
     emit("spray." + s + ".variance", variance(g))
 }
+
+# Chapter 1: Michelson's five experiments, and the uncertainty on his mean.
+let morley_expt = col(data.load("morley"), "Expt")
+emit("morley.speed.se", stdev(m) / sqrt(float(len(m))))
+emit("morley.speed.bias", mean(m) - 792.458)
+for k in [1, 2, 3, 4, 5] {
+    let run = map(filter(zip(m, morley_expt), |r| r[1] == k), |r| r[0])
+    emit("morley.expt" + str(k) + ".mean", mean(run))
+}
+let air_all = data.load("airquality")
+emit("airquality.rows", nrow(air_all))
+emit("airquality.ozone.present",
+     len(filter(col(air_all, "Ozone"), |v| v != nil and v != "")))
+emit("insectsprays.rows", nrow(data.load("InsectSprays")))
+emit("plantgrowth.rows", nrow(data.load("PlantGrowth")))
+
+# Chapter 2: means of coded columns, and the hair/eye contingency table.
+let cars = data.load("mtcars")
+emit("mtcars.cyl.mean", mean(col(cars, "cyl")))
+emit("mtcars.am.mean", mean(col(cars, "am")))
+emit("mtcars.gear.mean", mean(col(cars, "gear")))
+emit("morley.expt.mean", mean(morley_expt))
+let hair_table = data.load("haireye")
+let hair_col = col(hair_table, "Hair")
+let eye_col = col(hair_table, "Eye")
+let hair_freq = col(hair_table, "Freq")
+for hv in ["Black", "Brown", "Red", "Blond"] {
+    for ev in ["Brown", "Blue", "Hazel", "Green"] {
+        emit("haireye." + lower(hv) + "." + lower(ev),
+             sum(map(filter(range(0, len(hair_col)),
+                            |i| hair_col[i] == hv and eye_col[i] == ev),
+                     |i| hair_freq[i])))
+    }
+}
+let iris_species = col(data.load("iris"), "Species")
+for s in ["setosa", "versicolor", "virginica"] {
+    emit("iris." + s + ".n", len(filter(iris_species, |v| v == s)))
+}
+
+# Chapter 3: the default kernel bandwidth, which decides what figure 3.3 shows.
+# Silverman's rule, spelled out, against R's bw.nrd0. The runtime's own copy is
+# pinned to the same reference by the tests in crates/bl-runtime/src/plot.rs.
+let bw_spread = min([stdev(w), (quantile(w, 0.75) - quantile(w, 0.25)) / 1.34])
+emit("faithful.waiting.bw.nrd0", 0.9 * bw_spread * pow(float(len(w)), -0.2))

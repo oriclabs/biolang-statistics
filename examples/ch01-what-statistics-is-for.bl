@@ -1,0 +1,37 @@
+# 1. What statistics is for
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch01-what-statistics-is-for.bl
+
+import "statdata" as data
+
+let morley = data.load("morley")
+let speed = col(morley, "Speed")
+
+println("measurements " + str(len(speed)))
+println("mean         " + str(round(mean(speed), 1)))
+println("spread (sd)  " + str(round(stdev(speed), 1)))
+println("uncertainty  " + str(round(stdev(speed) / sqrt(float(len(speed))), 1)))
+
+let uncertainty = stdev(speed) / sqrt(float(len(speed)))
+
+println("Michelson minus modern    " + str(round(mean(speed) - 792.458, 1)))
+println("in his own error bars     " + str(round((mean(speed) - 792.458) / uncertainty, 1)))
+
+let expt = col(morley, "Expt")
+
+for e in [1, 2, 3, 4, 5] {
+    let run = map(filter(zip(speed, expt), |r| r[1] == e), |r| r[0])
+    println("experiment " + str(e) + "   mean " + str(round(mean(run), 1)))
+}
+
+println("PlantGrowth rows  " + str(nrow(data.load("PlantGrowth"))))
+println("InsectSprays rows " + str(nrow(data.load("InsectSprays"))))
+
+let air = data.load("airquality")
+
+println("days           " + str(nrow(air)))
+println("ozone recorded " + str(len(filter(col(air, "Ozone"), |v| v != nil and v != ""))))

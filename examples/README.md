@@ -18,6 +18,8 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 
 | Example | Chapter |
 |---|---|
+| `ch01-what-statistics-is-for.bl` | 1. What statistics is for |
+| `ch02-kinds-of-data.bl` | 2. Kinds of data |
 | `ch03-looking-at-data.bl` | 3. Looking at data |
 | `ch04-centre.bl` | 4. The centre |
 | `ch05-spread.bl` | 5. Spread and position |
