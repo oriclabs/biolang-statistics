@@ -34,6 +34,9 @@ value a stated percentage of the time across repeated samples. The percentage
 describes the procedure, not the interval in your hand. See
 [chapter 11](ch11-confidence-intervals.md).
 
+**Contingency table** — a table of counts cross-classified by two or more
+categorical variables. See [chapter 14](ch14-counts-and-tables.md).
+
 **Credible interval** — the Bayesian counterpart, which *does* say there is a
 95% probability the parameter lies inside. Requires a prior.
 
@@ -43,9 +46,17 @@ opposed to any single summary of it.
 **Eta squared (η²)** — the share of total variation explained by group
 membership. An effect size for ANOVA.
 
+**Expected counts** — what a contingency table would hold if the variables were
+unrelated, computed from the margins. Chi-square needs every one of them to be
+about 5 or more; observed zeros are fine, expected near-zeros are not.
+
 **Experimental unit** — the thing that was independently sampled or assigned.
 Measuring one subject six times gives six measurements but one unit, and
 treating them as six is one of the most common ways to overstate a result.
+
+**Fisher's exact test** — the significance of a 2x2 table computed directly from
+the hypergeometric distribution, with no large-sample approximation. The right
+choice for sparse tables.
 
 **Geometric mean** — the *n*th root of the product of the values, equivalently
 the mean computed on a log scale. The right average for ratios, growth rates
@@ -61,6 +72,9 @@ average for rates over a fixed distance.
 median's counterpart to the standard deviation. (R's `mad()` multiplies this by
 1.4826 by default; this book uses the raw definition.)
 
+**McNemar's test** — the paired counterpart for categorical data, used when each
+row is one subject measured twice. It looks only at the disagreements.
+
 **Mean** — the balance point of the values: their sum divided by how many there
 are. Sensitive to every value, including wrong ones.
 
@@ -71,6 +85,10 @@ extremes are.
 a p-value: no effect, no difference, same population. A p-value is computed
 *given* that this is true, which is why it cannot report the probability that it
 is. See [chapter 12](ch12-tests-and-p-values.md).
+
+**Odds ratio** — the ratio of the odds of an outcome between two groups. Always
+further from 1 than the corresponding risk ratio, and routinely misreported as
+though it were one.
 
 **p-value** — the probability of a result at least as extreme as the one
 observed, assuming the null hypothesis is true. Not the probability that the
@@ -84,8 +102,14 @@ chance produces a difference as large as the observed one. Assumes very little.
 **Power** — the probability of detecting an effect that is genuinely there,
 1 − β. Low-powered studies miss real effects, and overstate the ones they find.
 
+**Relative risk** — the ratio of two probabilities. "Three times as likely"
+means a relative risk of 3.
+
 **Right-skewed** — piled up at the low end with a long tail to the right. The
 mean sits above the median. The commonest shape in real data.
+
+**Risk difference** — one probability minus the other. The measure with the most
+direct practical meaning, and the one most often left out.
 
 **Robust** — describing a statistic that a small number of arbitrary values
 cannot move far. The median and IQR are robust; the mean and standard deviation
@@ -96,6 +120,10 @@ are not.
 **Sampling distribution** — the distribution of a statistic across repeated
 samples. Not the distribution of your data; the distribution of your *answer*.
 See [chapter 10](ch10-sampling.md).
+
+**Simpson's paradox** — an association present in every subgroup reversing when
+the subgroups are pooled. Real, and not rare: Berkeley's 1973 admissions favour
+men overall and women in four of six departments.
 
 **Standard deviation** — how far individual values sit from their mean, on
 average.

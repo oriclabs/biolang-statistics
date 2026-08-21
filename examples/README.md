@@ -25,4 +25,5 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch11-confidence-intervals.bl` | 11. Confidence intervals |
 | `ch12-tests-and-p-values.bl` | 12. Tests and p-values |
 | `ch13-comparing-groups.bl` | 13. Comparing groups |
+| `ch14-counts-and-tables.bl` | 14. Counts and tables |
 | `t01-look.bl` | Lesson 1: Load something and look at it |

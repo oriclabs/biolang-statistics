@@ -119,3 +119,52 @@ for s in ["A", "C", "F"] {
     emit("spray." + s + ".mean", mean(x))
     emit("spray." + s + ".sd", stdev(x))
 }
+
+# Chapter 14: risk measures, and the Berkeley reversal.
+let tt = data.load("titanic")
+let t_sex = col(tt, "Sex")
+let t_surv = col(tt, "Survived")
+let t_freq = col(tt, "Freq")
+fn tn(s, v) {
+    sum(map(filter(zip(zip(t_sex, t_surv), t_freq), |r| r[0][0] == s and r[0][1] == v), |r| r[1]))
+}
+let fy = tn("Female", "Yes")
+let fno = tn("Female", "No")
+let my = tn("Male", "Yes")
+let mno = tn("Male", "No")
+emit("titanic.women.survived", fy)
+emit("titanic.women.total", fy + fno)
+emit("titanic.men.survived", my)
+emit("titanic.men.total", my + mno)
+emit("titanic.risk.women", float(fy) / (fy + fno))
+emit("titanic.risk.men", float(my) / (my + mno))
+emit("titanic.risk.difference", float(fy) / (fy + fno) - float(my) / (my + mno))
+emit("titanic.relative.risk", (float(fy) / (fy + fno)) / (float(my) / (my + mno)))
+emit("titanic.odds.ratio", float(fy * mno) / (fno * my))
+
+let ucb = data.load("berkeley")
+let u_admit = col(ucb, "Admit")
+let u_gender = col(ucb, "Gender")
+let u_dept = col(ucb, "Dept")
+let u_freq = col(ucb, "Freq")
+fn u_total(g, outcome, d) {
+    let rows = filter(zip(zip(u_admit, u_gender), zip(u_dept, u_freq)),
+                      |r| r[0][1] == g and r[0][0] == outcome and (d == "" or r[1][0] == d))
+    sum(map(rows, |r| r[1][1]))
+}
+fn ur(g, d) {
+    let a = u_total(g, "Admitted", d)
+    100.0 * a / (a + u_total(g, "Rejected", d))
+}
+emit("berkeley.rate.men.all", ur("Male", ""))
+emit("berkeley.rate.women.all", ur("Female", ""))
+for d in ["A", "B", "C", "D", "E", "F"] {
+    emit("berkeley.rate.men." + d, ur("Male", d))
+    emit("berkeley.rate.women." + d, ur("Female", d))
+}
+let o = [u_total("Male","Admitted",""), u_total("Male","Rejected",""),
+         u_total("Female","Admitted",""), u_total("Female","Rejected","")]
+let g_total = sum(o)
+let e = [float((o[0]+o[1]) * (o[0]+o[2])) / g_total, float((o[0]+o[1]) * (o[1]+o[3])) / g_total,
+         float((o[2]+o[3]) * (o[0]+o[2])) / g_total, float((o[2]+o[3]) * (o[1]+o[3])) / g_total]
+emit("berkeley.chisq", chi_square(o, e).chi2)

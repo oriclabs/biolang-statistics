@@ -1,0 +1,87 @@
+# 14. Counts and tables
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch14-counts-and-tables.bl
+
+println(344 / 470)
+println(float(344) / 470)
+
+import "statdata" as data
+
+let t = data.load("titanic")
+let sex = col(t, "Sex")
+let survived = col(t, "Survived")
+let freq = col(t, "Freq")
+
+fn n(s, v) {
+    sum(map(filter(zip(zip(sex, survived), freq), |r| r[0][0] == s and r[0][1] == v), |r| r[1]))
+}
+
+let fy = n("Female", "Yes")
+let fn_ = n("Female", "No")
+let my = n("Male", "Yes")
+let mn = n("Male", "No")
+
+println("women survived " + str(fy) + " of " + str(fy + fn_))
+println("men   survived " + str(my) + " of " + str(my + mn))
+
+let risk_women = float(fy) / (fy + fn_)
+let risk_men = float(my) / (my + mn)
+
+println("risk women      " + str(round(risk_women, 4)))
+println("risk men        " + str(round(risk_men, 4)))
+println("risk difference " + str(round(risk_women - risk_men, 4)))
+println("relative risk   " + str(round(risk_women / risk_men, 4)))
+println("odds ratio      " + str(round(float(fy * mn) / (fn_ * my), 4)))
+
+let f = fisher_exact(fy, fn_, my, mn)
+println("fisher odds ratio " + str(round(f.odds_ratio, 4)))
+# The p-value is around 1e-96, which prints as a wall of zeros. Scale it so the
+# exponent is readable: this is p x 10^96.
+println("p x 10^96         " + str(round(f.p_value * 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, 3)))
+
+let ucb = data.load("berkeley")
+let gender = col(ucb, "Gender")
+let admit = col(ucb, "Admit")
+let count = col(ucb, "Freq")
+
+fn cell(g, a) {
+    sum(map(filter(zip(zip(gender, admit), count), |r| r[0][0] == g and r[0][1] == a), |r| r[1]))
+}
+
+let obs = [cell("Male", "Admitted"), cell("Male", "Rejected"),
+           cell("Female", "Admitted"), cell("Female", "Rejected")]
+let grand = sum(obs)
+let men = obs[0] + obs[1]
+let women = obs[2] + obs[3]
+let admitted = obs[0] + obs[2]
+let rejected = obs[1] + obs[3]
+let expected = [float(men * admitted) / grand, float(men * rejected) / grand,
+                float(women * admitted) / grand, float(women * rejected) / grand]
+
+println("observed " + str(obs))
+println("expected " + str(map(expected, |e| round(e, 1))))
+println("chi2     " + str(round(chi_square(obs, expected).chi2, 4)))
+
+let dept = col(ucb, "Dept")
+
+fn total(g, outcome, d) {
+    let rows = filter(zip(zip(admit, gender), zip(dept, count)),
+                      |r| r[0][1] == g and r[0][0] == outcome and (d == "" or r[1][0] == d))
+    sum(map(rows, |r| r[1][1]))
+}
+fn rate(g, d) {
+    let yes = total(g, "Admitted", d)
+    100.0 * yes / (yes + total(g, "Rejected", d))
+}
+
+println("men   " + str(round(rate("Male", ""), 1)) + "%")
+println("women " + str(round(rate("Female", ""), 1)) + "%")
+
+for d in ["A", "B", "C", "D", "E", "F"] {
+    println(d + "  men " + str(round(rate("Male", d), 1)) +
+            "%   women " + str(round(rate("Female", d), 1)) + "%")
+}

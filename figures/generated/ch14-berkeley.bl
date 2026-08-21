@@ -1,0 +1,94 @@
+# Figure: Berkeley graduate admission rates, 1973.
+#
+# The bar on the far left is the whole university, where men were admitted at a
+# much higher rate than women. The six pairs to its right are the departments
+# people actually applied to, where women did as well or better in four of six.
+#
+# Both are the same 4526 applications. The figure exists because the sentence
+# "the aggregate can reverse the parts" is not believable until it is seen, and
+# the width of each pair -- drawn in proportion to how many women applied --
+# is where the explanation lives.
+
+import "statdata" as data
+
+let ucb = data.load("berkeley")
+let admit = col(ucb, "Admit")
+let gender = col(ucb, "Gender")
+let dept = col(ucb, "Dept")
+let freq = col(ucb, "Freq")
+
+fn total(g, outcome, d) {
+    let rows = filter(zip(zip(admit, gender), zip(dept, freq)),
+                      |r| r[0][1] == g and r[0][0] == outcome and (d == "" or r[1][0] == d))
+    sum(map(rows, |r| r[1][1]))
+}
+fn rate(g, d) {
+    let yes = total(g, "Admitted", d)
+    float(yes) / (yes + total(g, "Rejected", d))
+}
+fn applicants(g, d) { total(g, "Admitted", d) + total(g, "Rejected", d) }
+
+let groups = ["", "A", "B", "C", "D", "E", "F"]
+
+let width = 880.0
+let height = 430.0
+let left = 60.0
+let bottom = height - 66.0
+let top = 52.0
+
+fn y_of(p) { bottom - (bottom - top) * p }
+
+let slot = (width - left - 24.0) / 7.0
+let male_colour = "#4e79a7"
+let female_colour = "#e1812c"
+
+let bars = map(enumerate(groups), |item| {
+    let i = item[0]
+    let d = item[1]
+    let x = left + slot * i + 10.0
+    let bw = (slot - 34.0) / 2.0
+    let mr = rate("Male", d)
+    let fr = rate("Female", d)
+    let label = if d == "" { "ALL" } else { d }
+    "<rect x=\"" + str(round(x, 1)) + "\" y=\"" + str(round(y_of(mr), 1)) +
+      "\" width=\"" + str(round(bw, 1)) + "\" height=\"" + str(round(bottom - y_of(mr), 1)) +
+      "\" fill=\"" + male_colour + "\" />" +
+    "<rect x=\"" + str(round(x + bw + 4.0, 1)) + "\" y=\"" + str(round(y_of(fr), 1)) +
+      "\" width=\"" + str(round(bw, 1)) + "\" height=\"" + str(round(bottom - y_of(fr), 1)) +
+      "\" fill=\"" + female_colour + "\" />" +
+    "<text x=\"" + str(round(x + bw + 2.0, 1)) + "\" y=\"" + str(bottom + 16.0) +
+      "\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\">" + label + "</text>" +
+    "<text x=\"" + str(round(x + bw + 2.0, 1)) + "\" y=\"" + str(bottom + 31.0) +
+      "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#666\">" +
+      str(applicants("Female", d)) + " women</text>"
+})
+
+let gridlines = map([0.0, 0.25, 0.5, 0.75, 1.0], |p|
+    "<line x1=\"" + str(left) + "\" y1=\"" + str(round(y_of(p), 1)) +
+      "\" x2=\"" + str(width - 20.0) + "\" y2=\"" + str(round(y_of(p), 1)) +
+      "\" stroke=\"#e5e7eb\" stroke-width=\"1\" />" +
+    "<text x=\"" + str(left - 8.0) + "\" y=\"" + str(round(y_of(p) + 4.0, 1)) +
+      "\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\">" +
+      str(round(p * 100.0, 0)) + "%</text>")
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"Berkeley admission rates by sex: the university total favours men, four of the six departments favour women\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"24\" text-anchor=\"middle\" font-size=\"16\" font-family=\"sans-serif\">" +
+  "Berkeley admission rate, 1973: the whole university, then each department</text>" +
+  join(gridlines, "") + join(bars, "") +
+  "<line x1=\"" + str(left + slot - 4.0) + "\" y1=\"" + str(top - 12.0) +
+  "\" x2=\"" + str(left + slot - 4.0) + "\" y2=\"" + str(bottom + 36.0) +
+  "\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"4,4\" />" +
+  "<rect x=\"" + str(left) + "\" y=\"36\" width=\"11\" height=\"11\" fill=\"" + male_colour + "\" />" +
+  "<text x=\"" + str(left + 16.0) + "\" y=\"46\" font-size=\"12\" font-family=\"sans-serif\">men</text>" +
+  "<rect x=\"" + str(left + 56.0) + "\" y=\"36\" width=\"11\" height=\"11\" fill=\"" + female_colour + "\" />" +
+  "<text x=\"" + str(left + 72.0) + "\" y=\"46\" font-size=\"12\" font-family=\"sans-serif\">women</text>" +
+  "<line x1=\"" + str(left) + "\" y1=\"" + str(bottom) + "\" x2=\"" + str(width - 20.0) +
+  "\" y2=\"" + str(bottom) + "\" stroke=\"#333\" stroke-width=\"1\" />" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"" + str(height - 8.0) +
+  "\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\">" +
+  "department applied to (with the number of women who applied to it)</text>" +
+  "</svg>")

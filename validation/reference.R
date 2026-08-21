@@ -113,3 +113,33 @@ for (s in c("A", "C", "F")) {
   emit(paste0("spray.", s, ".mean"), mean(x))
   emit(paste0("spray.", s, ".sd"), sd(x))
 }
+
+# Chapter 14: risk measures, and the Berkeley reversal.
+tt <- as.data.frame(Titanic)
+tn <- function(s, v) sum(tt$Freq[tt$Sex == s & tt$Survived == v])
+fy <- tn("Female", "Yes"); fno <- tn("Female", "No")
+my <- tn("Male", "Yes");   mno <- tn("Male", "No")
+emit("titanic.women.survived", fy)
+emit("titanic.women.total", fy + fno)
+emit("titanic.men.survived", my)
+emit("titanic.men.total", my + mno)
+emit("titanic.risk.women", fy / (fy + fno))
+emit("titanic.risk.men", my / (my + mno))
+emit("titanic.risk.difference", fy / (fy + fno) - my / (my + mno))
+emit("titanic.relative.risk", (fy / (fy + fno)) / (my / (my + mno)))
+emit("titanic.odds.ratio", (fy * mno) / (fno * my))
+
+ucb <- as.data.frame(UCBAdmissions)
+ur <- function(g, d) {
+  s <- ucb[ucb$Gender == g & (d == "" | ucb$Dept == d), ]
+  a <- sum(s$Freq[s$Admit == "Admitted"])
+  100 * a / (a + sum(s$Freq[s$Admit == "Rejected"]))
+}
+emit("berkeley.rate.men.all", ur("Male", ""))
+emit("berkeley.rate.women.all", ur("Female", ""))
+for (d in LETTERS[1:6]) {
+  emit(paste0("berkeley.rate.men.", d), ur("Male", d))
+  emit(paste0("berkeley.rate.women.", d), ur("Female", d))
+}
+agg <- xtabs(Freq ~ Gender + Admit, data = ucb)
+emit("berkeley.chisq", chisq.test(agg, correct = FALSE)$statistic)
