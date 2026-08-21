@@ -1,0 +1,27 @@
+[book]
+title = "Statistics, Plainly"
+authors = ["Raj Bandi"]
+language = "en"
+description = "A beginner's course in statistics, with every example, figure and number produced by BioLang and checked against R"
+src = "src"
+
+[build]
+# Built inside this repository rather than into the website. The book is read
+# from its own output directory or from wherever it is deployed later; nothing
+# here writes into another repo's tree.
+build-dir = "../site"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "ayu"
+git-repository-url = "https://github.com/oriclabs/biolang-statistics"
+additional-css = ["theme/book.css"]
+additional-js = ["theme/widgets.js"]
+mathjax-support = true
+
+[output.html.search]
+enable = true
+
+[output.html.playground]
+# The code blocks are BioLang, which mdbook's Rust playground cannot run.
+editable = false

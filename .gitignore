@@ -1,0 +1,6 @@
+# mdbook output. Rebuilt by `mdbook build book`.
+/site/
+
+node_modules/
+.DS_Store
+Thumbs.db

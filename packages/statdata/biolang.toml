@@ -1,0 +1,8 @@
+[package]
+name = "statdata"
+version = "0.1.0"
+description = "The real datasets used by the BioLang statistics book, with provenance"
+authors = ["Raj Bandi"]
+
+[lib]
+entry = "src/mod.bl"

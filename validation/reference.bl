@@ -1,0 +1,44 @@
+# The same quantities as reference.R, computed in BioLang.
+#
+# Prints `name<TAB>value` lines in the same order, so compare.mjs can line them
+# up. Keep the two files in step: a name here with no counterpart there is a
+# quantity nobody is checking.
+
+import "statdata" as data
+
+fn emit(name, value) { println(name + "\t" + str(value)) }
+
+let faithful = data.load("faithful")
+let w = col(faithful, "waiting")
+emit("faithful.waiting.n", len(w))
+emit("faithful.waiting.mean", mean(w))
+emit("faithful.waiting.median", median(w))
+emit("faithful.waiting.sd", stdev(w))
+emit("faithful.waiting.var", variance(w))
+emit("faithful.waiting.min", min(w))
+emit("faithful.waiting.max", max(w))
+emit("faithful.waiting.q25", quantile(w, 0.25))
+emit("faithful.waiting.q75", quantile(w, 0.75))
+emit("faithful.waiting.se30", stdev(w) / sqrt(30))
+
+let e = col(faithful, "eruptions")
+emit("faithful.eruptions.mean", mean(e))
+emit("faithful.eruptions.sd", stdev(e))
+emit("faithful.eruptions.cor", cor(e, w))
+
+let m = col(data.load("morley"), "Speed")
+emit("morley.speed.mean", mean(m))
+emit("morley.speed.sd", stdev(m))
+
+let p = col(data.load("PlantGrowth"), "weight")
+emit("plantgrowth.weight.mean", mean(p))
+emit("plantgrowth.weight.sd", stdev(p))
+
+let s = col(data.load("ToothGrowth"), "len")
+emit("toothgrowth.len.mean", mean(s))
+emit("toothgrowth.len.sd", stdev(s))
+
+let o = col(data.load("airquality"), "Ozone")
+let present = filter(o, |v| v != nil and v != "")
+emit("airquality.ozone.missing", len(o) - len(present))
+emit("airquality.ozone.mean.complete", mean(present))

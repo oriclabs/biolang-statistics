@@ -1,0 +1,35 @@
+# The interactive central-limit figure, together with the static figure it
+# falls back to.
+#
+# One script produces both so they cannot disagree: the same real Old Faithful
+# waiting times feed the canvas widget and the SVG printed inside it. A reader
+# with scripting sees n move; a reader without it, and every printed copy, sees
+# the same experiment frozen at n = 30.
+
+import "statdata" as data
+import "lib" as fig
+
+let faithful = data.load("faithful")
+let waiting = col(faithful, "waiting")
+
+# Fixed seed: the figure in the book must be the same figure every time it is
+# rebuilt, and a reader who reruns this script must get the picture they read
+# about rather than a new one.
+set_seed(20260821)
+
+let sample_size = 30
+let repeats = 2000
+let means = map(range(0, repeats), |i| mean(sample(waiting, sample_size)))
+
+let svg = histogram(means, {
+    bins: 30,
+    title: "Means of 30 waiting times, drawn 2000 times"
+})
+let static_figure = fig.label_axes(svg, "mean waiting time (minutes)", "number of samples")
+
+println("<div class=\"bl-widget\" data-widget=\"sampling-means\"")
+println("     data-parent-label=\"Old Faithful waiting times\"")
+println("     data-unit=\"minutes\"")
+println("     data-values=\"" + join(map(waiting, |w| str(w)), ",") + "\">")
+println(static_figure)
+println("</div>")
