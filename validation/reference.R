@@ -143,3 +143,20 @@ for (d in LETTERS[1:6]) {
 }
 agg <- xtabs(Freq ~ Gender + Admit, data = ucb)
 emit("berkeley.chisq", chisq.test(agg, correct = FALSE)$statistic)
+
+# Chapter 15: correlation, the fitted line, and Anscombe's quartet.
+emit("faithful.spearman", cor(faithful$eruptions, faithful$waiting, method = "spearman"))
+fit <- lm(waiting ~ eruptions, data = faithful)
+emit("faithful.lm.slope", coef(fit)[2])
+emit("faithful.lm.intercept", coef(fit)[1])
+emit("faithful.lm.r2", summary(fit)$r.squared)
+for (i in 1:4) {
+  x <- anscombe[[paste0("x", i)]]
+  y <- anscombe[[paste0("y", i)]]
+  m <- lm(y ~ x)
+  emit(paste0("anscombe.", i, ".r"), cor(x, y))
+  emit(paste0("anscombe.", i, ".slope"), coef(m)[2])
+  emit(paste0("anscombe.", i, ".intercept"), coef(m)[1])
+  emit(paste0("anscombe.", i, ".mean.y"), mean(y))
+  emit(paste0("anscombe.", i, ".var.y"), var(y))
+}

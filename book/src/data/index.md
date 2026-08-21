@@ -16,6 +16,7 @@ data.catalogue()
 | [PlantGrowth](PlantGrowth.md) | 30 | Dried plant weight under a control and two treatments |
 | [ToothGrowth](ToothGrowth.md) | 60 | Guinea pig odontoblast length by vitamin C dose and delivery method |
 | [airquality](airquality.md) | 153 | Daily air quality in New York, May to September 1973, with missing values |
+| [anscombe](anscombe.md) | 11 | Anscombe's quartet: four constructed x/y pairs with identical summaries |
 | [berkeley](berkeley.md) | 24 | Berkeley graduate admissions by department and sex, autumn 1973 |
 | [chickwts](chickwts.md) | 71 | Chick weight after six weeks on six feed supplements |
 | [faithful](faithful.md) | 272 | Old Faithful eruption duration and waiting time (minutes) |

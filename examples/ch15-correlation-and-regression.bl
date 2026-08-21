@@ -1,0 +1,32 @@
+# 15. Correlation and regression
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch15-correlation-and-regression.bl
+
+import "statdata" as data
+
+let f = data.load("faithful")
+let e = col(f, "eruptions")
+let w = col(f, "waiting")
+
+println("pearson  " + str(round(cor(e, w), 4)))
+println("spearman " + str(round(spearman(e, w).coefficient, 4)))
+
+let fit = lm(e, w)
+println("slope     " + str(round(fit.slope, 4)))
+println("intercept " + str(round(fit.intercept, 4)))
+println("r_squared " + str(round(fit.r_squared, 4)))
+
+let a = data.load("anscombe")
+for i in ["1", "2", "3", "4"] {
+    let x = col(a, "x" + i)
+    let y = col(a, "y" + i)
+    let m = lm(x, y)
+    println("set " + i + "  r " + str(round(cor(x, y), 3)) +
+            "  slope " + str(round(m.slope, 3)) +
+            "  intercept " + str(round(m.intercept, 3)) +
+            "  mean y " + str(round(mean(y), 3)))
+}

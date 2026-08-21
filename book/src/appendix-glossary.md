@@ -5,6 +5,11 @@
 **ANOVA** — analysis of variance: a single test of whether any of several group
 means differ. It never says which ones. See [chapter 13](ch13-comparing-groups.md).
 
+**Anscombe's quartet** — four constructed datasets sharing a mean, variance,
+correlation and fitted line while looking nothing alike. The standard argument
+that summaries cannot replace plotting. See
+[chapter 15](ch15-correlation-and-regression.md).
+
 **Being written alongside the chapters.** Terms are added here as the chapter
 that introduces them is written, so that every entry is one the book actually
 uses and defines. The entries below cover the chapters that are finished.
@@ -65,8 +70,19 @@ and fold-changes. See [chapter 4](ch04-centre.md).
 **Harmonic mean** — the reciprocal of the mean of the reciprocals. The right
 average for rates over a fixed distance.
 
+**Heteroscedasticity** — residual spread that changes with the fitted value,
+showing as a fan in a residual plot. The line can be fine while its uncertainty
+is understated.
+
+**Influence** — leverage combined with a large residual: a point that both sits
+far out in x and pulls the line towards itself. A high-leverage point on the
+trend is harmless.
+
 **Interquartile range (IQR)** — the width of the middle half of the data: the
 75th percentile minus the 25th. Unaffected by extreme values.
+
+**Leverage** — how unusual an observation's predictor value is. High-leverage
+points can determine a slope on their own.
 
 **MAD** — median absolute deviation: the median distance from the median. The
 median's counterpart to the standard deviation. (R's `mad()` multiplies this by
@@ -94,6 +110,10 @@ though it were one.
 observed, assuming the null hypothesis is true. Not the probability that the
 null is true; not the probability the result was chance.
 
+**Pearson's r** — how closely points lie to a straight line, from -1 to +1. It
+measures straightness, not strength of relationship, and cannot distinguish a
+curve or a single outlier from a linear trend.
+
 **Permutation test** — shuffling the group labels many times to see how often
 chance produces a difference as large as the observed one. Assumes very little.
 
@@ -102,8 +122,15 @@ chance produces a difference as large as the observed one. Assumes very little.
 **Power** — the probability of detecting an effect that is genuinely there,
 1 − β. Low-powered studies miss real effects, and overstate the ones they find.
 
+**R-squared** — the share of variation in the outcome accounted for by the
+model, measured on the data the model was fitted to. Not a measure of
+predictive accuracy.
+
 **Relative risk** — the ratio of two probabilities. "Three times as likely"
 means a relative risk of 3.
+
+**Residual** — observed minus predicted. Fitting is easy; everything that
+decides whether to believe the fit is in the residuals.
 
 **Right-skewed** — piled up at the low end with a long tail to the right. The
 mean sits above the median. The commonest shape in real data.
@@ -124,6 +151,10 @@ See [chapter 10](ch10-sampling.md).
 **Simpson's paradox** — an association present in every subgroup reversing when
 the subgroups are pooled. Real, and not rare: Berkeley's 1973 admissions favour
 men overall and women in four of six departments.
+
+**Spearman's correlation** — Pearson's r computed on ranks. Measures whether a
+relationship is consistently increasing without requiring it to be straight,
+and is unmoved by extreme values.
 
 **Standard deviation** — how far individual values sit from their mean, on
 average.

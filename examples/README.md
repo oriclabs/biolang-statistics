@@ -26,4 +26,5 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch12-tests-and-p-values.bl` | 12. Tests and p-values |
 | `ch13-comparing-groups.bl` | 13. Comparing groups |
 | `ch14-counts-and-tables.bl` | 14. Counts and tables |
+| `ch15-correlation-and-regression.bl` | 15. Correlation and regression |
 | `t01-look.bl` | Lesson 1: Load something and look at it |

@@ -1,0 +1,79 @@
+# Figure: Anscombe's quartet.
+#
+# Four x/y pairs with the same mean, the same variance, the same correlation to
+# three decimals and the same fitted line to two. The line drawn on each panel
+# is fitted to that panel's own data, which is the point: it is the same line
+# four times, and it is a reasonable summary of exactly one of them.
+#
+# Constructed data, not measured -- Anscombe built it in 1973 to make this
+# argument. Its content is the construction.
+
+import "statdata" as data
+
+let a = data.load("anscombe")
+
+let panel_w = 300.0
+let panel_h = 235.0
+let pad_l = 46.0
+let pad_b = 34.0
+let pad_t = 30.0
+let width = panel_w * 2.0 + 24.0
+let height = panel_h * 2.0 + 44.0
+
+# One common scale for all four, so the panels are honestly comparable.
+let lo_x = 2.0
+let hi_x = 20.0
+let lo_y = 2.0
+let hi_y = 13.5
+
+let panels = map(enumerate(["1", "2", "3", "4"]), |item| {
+    let index = item[0]
+    let key = item[1]
+    let x = col(a, "x" + key)
+    let y = col(a, "y" + key)
+    let fit = lm(x, y)
+
+    let ox = 12.0 + panel_w * float(index % 2)
+    let oy = 30.0 + panel_h * float(index / 2)
+    let px = ox + pad_l
+    let py = oy + pad_t
+    let pw = panel_w - pad_l - 16.0
+    let ph = panel_h - pad_t - pad_b
+
+    let sx = |v| px + pw * (v - lo_x) / (hi_x - lo_x)
+    let sy = |v| py + ph - ph * (v - lo_y) / (hi_y - lo_y)
+
+    let points = map(zip(x, y), |p|
+        "<circle cx=\"" + str(round(sx(p[0]), 1)) + "\" cy=\"" + str(round(sy(p[1]), 1)) +
+        "\" r=\"3.6\" fill=\"#4e79a7\" />")
+
+    let y_at_lo = fit.intercept + fit.slope * lo_x
+    let y_at_hi = fit.intercept + fit.slope * hi_x
+
+    "<rect x=\"" + str(px) + "\" y=\"" + str(py) + "\" width=\"" + str(pw) +
+      "\" height=\"" + str(ph) + "\" fill=\"none\" stroke=\"#e5e7eb\" />" +
+    "<line x1=\"" + str(round(sx(lo_x), 1)) + "\" y1=\"" + str(round(sy(y_at_lo), 1)) +
+      "\" x2=\"" + str(round(sx(hi_x), 1)) + "\" y2=\"" + str(round(sy(y_at_hi), 1)) +
+      "\" stroke=\"#d1495b\" stroke-width=\"1.6\" />" +
+    join(points, "") +
+    "<text x=\"" + str(px) + "\" y=\"" + str(py - 9.0) +
+      "\" font-size=\"12\" font-family=\"sans-serif\">set " + key +
+      "   r = " + str(round(cor(x, y), 3)) + "</text>" +
+    "<text x=\"" + str(px - 6.0) + "\" y=\"" + str(round(py + ph + 4.0, 1)) +
+      "\" text-anchor=\"end\" font-size=\"10\" font-family=\"sans-serif\">" + str(lo_y) + "</text>" +
+    "<text x=\"" + str(px - 6.0) + "\" y=\"" + str(round(py + 8.0, 1)) +
+      "\" text-anchor=\"end\" font-size=\"10\" font-family=\"sans-serif\">" + str(hi_y) + "</text>" +
+    "<text x=\"" + str(round(px + pw / 2.0, 1)) + "\" y=\"" + str(round(py + ph + 20.0, 1)) +
+      "\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#666\">x from " +
+      str(lo_x) + " to " + str(hi_x) + "</text>"
+})
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"Anscombe's quartet: four datasets with the same correlation and the same fitted line, and four completely different shapes\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\">" +
+  "Same mean, same variance, same correlation, same fitted line</text>" +
+  join(panels, "") +
+  "</svg>")

@@ -1,0 +1,59 @@
+# Figure: eruption duration against the wait that follows it.
+#
+# The strongest relationship in the book, and it is still two clouds rather
+# than one: the short eruptions and the long ones from chapter 3 reappear here
+# as separate groups. A single straight line through both is a reasonable
+# summary of the overall trend and a poor description of either cluster.
+
+import "statdata" as data
+
+let f = data.load("faithful")
+let e = col(f, "eruptions")
+let w = col(f, "waiting")
+let fit = lm(e, w)
+
+let width = 780.0
+let height = 430.0
+let left = 62.0
+let right = width - 22.0
+let top = 44.0
+let bottom = height - 52.0
+
+let lo_x = 1.5
+let hi_x = 5.3
+let lo_y = 40.0
+let hi_y = 98.0
+let sx = |v| left + (right - left) * (v - lo_x) / (hi_x - lo_x)
+let sy = |v| bottom - (bottom - top) * (v - lo_y) / (hi_y - lo_y)
+
+let points = map(zip(e, w), |p|
+    "<circle cx=\"" + str(round(sx(p[0]), 1)) + "\" cy=\"" + str(round(sy(p[1]), 1)) +
+    "\" r=\"3\" fill=\"#4e79a7\" fill-opacity=\"0.55\" />")
+
+let ticks_x = map([2.0, 3.0, 4.0, 5.0], |t|
+    "<text x=\"" + str(round(sx(t), 1)) + "\" y=\"" + str(bottom + 18.0) +
+    "\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\">" + str(t) + "</text>")
+let ticks_y = map([50.0, 60.0, 70.0, 80.0, 90.0], |t|
+    "<text x=\"" + str(left - 8.0) + "\" y=\"" + str(round(sy(t) + 4.0, 1)) +
+    "\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\">" + str(t) + "</text>")
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"Eruption duration against waiting time, with the fitted line; the points form two clusters\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\">" +
+  "Old Faithful: how long it erupts, and how long you then wait</text>" +
+  join(points, "") +
+  "<line x1=\"" + str(round(sx(lo_x), 1)) + "\" y1=\"" + str(round(sy(fit.intercept + fit.slope * lo_x), 1)) +
+  "\" x2=\"" + str(round(sx(hi_x), 1)) + "\" y2=\"" + str(round(sy(fit.intercept + fit.slope * hi_x), 1)) +
+  "\" stroke=\"#d1495b\" stroke-width=\"2\" />" +
+  "<line x1=\"" + str(left) + "\" y1=\"" + str(bottom) + "\" x2=\"" + str(right) +
+  "\" y2=\"" + str(bottom) + "\" stroke=\"#333\" stroke-width=\"1\" />" +
+  join(ticks_x, "") + join(ticks_y, "") +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"" + str(height - 10.0) +
+  "\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\">eruption duration (minutes)</text>" +
+  "<text x=\"16\" y=\"" + str(round((top + bottom) / 2.0, 1)) +
+  "\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" transform=\"rotate(-90,16," +
+  str(round((top + bottom) / 2.0, 1)) + ")\">wait until the next eruption (minutes)</text>" +
+  "</svg>")

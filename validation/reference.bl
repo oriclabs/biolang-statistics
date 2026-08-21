@@ -165,6 +165,25 @@ for d in ["A", "B", "C", "D", "E", "F"] {
 let o = [u_total("Male","Admitted",""), u_total("Male","Rejected",""),
          u_total("Female","Admitted",""), u_total("Female","Rejected","")]
 let g_total = sum(o)
-let e = [float((o[0]+o[1]) * (o[0]+o[2])) / g_total, float((o[0]+o[1]) * (o[1]+o[3])) / g_total,
-         float((o[2]+o[3]) * (o[0]+o[2])) / g_total, float((o[2]+o[3]) * (o[1]+o[3])) / g_total]
-emit("berkeley.chisq", chi_square(o, e).chi2)
+# Named for what it is rather than `e`, which is the eruption column above.
+let ucb_expected = [float((o[0]+o[1]) * (o[0]+o[2])) / g_total, float((o[0]+o[1]) * (o[1]+o[3])) / g_total,
+                    float((o[2]+o[3]) * (o[0]+o[2])) / g_total, float((o[2]+o[3]) * (o[1]+o[3])) / g_total]
+emit("berkeley.chisq", chi_square(o, ucb_expected).chi2)
+
+# Chapter 15: correlation, the fitted line, and Anscombe's quartet.
+emit("faithful.spearman", spearman(e, w).coefficient)
+let line = lm(e, w)
+emit("faithful.lm.slope", line.slope)
+emit("faithful.lm.intercept", line.intercept)
+emit("faithful.lm.r2", line.r_squared)
+let quartet = data.load("anscombe")
+for i in ["1", "2", "3", "4"] {
+    let qx = col(quartet, "x" + i)
+    let qy = col(quartet, "y" + i)
+    let qm = lm(qx, qy)
+    emit("anscombe." + i + ".r", cor(qx, qy))
+    emit("anscombe." + i + ".slope", qm.slope)
+    emit("anscombe." + i + ".intercept", qm.intercept)
+    emit("anscombe." + i + ".mean.y", mean(qy))
+    emit("anscombe." + i + ".var.y", variance(qy))
+}

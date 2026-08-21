@@ -50,6 +50,7 @@
 
 - [Every dataset](data/index.md)
   - [airquality](data/airquality.md)
+  - [anscombe](data/anscombe.md)
   - [berkeley](data/berkeley.md)
   - [chickwts](data/chickwts.md)
   - [faithful](data/faithful.md)

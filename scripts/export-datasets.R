@@ -164,6 +164,24 @@ record(
   )
 )
 
+# --- Constructed, and labelled as such --------------------------------------
+
+# The one dataset here that is not a set of measurements. Anscombe built these
+# four x/y pairs so that they share a mean, a variance, a correlation and a
+# fitted line while looking nothing alike, to argue that summary statistics
+# cannot replace looking at the data. Using it is not a departure from the
+# real-data rule: its whole content is the construction, and the book says so
+# wherever it appears.
+record(
+  "anscombe", anscombe,
+  "Anscombe's quartet: four constructed x/y pairs with identical summaries",
+  paste(
+    "Anscombe, F. J. (1973). Graphs in statistical analysis.",
+    "The American Statistician 27, 17-21. Via R datasets::anscombe."
+  ),
+  reshaped = "CONSTRUCTED, not measured -- built to have matching summary statistics"
+)
+
 # --- Provenance record -----------------------------------------------------
 
 lines <- c(

@@ -50,7 +50,7 @@ fn root() {
 # book has one place that says what is available.
 fn names() {
     [
-        "airquality", "berkeley", "chickwts", "faithful", "haireye",
+        "airquality", "anscombe", "berkeley", "chickwts", "faithful", "haireye",
         "InsectSprays", "iris", "morley", "mtcars", "PlantGrowth",
         "sleep", "swiss", "titanic", "ToothGrowth"
     ]
@@ -77,6 +77,7 @@ fn load(name) {
 fn describe(name) {
     let notes = {
         airquality: "New York air quality, May-Sep 1973. 153 rows, with missing values.",
+        anscombe: "CONSTRUCTED, not measured. Four x/y pairs with identical summaries.",
         berkeley: "Berkeley graduate admissions by department and sex, 1973. 24 cells.",
         chickwts: "Chick weight after six weeks on six feeds. 71 chicks.",
         faithful: "Old Faithful eruption duration and waiting time. 272 eruptions.",
