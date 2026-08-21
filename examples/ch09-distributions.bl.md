@@ -1,0 +1,206 @@
+# 9. The distributions worth knowing
+
+**In one sentence.** A distribution is a claim about how data gets generated,
+and you should choose one from the mechanism that produced your data — not from
+what the histogram looks like.
+
+There are hundreds of named distributions. Six matter for a first course, and
+what matters about each is not its formula but **the kind of process that
+produces it**.
+
+## The ones that count things
+
+**Bernoulli** — one trial, two outcomes. A single coin flip, a single patient
+recovering or not. One parameter: p.
+
+**Binomial** — *n* independent Bernoulli trials with the same p; the number of
+successes. Twenty patients, each recovering with probability 0.3; how many
+recover? The mean is np and the variance np(1 − p).
+
+The word doing the work is **independent**. If patients are in the same ward, or
+plots share a water supply, the binomial is the wrong model and it will
+understate your variability.
+
+**Poisson** — counts of events in a fixed window, when events happen
+independently at a constant average rate. Mutations per genome, arrivals per
+hour, insects on a plot.
+
+The Poisson has one parameter, λ, and a strong consequence: **its variance
+equals its mean.** That is a testable claim, and it is usually false:
+
+```bio
+import "statdata" as data
+
+let sprays = data.load("InsectSprays")
+let count = col(sprays, "count")
+let spray = col(sprays, "spray")
+
+for s in ["A", "C", "F"] {
+    let g = map(filter(zip(count, spray), |r| r[1] == s), |r| r[0])
+    println(s + "  mean " + str(round(mean(g), 3)) + "   variance " + str(round(variance(g), 3)))
+}
+```
+
+Every group has variance well above its mean — spray F by more than a factor of
+two. This is **overdispersion**, and it is the normal state of real count data.
+Insects cluster; plots differ in ways nobody recorded; the rate is not constant.
+
+Assuming Poisson anyway gives standard errors that are too small, confidence
+intervals too narrow and p-values too small — all in the direction of
+overconfidence. The **negative binomial** is the usual repair: a Poisson whose
+rate itself varies, with a second parameter for the excess.
+
+Comparing the mean and the variance of a count is a free diagnostic, exactly
+like comparing the mean and the median for skew. If the variance is much larger,
+do not use a Poisson.
+
+## The ones that measure things
+
+**Uniform** — every value in a range equally likely. Rare in nature; common as a
+building block, and the shape a p-value takes when the null is true, as
+[chapter 12](ch12-tests-and-p-values.md) showed.
+
+**Exponential** — waiting time until the next event, when events arrive at a
+constant rate. The Poisson's continuous partner. Memoryless: having waited an
+hour tells you nothing about how much longer you will wait.
+
+**Normal** — the bell curve. It arises when many small independent effects add
+up, which is why it describes measurement error so well and why
+[chapter 10](ch10-sampling.md) keeps producing it from data that is nothing like
+it.
+
+The normal's useful property is that everything about it follows from the mean
+and the SD:
+
+```bio
+println("within 1 sd " + str(round(pnorm(1.0) - pnorm(-1.0), 4)))
+println("within 2 sd " + str(round(pnorm(2.0) - pnorm(-2.0), 4)))
+```
+
+**Worth knowing.** BioLang's `pnorm` is an approximation, good to about seven
+significant figures.
+
+It agrees with R to 1.98 x 10^-8 on the figure above -- far beyond the four
+decimals this book reports, and far short of what an extreme tail probability
+needs. The book's [numerical check](appendix-validation.md) records this as a
+named exception with a loosened tolerance rather than quietly relaxing the
+comparison for everything.
+
+It is very likely the same approximation behind `chi_square`'s p-value losing
+precision below 10^-15 and underflowing to zero past it, described in
+[chapter 14](ch14-counts-and-tables.md).
+
+68% within one standard deviation, 95% within two. The **standard normal** is
+the special case with mean 0 and SD 1 — which is what a z-score from
+[chapter 7](ch07-transformations.md) converts your data into, and why z-scores
+and this table go together.
+
+## Testing the claim against real data
+
+Michelson's speed-of-light measurements looked symmetric. Ozone did not. Both
+have a mean and an SD, so both *have* a 68/95 rule — the question is whether it
+holds.
+
+```bio
+fn within(x, k) {
+    let m = mean(x)
+    let s = stdev(x)
+    float(len(filter(x, |v| abs(v - m) <= k * s))) / len(x)
+}
+
+let speed = col(data.load("morley"), "Speed")
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+
+println("morley within 1 sd " + str(round(within(speed, 1.0), 4)) +
+        "   within 2 sd " + str(round(within(speed, 2.0), 4)))
+println("ozone  within 1 sd " + str(round(within(ozone, 1.0), 4)) +
+        "   within 2 sd " + str(round(within(ozone, 2.0), 4)))
+```
+
+Morley: 67% and 97% against the predicted 68% and 95%. A good match, as the
+symmetry suggested.
+
+Ozone: 72% and 95%. Also close — and ozone is strongly right-skewed, as
+[chapter 6](ch06-shape-and-outliers.md) measured at +1.24.
+
+**Not true.** If the 68/95 percentages come out right, the data is normal.
+
+Those two counts are a weak test. They say nothing about *where* the values
+outside the range sit, and skew is precisely a statement about asymmetry. Ozone
+passes the counting check and fails the [Q-Q plot](ch06-shape-and-outliers.md)
+badly, because its excess is all on one side.
+
+Counting how many fall inside a band cannot detect which side they fell out of.
+
+## The three that come from tests
+
+These describe statistics rather than data, and you will meet them as reference
+distributions rather than as models of anything.
+
+**t** — like a normal but with heavier tails, controlled by degrees of freedom.
+It is what you use in place of a normal when the standard deviation was
+estimated from the same small sample; the heavier tails are the price of not
+knowing the spread. As df grows it becomes the normal.
+
+**Chi-square** — the sum of squared standard normals. Turns up wherever squared
+deviations are added: variances, and the count tables of
+[chapter 14](ch14-counts-and-tables.md).
+
+**F** — a ratio of two variances, which is why it is the ANOVA statistic in
+[chapter 13](ch13-comparing-groups.md).
+
+You do not need their formulas. You need to know that a test statistic is
+compared against one of these, and that *which* one, and with how many degrees
+of freedom, is determined by the design.
+
+## Choosing
+
+| The process that made your data | Distribution |
+|---|---|
+| One yes/no trial | Bernoulli |
+| A fixed number of independent yes/no trials | Binomial |
+| Events at a constant rate in a window | Poisson |
+| Counts, more variable than Poisson allows | Negative binomial |
+| Waiting time at a constant rate | Exponential |
+| Many small effects adding up | Normal |
+| Multiplicative effects | Log-normal — i.e. normal after a log |
+
+Read that column again: it is a list of **mechanisms**, not of shapes.
+
+**Not true.** Pick the distribution whose shape best fits the histogram.
+
+Fitting a shape to a histogram tells you what your sample looked like. Choosing
+from the mechanism tells you what the *next* sample will look like, which is the
+only reason to have a distribution at all.
+
+The two often agree. When they disagree, the mechanism is usually right and the
+histogram is usually a small sample.
+
+## And the assumption you may not need
+
+**Not true.** My data is not normal, so I cannot use these methods.
+
+Very little in this book requires your data to be normal. The t-test, ANOVA and
+regression make assumptions about *residuals* and about the sampling
+distribution of an estimate — and [chapter 10](ch10-sampling.md) showed the
+sampling distribution of a mean becoming normal from a distribution with two
+humps and no bell shape anywhere in it.
+
+Real data is usually not normal. Incomes, waiting times, concentrations and
+counts are all skewed by nature. That is a reason to check residuals and think
+about the mechanism, not a reason to abandon the method.
+
+## What to remember
+
+- Choose a distribution from the mechanism, not the histogram.
+- Binomial and Poisson both assume independence, and it is usually the
+  assumption that fails.
+- A Poisson's variance equals its mean. Real counts are almost always
+  overdispersed — check, and reach for the negative binomial.
+- The normal gives 68% within 1 SD and 95% within 2, and those counts are a
+  weak test of normality.
+- t, chi-square and F describe test statistics, not data.
+- Your raw data does not have to be normal for the standard methods to work.
+
+Next: [samples, and how much they wobble](ch10-sampling.md) — where these
+distributions start doing actual work.

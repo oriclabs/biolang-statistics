@@ -40,7 +40,7 @@ node scripts/compare-with-r.mjs
 ```
 
 ```text
-130 quantities agree with R to 1e-9 relative
+147 quantities agree with R to 1e-9 relative
 ```
 
 The two lists live in `validation/reference.bl` and `validation/reference.R`. A
@@ -51,6 +51,13 @@ worse than no check.
 The tolerance is `1e-9` relative. The two implementations sum in different
 orders, so the last bit or two of a double differs; anything larger is a real
 disagreement.
+
+Two quantities carry a named exception with a looser tolerance and a recorded
+reason: BioLang's `pnorm` is a closed-form approximation good to about seven
+significant figures, so the 68/95 figures in
+[chapter 9](ch09-distributions.md) agree with R to 1e-6 rather than 1e-9. The
+exception is per quantity rather than a relaxed default, because a relaxed
+default would hide every other disagreement at the same time.
 
 ## Check three: figures come from the data
 

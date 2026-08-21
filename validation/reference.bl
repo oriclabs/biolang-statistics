@@ -215,3 +215,38 @@ for s in ["A", "C", "F"] {
     let g = map(filter(zip(spray_count, spray_name), |r| r[1] == s), |r| r[0])
     emit("spray." + s + ".sqrt.sd", stdev(map(g, |v| sqrt(v))))
 }
+
+# Chapters 8 and 9: conditional probability, and the distribution checks.
+let t_class = col(tt, "Class")
+let t_rows = zip(zip(t_sex, t_class), zip(t_surv, t_freq))
+fn tcount(f) { sum(map(filter(t_rows, f), |r| r[1][1])) }
+let everyone = tcount(|r| true)
+let lived = tcount(|r| r[1][0] == "Yes")
+let women = tcount(|r| r[0][0] == "Female")
+let women_lived = tcount(|r| r[0][0] == "Female" and r[1][0] == "Yes")
+let third = tcount(|r| r[0][1] == "3rd")
+let third_lived = tcount(|r| r[0][1] == "3rd" and r[1][0] == "Yes")
+emit("titanic.everyone", everyone)
+emit("titanic.p.survived", float(lived) / everyone)
+emit("titanic.p.female", float(women) / everyone)
+emit("titanic.p.female.and.survived", float(women_lived) / everyone)
+emit("titanic.p.survived.given.female", float(women_lived) / women)
+emit("titanic.p.female.given.survived", float(women_lived) / lived)
+emit("titanic.p.independent.product", (float(women) / everyone) * (float(lived) / everyone))
+emit("titanic.p.survived.given.third", float(third_lived) / third)
+
+emit("normal.within.1sd", pnorm(1.0) - pnorm(-1.0))
+emit("normal.within.2sd", pnorm(2.0) - pnorm(-2.0))
+fn within(x, k) {
+    let mid = mean(x)
+    let sp = stdev(x)
+    float(len(filter(x, |v| abs(v - mid) <= k * sp))) / len(x)
+}
+emit("morley.within.1sd", within(m, 1.0))
+emit("morley.within.2sd", within(m, 2.0))
+emit("ozone.within.1sd", within(present, 1.0))
+emit("ozone.within.2sd", within(present, 2.0))
+for s in ["A", "C", "F"] {
+    let g = map(filter(zip(spray_count, spray_name), |r| r[1] == s), |r| r[0])
+    emit("spray." + s + ".variance", variance(g))
+}

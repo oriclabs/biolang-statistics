@@ -10,6 +10,14 @@ correlation and fitted line while looking nothing alike. The standard argument
 that summaries cannot replace plotting. See
 [chapter 15](ch15-correlation-and-regression.md).
 
+**Base rate** — how common something is before any evidence arrives. It
+dominates the reversed conditional, which is why a 99% accurate test for a rare
+condition is mostly wrong when it fires. See [chapter 8](ch08-probability.md).
+
+**Bayes' theorem** — the rule converting P(A given B) into P(B given A). Not a
+new fact about the world; bookkeeping that lets you turn the conditional you can
+measure into the one you want.
+
 **Being written alongside the chapters.** Terms are added here as the chapter
 that introduces them is written, so that every entry is one the book actually
 uses and defines. The entries below cover the chapters that are finished.
@@ -34,6 +42,10 @@ that variability can be compared across quantities on different scales. Needs a
 true zero; meaningless for temperatures in Celsius. See
 [chapter 5](ch05-spread.md).
 
+**Conditional probability** — P(A given B): restrict to the cases where B
+happened, and ask what fraction had A. Swapping the condition changes the
+denominator and therefore the answer.
+
 **Confidence interval** — a range built by a procedure that captures the true
 value a stated percentage of the time across repeated samples. The percentage
 describes the procedure, not the interval in your hand. See
@@ -55,6 +67,9 @@ membership. An effect size for ANOVA.
 unrelated, computed from the margins. Chi-square needs every one of them to be
 about 5 or more; observed zeros are fine, expected near-zeros are not.
 
+**Expected value** — the long-run average of a random variable. Need not be a
+value the variable can take.
+
 **Experimental unit** — the thing that was independently sampled or assigned.
 Measuring one subject six times gives six measurements but one unit, and
 treating them as six is one of the most common ways to overstate a result.
@@ -73,6 +88,9 @@ average for rates over a fixed distance.
 **Heteroscedasticity** — residual spread that changes with the fitted value,
 showing as a fan in a residual plot. The line can be fine while its uncertainty
 is understated.
+
+**Independence** — knowing one event tells you nothing about the other. A strong,
+precise condition, and the one most often assumed falsely.
 
 **Influence** — leverage combined with a large residual: a point that both sits
 far out in x and pulls the line towards itself. A high-leverage point on the
@@ -106,6 +124,10 @@ is. See [chapter 12](ch12-tests-and-p-values.md).
 further from 1 than the corresponding risk ratio, and routinely misreported as
 though it were one.
 
+**Overdispersion** — count data more variable than a Poisson allows, i.e.
+variance above the mean. The normal state of real counts; the negative binomial
+is the usual repair. See [chapter 9](ch09-distributions.md).
+
 **p-value** — the probability of a result at least as extreme as the one
 observed, assuming the null hypothesis is true. Not the probability that the
 null is true; not the probability the result was chance.
@@ -116,6 +138,9 @@ curve or a single outlier from a linear trend.
 
 **Permutation test** — shuffling the group labels many times to see how often
 chance produces a difference as large as the observed one. Assumes very little.
+
+**Poisson distribution** — counts of events at a constant rate in a fixed window.
+Its variance equals its mean, which is a testable and usually false claim.
 
 **Population** — everything you would like to draw a conclusion about.
 
@@ -130,6 +155,8 @@ shapes match; it needs no bin width and shows the tails clearly. See
 **R-squared** — the share of variation in the outcome accounted for by the
 model, measured on the data the model was fitted to. Not a measure of
 predictive accuracy.
+
+**Random variable** — a number attached to each outcome of a random process.
 
 **Relative risk** — the ratio of two probabilities. "Three times as likely"
 means a relative risk of 3.

@@ -23,6 +23,8 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch05-spread.bl` | 5. Spread and position |
 | `ch06-shape-and-outliers.bl` | 6. Shape, skew and outliers |
 | `ch07-transformations.bl` | 7. Transformations and standardising |
+| `ch08-probability.bl` | 8. Probability, the parts you need |
+| `ch09-distributions.bl` | 9. The distributions worth knowing |
 | `ch10-sampling.bl` | 10. Samples, and how much they wobble |
 | `ch11-confidence-intervals.bl` | 11. Confidence intervals |
 | `ch12-tests-and-p-values.bl` | 12. Tests and p-values |

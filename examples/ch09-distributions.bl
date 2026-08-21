@@ -1,0 +1,35 @@
+# 9. The distributions worth knowing
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch09-distributions.bl
+
+import "statdata" as data
+
+let sprays = data.load("InsectSprays")
+let count = col(sprays, "count")
+let spray = col(sprays, "spray")
+
+for s in ["A", "C", "F"] {
+    let g = map(filter(zip(count, spray), |r| r[1] == s), |r| r[0])
+    println(s + "  mean " + str(round(mean(g), 3)) + "   variance " + str(round(variance(g), 3)))
+}
+
+println("within 1 sd " + str(round(pnorm(1.0) - pnorm(-1.0), 4)))
+println("within 2 sd " + str(round(pnorm(2.0) - pnorm(-2.0), 4)))
+
+fn within(x, k) {
+    let m = mean(x)
+    let s = stdev(x)
+    float(len(filter(x, |v| abs(v - m) <= k * s))) / len(x)
+}
+
+let speed = col(data.load("morley"), "Speed")
+let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
+
+println("morley within 1 sd " + str(round(within(speed, 1.0), 4)) +
+        "   within 2 sd " + str(round(within(speed, 2.0), 4)))
+println("ozone  within 1 sd " + str(round(within(ozone, 1.0), 4)) +
+        "   within 2 sd " + str(round(within(ozone, 2.0), 4)))

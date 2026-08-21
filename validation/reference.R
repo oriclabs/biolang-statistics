@@ -187,3 +187,32 @@ for (s in c("A", "C", "F")) {
   g <- InsectSprays$count[InsectSprays$spray == s]
   emit(paste0("spray.", s, ".sqrt.sd"), sd(sqrt(g)))
 }
+
+# Chapters 8 and 9: conditional probability, and the distribution checks.
+tcount <- function(f) sum(tt$Freq[f])
+everyone <- sum(tt$Freq)
+lived <- tcount(tt$Survived == "Yes")
+women <- tcount(tt$Sex == "Female")
+women_lived <- tcount(tt$Sex == "Female" & tt$Survived == "Yes")
+third <- tcount(tt$Class == "3rd")
+third_lived <- tcount(tt$Class == "3rd" & tt$Survived == "Yes")
+emit("titanic.everyone", everyone)
+emit("titanic.p.survived", lived / everyone)
+emit("titanic.p.female", women / everyone)
+emit("titanic.p.female.and.survived", women_lived / everyone)
+emit("titanic.p.survived.given.female", women_lived / women)
+emit("titanic.p.female.given.survived", women_lived / lived)
+emit("titanic.p.independent.product", (women / everyone) * (lived / everyone))
+emit("titanic.p.survived.given.third", third_lived / third)
+
+emit("normal.within.1sd", pnorm(1) - pnorm(-1))
+emit("normal.within.2sd", pnorm(2) - pnorm(-2))
+w <- function(x, k) mean(abs(x - mean(x)) <= k * sd(x))
+emit("morley.within.1sd", w(morley$Speed, 1))
+emit("morley.within.2sd", w(morley$Speed, 2))
+emit("ozone.within.1sd", w(oc, 1))
+emit("ozone.within.2sd", w(oc, 2))
+for (s in c("A", "C", "F")) {
+  g <- InsectSprays$count[InsectSprays$spray == s]
+  emit(paste0("spray.", s, ".variance"), var(g))
+}

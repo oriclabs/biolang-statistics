@@ -28,6 +28,23 @@ const requireR = process.argv.includes("--require-r");
 // not floating-point noise.
 const TOLERANCE = 1e-9;
 
+// Named exceptions, each with the reason it needs one.
+//
+// A loosened tolerance is a claim about a known limitation, so it is recorded
+// per quantity rather than by relaxing the default -- which would hide every
+// other disagreement at the same time. Anything listed here is described in
+// the book where it is used.
+const EXCEPTIONS = new Map([
+  // BioLang's pnorm uses a closed-form approximation to the normal CDF rather
+  // than a high-precision erf. It agrees with R to about seven significant
+  // figures, which is far beyond what the book reports (four decimals) and far
+  // short of what an extreme tail probability needs. The same approximation is
+  // the likely reason chi_square's p-value loses precision below 1e-15 and
+  // underflows to zero past that -- see chapter 14.
+  ["normal.within.1sd", { tolerance: 1e-6, why: "pnorm is a ~7-figure approximation" }],
+  ["normal.within.2sd", { tolerance: 1e-6, why: "pnorm is a ~7-figure approximation" }],
+]);
+
 function findRscript() {
   if (process.env.R_SCRIPT) return process.env.R_SCRIPT;
   const roots = ["C:/Program Files/R", "C:/Program Files/R/R"];
@@ -117,15 +134,21 @@ for (const name of fromBioLang.keys()) {
 }
 
 let agreed = 0;
+const relaxed = [];
 for (const [name, expected] of fromR) {
   if (!fromBioLang.has(name)) continue;
   const actual = fromBioLang.get(name);
   const scale = Math.max(Math.abs(expected), Math.abs(actual), 1);
   const difference = Math.abs(expected - actual) / scale;
-  if (difference > TOLERANCE) {
+  const exception = EXCEPTIONS.get(name);
+  const limit = exception ? exception.tolerance : TOLERANCE;
+  if (difference > limit) {
     problems.push(
       `${name}: R ${expected} vs BioLang ${actual} (relative difference ${difference.toExponential(2)})`
     );
+  } else if (exception) {
+    relaxed.push(`${name} agrees to ${limit} — ${exception.why}`);
+    agreed += 1;
   } else {
     agreed += 1;
   }
@@ -139,3 +162,4 @@ if (problems.length > 0) {
 }
 
 console.log(`${agreed} quantities agree with R to ${TOLERANCE} relative`);
+for (const note of relaxed) console.log(`  except ${note}`);

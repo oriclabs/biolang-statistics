@@ -1,0 +1,45 @@
+# 8. Probability, the parts you need
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch08-probability.bl
+
+import "statdata" as data
+
+let t = data.load("titanic")
+let sex = col(t, "Sex")
+let cls = col(t, "Class")
+let survived = col(t, "Survived")
+let freq = col(t, "Freq")
+let rows = zip(zip(sex, cls), zip(survived, freq))
+
+fn count(f) { sum(map(filter(rows, f), |r| r[1][1])) }
+
+let everyone = count(|r| true)
+let lived = count(|r| r[1][0] == "Yes")
+let women = count(|r| r[0][0] == "Female")
+let women_who_lived = count(|r| r[0][0] == "Female" and r[1][0] == "Yes")
+
+println("everyone aboard        " + str(everyone))
+println("P(survived)            " + str(round(float(lived) / everyone, 4)))
+println("P(female)              " + str(round(float(women) / everyone, 4)))
+println("P(female and survived) " + str(round(float(women_who_lived) / everyone, 4)))
+
+println("P(female) x P(survived) = " + str(round(float(women) / everyone * float(lived) / everyone, 4)))
+println("actual P(female and survived) = " + str(round(float(women_who_lived) / everyone, 4)))
+
+println("P(survived | female)   " + str(round(float(women_who_lived) / women, 4)))
+println("P(female | survived)   " + str(round(float(women_who_lived) / lived, 4)))
+
+let p_survived = float(lived) / everyone
+let p_female = float(women) / everyone
+let p_female_given_survived = float(women_who_lived) / lived
+let p_survived_given_female = p_female_given_survived * p_survived / p_female
+
+println("P(survived | female), via Bayes " + str(round(p_survived_given_female, 4)))
+
+let third = count(|r| r[0][1] == "3rd")
+let third_survived = count(|r| r[0][1] == "3rd" and r[1][0] == "Yes")
+println("P(survived | 3rd class) " + str(round(float(third_survived) / third, 4)))
