@@ -18,6 +18,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { findInterpreter, runEnvironment } from "./lib/interpreter.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const requireR = process.argv.includes("--require-r");
@@ -62,19 +63,6 @@ function findRscript() {
   return "Rscript";
 }
 
-function findInterpreter() {
-  if (process.env.BIOLANG_BL) return process.env.BIOLANG_BL;
-  for (const candidate of [
-    join(root, "..", "biolang", "target", "release", "bl.exe"),
-    join(root, "..", "biolang", "target", "release", "bl"),
-    join(root, "..", "biolang", "target", "debug", "bl.exe"),
-    join(root, "..", "biolang", "target", "debug", "bl"),
-  ]) {
-    if (existsSync(candidate)) return candidate;
-  }
-  return process.platform === "win32" ? "bl.exe" : "bl";
-}
-
 function parse(text, label) {
   const values = new Map();
   for (const line of text.split(/\r?\n/)) {
@@ -111,11 +99,7 @@ const blOutput = execFileSync(
   {
     cwd: root,
     encoding: "utf8",
-    env: {
-      ...process.env,
-      BIOLANG_STATDATA: join(root, "packages", "statdata", "datasets"),
-      BIOLANG_NO_UPDATE_CHECK: "1",
-    },
+    env: runEnvironment(),
   }
 );
 

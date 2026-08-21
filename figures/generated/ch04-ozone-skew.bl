@@ -4,14 +4,13 @@
 # dragged up past the median into a region where relatively few days sit.
 
 import "statdata" as data
-import "lib" as fig
 
 let air = data.load("airquality")
 let ozone = filter(col(air, "Ozone"), |v| v != nil and v != "")
 
-let svg = histogram(ozone, {
+println(histogram(ozone, {
     bins: 24,
-    title: "Ozone concentration, New York, May-September 1973 (116 days)"
-})
-
-println(fig.label_axes(svg, "ozone (parts per billion)", "number of days"))
+    title: "Ozone concentration, New York, May-September 1973 (116 days)",
+    xlabel: "ozone (parts per billion)",
+    ylabel: "number of days"
+}))

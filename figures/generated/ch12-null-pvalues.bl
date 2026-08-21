@@ -6,7 +6,6 @@
 # which is why a fixed fraction of null tests land under any threshold you pick.
 
 import "statdata" as data
-import "lib" as fig
 
 let w = col(data.load("faithful"), "waiting")
 
@@ -17,9 +16,9 @@ fn null_p() {
 }
 let p_values = map(range(0, 2000), |i| null_p())
 
-let svg = histogram(p_values, {
+println(histogram(p_values, {
     bins: 20,
-    title: "2000 t-tests where the two groups are the same population"
-})
-
-println(fig.label_axes(svg, "p-value", "number of tests"))
+    title: "2000 t-tests where the two groups are the same population",
+    xlabel: "p-value",
+    ylabel: "number of tests"
+}))

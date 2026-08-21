@@ -4,14 +4,13 @@
 # and that number lands near the empty middle where almost no eruption falls.
 
 import "statdata" as data
-import "lib" as fig
 
 let faithful = data.load("faithful")
 let waiting = col(faithful, "waiting")
 
-let svg = histogram(waiting, {
+println(histogram(waiting, {
     bins: 24,
-    title: "Waiting time between Old Faithful eruptions (272 eruptions)"
-})
-
-println(fig.label_axes(svg, "minutes until the next eruption", "number of eruptions"))
+    title: "Waiting time between Old Faithful eruptions (272 eruptions)",
+    xlabel: "minutes until the next eruption",
+    ylabel: "number of eruptions"
+}))

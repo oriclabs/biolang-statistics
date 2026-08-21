@@ -29,6 +29,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, basename, resolve } from "node:path";
+import { findInterpreter, runEnvironment } from "./lib/interpreter.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const generatedDir = join(root, "figures", "generated");
@@ -37,21 +38,6 @@ const outDir = join(root, "figures", "out");
 const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 const filter = args.find((a) => !a.startsWith("--"));
-
-// The interpreter. A checkout of biolang next door is the normal case; an
-// installed `bl` on PATH also works. Kept explicit because a figure built by
-// an unknown interpreter is not reproducible.
-function findInterpreter() {
-  if (process.env.BIOLANG_BL) return process.env.BIOLANG_BL;
-  const candidates = [
-    join(root, "..", "biolang", "target", "release", "bl.exe"),
-    join(root, "..", "biolang", "target", "release", "bl"),
-    join(root, "..", "biolang", "target", "debug", "bl.exe"),
-    join(root, "..", "biolang", "target", "debug", "bl"),
-  ];
-  for (const candidate of candidates) if (existsSync(candidate)) return candidate;
-  return process.platform === "win32" ? "bl.exe" : "bl";
-}
 
 const bl = findInterpreter();
 
@@ -63,11 +49,7 @@ function render(scriptPath, expectSvg) {
     cwd: root,
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
-    env: {
-      ...process.env,
-      BIOLANG_STATDATA: join(root, "packages", "statdata", "datasets"),
-      BIOLANG_NO_UPDATE_CHECK: "1",
-    },
+    env: runEnvironment(),
   });
   const text = stdout.trim();
   if (expectSvg && (!text.startsWith("<svg") || !text.endsWith("</svg>"))) {

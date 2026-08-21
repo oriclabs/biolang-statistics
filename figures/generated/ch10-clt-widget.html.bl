@@ -7,7 +7,6 @@
 # the same experiment frozen at n = 30.
 
 import "statdata" as data
-import "lib" as fig
 
 let faithful = data.load("faithful")
 let waiting = col(faithful, "waiting")
@@ -21,11 +20,12 @@ let sample_size = 30
 let repeats = 2000
 let means = map(range(0, repeats), |i| mean(sample(waiting, sample_size)))
 
-let svg = histogram(means, {
+let static_figure = histogram(means, {
     bins: 30,
-    title: "Means of 30 waiting times, drawn 2000 times"
+    title: "Means of 30 waiting times, drawn 2000 times",
+    xlabel: "mean waiting time (minutes)",
+    ylabel: "number of samples"
 })
-let static_figure = fig.label_axes(svg, "mean waiting time (minutes)", "number of samples")
 
 println("<div class=\"bl-widget\" data-widget=\"sampling-means\"")
 println("     data-parent-label=\"Old Faithful waiting times\"")

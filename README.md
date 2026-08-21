@@ -97,6 +97,16 @@ Rscript scripts/export-datasets.R
 This rewrites `packages/statdata/datasets/*.csv` and `PROVENANCE.md` from R's
 `datasets` package, which is where the citations come from.
 
+## Findings against the runtime
+
+Writing the book against BioLang turned up nine issues, recorded with
+reproductions and R comparisons in [FINDINGS.md](FINDINGS.md). Four of them
+change answers. One — plot builtins that hardcoded their axis labels — is
+already fixed upstream.
+
+That file also carries the measured case against adopting Apache ECharts
+(`charming`) for the plot builtins: its static-image path pulls in V8.
+
 ## Where the curriculum came from
 
 The topic list and, more usefully, the list of things people commonly get wrong

@@ -31,29 +31,11 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { readChapters } from "./lib/chapters.mjs";
+import { findInterpreter, runEnvironment } from "./lib/interpreter.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const srcDir = join(root, "book", "src");
 const filter = process.argv.slice(2).find((a) => !a.startsWith("--"));
-
-function findInterpreter() {
-  if (process.env.BIOLANG_BL) return process.env.BIOLANG_BL;
-  const candidates = [
-    join(root, "..", "biolang", "target", "release", "bl.exe"),
-    join(root, "..", "biolang", "target", "release", "bl"),
-    join(root, "..", "biolang", "target", "debug", "bl.exe"),
-    join(root, "..", "biolang", "target", "debug", "bl"),
-  ];
-  for (const candidate of candidates) {
-    try {
-      readFileSync(candidate);
-      return candidate;
-    } catch {
-      /* try the next one */
-    }
-  }
-  return process.platform === "win32" ? "bl.exe" : "bl";
-}
 
 const bl = findInterpreter();
 
@@ -88,11 +70,7 @@ for (const chapter of chapters) {
       cwd: root,
       encoding: "utf8",
       maxBuffer: 32 * 1024 * 1024,
-      env: {
-        ...process.env,
-        BIOLANG_STATDATA: join(root, "packages", "statdata", "datasets"),
-        BIOLANG_NO_UPDATE_CHECK: "1",
-      },
+      env: runEnvironment(),
     });
   } catch (error) {
     const detail = (error.stderr || error.message || "").toString().trim().split("\n").slice(0, 6);

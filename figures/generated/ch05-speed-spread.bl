@@ -6,13 +6,12 @@
 # uncertainty, and it is what a measure of spread has to capture.
 
 import "statdata" as data
-import "lib" as fig
 
 let speed = col(data.load("morley"), "Speed")
 
-let svg = histogram(speed, {
+println(histogram(speed, {
     bins: 20,
-    title: "Michelson's measured speed of light, 1879 (100 runs, km/s less 299000)"
-})
-
-println(fig.label_axes(svg, "measured speed (km/s less 299000)", "number of runs"))
+    title: "Michelson's measured speed of light, 1879 (100 runs, km/s less 299000)",
+    xlabel: "measured speed (km/s less 299000)",
+    ylabel: "number of runs"
+}))
