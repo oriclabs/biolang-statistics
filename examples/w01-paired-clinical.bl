@@ -1,0 +1,20 @@
+# Workshop 1: a paired clinical comparison
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w01-paired-clinical.bl
+
+import "statdata" as data
+
+let extra = col(data.load("sleep"), "extra")
+let drug1 = slice(extra, 0, 10)
+let drug2 = slice(extra, 10, 20)
+let gains = map(range(0, 10), |i| float(drug2[i]) - float(drug1[i]))
+let paired = ttest_paired(drug1, drug2)
+
+println("patients       " + str(len(gains)))
+println("mean gain      " + str(round(mean(gains), 2)) + " hours")
+println("smallest gain  " + str(round(min(gains), 1)) + " hours")
+println("paired p-value " + str(round(paired.p_value, 6)))

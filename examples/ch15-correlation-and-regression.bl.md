@@ -4,6 +4,13 @@
 plot into two or three numbers, and the compression throws away exactly the
 things that would have told you not to trust them.
 
+**Start here — no maths.**
+
+- **Everyday question:** When one measurement changes, does another tend to change with it?
+- **Look first:** The scatter plot, groups, curves, unusual points and the range actually observed.
+- **Useful answer:** Correlation describes the strength of a pattern; regression describes an expected change in real units.
+- **It cannot do:** Establish causation, agreement between instruments or performance on new data.
+
 Two measurements on the same subject. Does one tell you anything about the
 other? This is the last chapter, and it closes the loop with the first thing
 the book asked you to do: look at the data.
@@ -31,9 +38,10 @@ chamber.
 **Pearson's r** measures how close the points lie to a *straight line*, from −1
 through 0 to +1. **Spearman's** does the same to the ranks rather than the
 values, so it measures whether the relationship is consistently increasing
-without requiring it to be straight, and it is unmoved by extreme values. When
-the two disagree, as they do here, the relationship is monotone but not
-linear — worth knowing before fitting a line to it.
+without requiring it to be straight, and it is usually less sensitive to
+extreme numeric values. When the two disagree, investigate the plot: curvature,
+clusters, ties and unusual observations can all contribute. Here the two-cluster
+shape matters greatly.
 
 ```bio
 let fit = lm(e, w)
@@ -62,6 +70,41 @@ of either group: within the long-eruption cluster on the right, the slope is far
 shallower than the line drawn through both.
 
 r = 0.90 does not tell you that. Neither does R² = 0.81.
+
+## Correlation or regression?
+
+They use the same pair of numeric variables but answer different questions.
+
+| If you want to know… | Use | What it gives |
+|---|---|---|
+| Do two numeric measurements tend to rise or fall together? | Correlation | A unitless strength and direction from −1 to +1 |
+| How much does an expected outcome change as a predictor changes? | Regression | A slope with real units and an uncertainty interval |
+| What is the expected outcome for a new predictor value? | Regression, validated for prediction | A prediction and prediction uncertainty |
+| Do two instruments give sufficiently similar readings? | Agreement analysis | Differences in the original units; correlation is not enough |
+| Did changing x cause y to change? | A causal design and model | Neither correlation nor regression alone can establish this |
+
+Correlation is **symmetric**: the correlation of eruption with waiting is the
+same as waiting with eruption. Regression is **directional**: you name an
+outcome to explain or predict and predictors used to do so. Swapping them fits a
+different model.
+
+## How to use them safely
+
+1. Draw the scatter plot and retain meaningful groups or time order.
+2. For regression, state which variable is the outcome and what a one-unit
+   predictor change means.
+3. Fit the simplest relationship that answers the question.
+4. Inspect residuals for a curve, widening spread, dependence and influential
+   observations.
+5. Report the slope with units and an interval, plus sample size and R² where
+   useful. For correlation, report the coefficient and show the plot.
+6. If the goal is prediction, evaluate error and calibration on data not used
+   to choose or fit the model.
+
+Use Spearman rather than Pearson when the relationship is consistently ordered
+but not straight, or when ranks are more defensible than numeric distances.
+Neither coefficient repairs mixed groups: a combined correlation can appear or
+reverse when subgroups are ignored.
 
 ## The quartet
 
@@ -115,6 +158,9 @@ the end; it is how you find out whether the summary was allowed.**
 The residual is what the line missed: observed minus predicted. Fitting is
 easy, and everything that decides whether to believe the fit is in the
 residuals.
+
+the line supplies the predicted outcome. The vertical difference to the actual
+outcome is its residual. Every observation has one.</figcaption>
 
 Plot residuals against fitted values and you are looking for **nothing** — a
 shapeless band around zero. What you may find instead:
@@ -172,6 +218,13 @@ reason "explaining" and "predicting" are different jobs.
 - Look at the residuals. You are hoping to see nothing.
 - Correlation is not causation, not agreement, and not predictive accuracy —
   three separate claims, none of which r measures.
+
+## What to report
+
+Show the scatter plot and residual plot. Report the slope with units and a
+confidence interval, the sample size and R². Say whether the goal was
+association, explanation or prediction. If it was prediction, also report
+performance on observations not used to fit or choose the model.
 
 ---
 

@@ -1,0 +1,8 @@
+import "statdata" as data
+
+let d = data.load("biopsy")
+let score = col(d, "cell_size_uniformity")
+let label = map(col(d, "class"), |x| if x == "malignant" { 1 } else { 0 })
+let roc_data = table({score: score, label: label})
+println(roc_curve(roc_data, {width: 620.0, height: 500.0}))
+

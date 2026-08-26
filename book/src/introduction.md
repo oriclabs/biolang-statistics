@@ -20,25 +20,62 @@ guessing:
 - what a p-value does and does not tell you
 - when two groups differ by more than the noise, and how much more
 - when a relationship between two things is worth taking seriously
+- how to make a first analysis plan before choosing a statistical test
+- why descriptive and inferential statistics are different jobs
+- how sampling, outcome type and study design lead to an appropriate method
+- how SRS, systematic, stratified, cluster, multistage and convenience samples
+  physically select different units
+- how to choose a plot and recognise curvature, clusters, fans, boundaries,
+  mixtures, missingness and model failure by sight
+- how PMF, PDF, CDF and quantiles connect to the mechanism, support and
+  parameters of common discrete and continuous distributions
+- how to inspect duplicates, units, ranges, batches, detection limits and
+  missing-data patterns before analysis
 
-That is the whole of a first course, and it is enough to read most papers and
-most reports critically.
+That is the foundation of a first course, and it is enough to read many papers
+and reports critically. The book ends with a complete first-analysis workflow;
+the separate advanced routes show where modelling, study design, computation
+and high-dimensional biology continue from here without putting those topics in
+the beginner's way. The [method map](method-map.md) collects the choices—from
+centres and spreads through z/t tests, ANOVA, chi-square, regression and
+multivariate methods—in one problem-first reference.
+
+The separate [practical workshops](workshops/index.md) then show how these
+pieces work together in full problems: a paired clinical comparison,
+agricultural treatments, environmental monitoring, risk communication,
+measurement drift, prediction, aggregation reversals, screening, survival and
+high-dimensional biology, followed by real-data survival, diagnostic,
+agreement and meta-analysis studies. They use one repeated structure so a reader is never
+asked to guess whether a page is teaching a concept or making a decision.
+
+The [BioLang capability map](capability-map.md) distinguishes methods that are
+built in, supplied by an optional package, demonstrated as transparent teaching
+arithmetic, or still require specialist software. Explanation is never used to
+imply implementation.
+
+For a picture-first route, use the [sampling guide](sampling-visual-guide.md),
+[plot atlas](plot-atlas.md), [distribution gallery](distribution-gallery.md)
+and [data-quality guide](data-quality-visual-guide.md).
 
 ## Everything here is real
 
-Every dataset in this book is a real set of measurements, published and cited.
+Every dataset in this book is published and cited. All but one are real sets of
+measurements; Anscombe's quartet is deliberately constructed, because its four
+datasets having the same summaries but very different shapes is the lesson.
 Old Faithful really did erupt 272 times on that schedule. Michelson really did
 measure the speed of light 100 times in 1879. The ten patients in the sleep
 data are the ten patients from the paper that invented the t-test.
 
-Nothing is invented, and nothing has been quietly adjusted to make an example
+No published-data result is invented or quietly adjusted to make an example
 come out neatly. A book about not fooling yourself with numbers cannot
 demonstrate that on numbers chosen to behave. The air quality data keeps its
 missing values, the insect counts keep their unequal variances, and the geyser
 refuses to have a single average — because that is what real data does, and
-those are the moments worth learning from.
+those are the moments worth learning from. A few workshop **design studios**
+use explicitly labelled hypothetical planning numbers; they are never described
+as study evidence.
 
-Where every dataset came from is recorded in [The datasets](book/src/data/index.md).
+Where every dataset came from is recorded in [The datasets](data/index.md).
 
 ## Everything here has been checked
 

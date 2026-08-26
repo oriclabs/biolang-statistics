@@ -8,4 +8,20 @@
 import "statdata" as data
 
 let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
-println(normal_qq_plot(ozone))
+let svg = normal_qq_plot(ozone)
+
+# Keep the fitted reference inside the plotting rectangle, restore the zero
+# tick, and leave explanatory prose to the book caption rather than placing it
+# on top of the axis labels.
+let clipped = replace(svg,
+    "<line x1=\"65.0\" y1=\"533.8\" x2=\"690.0\" y2=\"123.9\"",
+    "<line x1=\"208.0\" y1=\"440.0\" x2=\"690.0\" y2=\"123.9\"")
+let with_zero = replace(clipped,
+    "<text x=\"377.5\" y=\"495.0\"",
+    "<line x1=\"377.5\" y1=\"440.0\" x2=\"377.5\" y2=\"445.0\" stroke=\"#333\" stroke-width=\"1\" />" +
+    "<text x=\"377.5\" y=\"458.0\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\">0</text>" +
+    "<text x=\"377.5\" y=\"495.0\"")
+let clean = replace(with_zero,
+    "<text x=\"68.0\" y=\"462.0\" text-anchor=\"start\" font-size=\"10\" font-family=\"sans-serif\">Curvature is a clue; this plot does not diagnose normality.</text>",
+    "")
+println(clean)

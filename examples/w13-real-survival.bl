@@ -1,0 +1,42 @@
+# Workshop 13: survival with real patient follow-up
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w13-real-survival.bl
+
+import "statdata" as data
+
+let lung = data.load("lung")
+let time = col(lung, "time")
+let event = col(lung, "event")
+let sex = col(lung, "sex")
+fn pick(values, group) {
+    map(filter(zip(values, sex), |r| r[1] == group), |r| r[0])
+}
+fn km_median(km) {
+    let hit = filter(range(0, len(km.times)), |i| km.survival[i] <= 0.5)
+    if len(hit) == 0 { nil } else { km.times[hit[0]] }
+}
+
+let all_km = kaplan_meier(time, event)
+let female_km = kaplan_meier(pick(time, "female"), pick(event, "female"))
+let male_km = kaplan_meier(pick(time, "male"), pick(event, "male"))
+let lr = log_rank_test(
+    pick(time, "female"), pick(event, "female"),
+    pick(time, "male"), pick(event, "male"))
+
+println("patients " + str(len(time)) + ", deaths " + str(sum(event)))
+println("median days: all " + str(km_median(all_km)) +
+        ", female " + str(km_median(female_km)) +
+        ", male " + str(km_median(male_km)))
+println("log-rank chi-square " + str(round(lr.chi2, 3)) +
+        ", p " + str(round(lr.p_value, 6)))
+
+let age10 = map(col(lung, "age"), |x| x / 10.0)
+let male = map(sex, |x| if x == "male" { 1.0 } else { 0.0 })
+let rows = map(range(0, len(time)), |i| [age10[i], male[i]])
+let cox = cox_ph(time, event, rows)
+println("Cox HR per 10 years " + str(round(exp(cox.coefficients[0]), 3)))
+println("Cox HR male vs female " + str(round(exp(cox.coefficients[1]), 3)))

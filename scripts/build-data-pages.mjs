@@ -169,9 +169,10 @@ for (const file of files) {
 wanted.set("index.md", [
   "# The datasets",
   "",
-  "Every dataset in this book is a real, published set of measurements, and",
-  "every number and figure comes from one of these files. Nothing is invented",
-  "and nothing has been tidied to make an example come out neatly.",
+  "Every dataset in this book is published and cited. All but Anscombe's",
+  "deliberately constructed quartet are real measurements, and every number and",
+  "figure comes from one of these files. Nothing has been tidied to make an",
+  "example come out neatly.",
   "",
   "```bio,norun",
   'import "statdata" as data',

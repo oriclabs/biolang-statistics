@@ -3,6 +3,13 @@
 **In one sentence.** A centre without a spread is half an answer, and which
 measure of spread you pick decides whether one bad value can destroy it.
 
+**Start here — no maths.**
+
+- **Everyday question:** Are the observations tightly grouped or widely different?
+- **Look first:** The distance between ordinary values and whether a few extremes dominate.
+- **Useful answer:** SD beside a mean, or IQR/MAD beside a median.
+- **It cannot do:** Say whether the centre is good or the data is unbiased; it only describes width.
+
 "The average patient improved by 4 points." Compared to what? If everyone
 improved by 3 to 5 points, that is a reliable treatment. If half improved by 40
 and half got 32 points worse, the same average describes something entirely
@@ -25,6 +32,22 @@ how well 1879 apparatus could pin the number down. A physicist reading this
 study cares about the spread at least as much as the centre.
 
 ## The four you will meet
+
+There are several spreads because “how wide?” also has several useful meanings.
+Match the spread to the centre and to the shape:
+
+| Spread | What width it describes | Best partner | Sensitive to extremes? |
+|---|---|---|---|
+| Range | Full minimum-to-maximum span | none; mainly a limits check | Extremely |
+| Standard deviation | Usual distance around the mean, calculated through squared distances | Mean | Yes |
+| IQR | Width of the middle 50% | Median | Little |
+| MAD | Typical absolute distance from the median | Median | Little |
+| Variance | SD before taking its square root; useful inside algorithms | Mean/model | Yes |
+
+Use mean with SD when the distribution is reasonably balanced. Use median with
+IQR or MAD when a long tail or important extremes make distance from the mean a
+poor description. Reporting mean with IQR is not forbidden, but it mixes two
+different ideas of centre and width and is harder to interpret.
 
 ```bio
 import "statdata" as data
@@ -55,7 +78,7 @@ is built on. Its problem is units: the variance of a height in cm is in cm²,
 which is not a thing.
 
 **Standard deviation** is the square root of the variance, which puts it back
-into the original units. This is the default, and for roughly bell-shaped data
+into the original units. This is a common default, and for roughly bell-shaped data
 it has a useful reading: about two-thirds of values within one SD of the mean,
 about 95% within two.
 
@@ -65,9 +88,20 @@ It ignores the outer quarters entirely.
 **MAD** — the median absolute deviation — is the median distance from the
 median. It is the median's counterpart to the standard deviation.
 
-Ozone's SD (33) is *smaller* than its IQR (45), which for symmetric data would
-be surprising. It happens because the SD is being computed around a mean that
-skew has already dragged sideways. Comparing them is another free diagnostic.
+are not two different widths. Variance is the average squared working distance;
+SD takes its square root so the result is readable in the original units. For
+these five values the sample SD is 1.58.</figcaption>
+
+Positive and negative deviations describe the two directions around the mean,
+but the SD is one non-negative number describing their typical size. “Mean ± 1
+SD” draws one SD to the left and the same SD to the right; it does not split a
+whole variance into two halves.
+
+The raw values of SD and IQR are not directly comparable: even for a normal
+distribution, IQR is about 1.35 × SD. Put them on the same scale and ozone gives
+`IQR × 0.7413 = 33.54`, close to its SD of 32.99. That agreement does **not**
+prove symmetry—chapter 6's plot still shows strong skew. A large disagreement
+is a useful warning; close agreement is not a clean bill of health.
 
 ## The same keystroke again
 
@@ -90,8 +124,9 @@ uses *squared* distances, so a value ten times too large contributes a hundred
 times too much.
 
 If you only ever remember one habit from this chapter: compute the SD and the
-IQR. If SD is much larger than IQR × 0.74, you have extreme values, skew, or an
-error — and it is worth ten seconds to find out which.
+IQR. If SD is much larger than IQR × 0.74, that warns of extreme values, skew or
+an error—and it is worth ten seconds to find out which. Close agreement does
+not rule those problems out, so keep the plot.
 
 (The 0.74 is because for perfectly normal data, SD ≈ IQR × 0.7413.)
 
@@ -138,7 +173,7 @@ Percentiles are also how "normal ranges" are defined. A child on the 90th
 percentile for height is taller than 90% of children their age. Note that this
 is a statement about position in a population, not a diagnosis.
 
-## Why n − 1
+## Optional: under the hood — why n − 1
 
 Every formula for sample variance divides by n − 1 rather than n. The usual
 explanation is "degrees of freedom", which explains nothing to anyone hearing it
@@ -198,6 +233,13 @@ direction of overstating your certainty.
 - The CV compares variability across different scales; it needs a true zero.
 - Percentile gaps show skew directly.
 - Divide by n − 1, or your uncertainty comes out too small.
+
+## What to report
+
+Give a centre and its matching spread in the original units: mean (SD) for an
+approximately symmetric distribution, or median [Q1, Q3] for skewed data or
+important extremes. Add the sample size and show the distribution. Variance is
+usually a calculation to use, not the most understandable number to report.
 
 Next: [shape, skew and outliers](ch06-shape-and-outliers.md) — what to do about
 the values that have been causing trouble in both of these chapters.

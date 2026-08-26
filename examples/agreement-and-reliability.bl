@@ -1,0 +1,17 @@
+# Agreement, reliability and measurement quality
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/agreement-and-reliability.bl
+
+let method_a = [10.0, 12.0, 15.0, 18.0, 21.0, 24.0]
+let method_b = [10.8, 12.6, 16.1, 18.7, 22.0, 25.4]
+let differences = map(zip(method_a, method_b), |p| p[1] - p[0])
+let bias = mean(differences)
+let diff_sd = stdev(differences)
+
+println("mean bias " + str(round(bias, 3)))
+println("lower limit " + str(round(bias - 1.96 * diff_sd, 3)))
+println("upper limit " + str(round(bias + 1.96 * diff_sd, 3)))

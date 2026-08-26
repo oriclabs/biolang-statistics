@@ -1,0 +1,15 @@
+# Figure: base-rate calculation as a visible count flow.
+
+println("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"360\" viewBox=\"0 0 900 360\" role=\"img\" aria-label=\"One million people split into condition and no condition, then true and false positive test results\">" +
+"<rect width=\"900\" height=\"360\" fill=\"white\"/><style>text{font-family:system-ui,sans-serif;fill:#172033}.h{font-size:17px;font-weight:700}.t{font-size:14px}.s{font-size:12px;fill:#51606f}.box{fill:#f5f7fa;stroke:#aebbc8;stroke-width:1.4}.good{fill:#e6f4ea;stroke:#3b8755}.bad{fill:#fdeceb;stroke:#c84d4d}.line{stroke:#718096;stroke-width:2;fill:none}</style>" +
+"<text x=\"450\" y=\"26\" text-anchor=\"middle\" class=\"h\">A 99% test can still produce mostly false alarms</text>" +
+"<rect x=\"25\" y=\"130\" width=\"170\" height=\"70\" rx=\"9\" class=\"box\"/><text x=\"110\" y=\"158\" text-anchor=\"middle\" class=\"h\">1,000,000 people</text><text x=\"110\" y=\"182\" text-anchor=\"middle\" class=\"s\">condition: 1 in 10,000</text>" +
+"<path d=\"M195 150 C245 150 240 90 290 90\" class=\"line\"/><path d=\"M195 180 C245 180 240 245 290 245\" class=\"line\"/>" +
+"<rect x=\"290\" y=\"55\" width=\"190\" height=\"70\" rx=\"9\" class=\"box\"/><text x=\"385\" y=\"83\" text-anchor=\"middle\" class=\"h\">100 have condition</text><text x=\"385\" y=\"107\" text-anchor=\"middle\" class=\"s\">99% sensitivity</text>" +
+"<rect x=\"290\" y=\"210\" width=\"190\" height=\"70\" rx=\"9\" class=\"box\"/><text x=\"385\" y=\"238\" text-anchor=\"middle\" class=\"h\">999,900 do not</text><text x=\"385\" y=\"262\" text-anchor=\"middle\" class=\"s\">1% false-positive rate</text>" +
+"<path d=\"M480 90 L565 90\" class=\"line\"/><path d=\"M480 245 L565 245\" class=\"line\"/>" +
+"<rect x=\"565\" y=\"55\" width=\"155\" height=\"70\" rx=\"9\" class=\"good\"/><text x=\"642\" y=\"83\" text-anchor=\"middle\" class=\"h\">99 positive</text><text x=\"642\" y=\"107\" text-anchor=\"middle\" class=\"s\">true positives</text>" +
+"<rect x=\"565\" y=\"210\" width=\"155\" height=\"70\" rx=\"9\" class=\"bad\"/><text x=\"642\" y=\"238\" text-anchor=\"middle\" class=\"h\">9,999 positive</text><text x=\"642\" y=\"262\" text-anchor=\"middle\" class=\"s\">false positives</text>" +
+"<path d=\"M720 90 C770 90 745 145 770 155\" class=\"line\"/><path d=\"M720 245 C770 245 745 190 770 180\" class=\"line\"/>" +
+"<rect x=\"745\" y=\"125\" width=\"140\" height=\"90\" rx=\"9\" class=\"box\"/><text x=\"815\" y=\"153\" text-anchor=\"middle\" class=\"s\">Among all</text><text x=\"815\" y=\"174\" text-anchor=\"middle\" class=\"s\">positive tests</text><text x=\"815\" y=\"202\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\">0.98% are real</text>" +
+"<text x=\"450\" y=\"330\" text-anchor=\"middle\" class=\"t\">The denominator changes: P(positive | condition) is not P(condition | positive).</text></svg>")

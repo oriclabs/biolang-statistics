@@ -1,0 +1,39 @@
+# Workshop 16: combining vaccine trials
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w16-real-meta-analysis.bl
+
+import "statdata" as data
+
+let d = data.load("bcg")
+let ai = col(d, "treated_cases")
+let bi = col(d, "treated_non_cases")
+let ci = col(d, "control_cases")
+let di = col(d, "control_non_cases")
+let yi = map(range(0, len(ai)), |i|
+    log((float(ai[i]) / (ai[i] + bi[i])) /
+        (float(ci[i]) / (ci[i] + di[i]))))
+let vi = map(range(0, len(ai)), |i|
+    1.0/ai[i] - 1.0/(ai[i]+bi[i]) +
+    1.0/ci[i] - 1.0/(ci[i]+di[i]))
+let fixed_weight = map(vi, |v| 1.0/v)
+let fixed = sum(map(zip(fixed_weight, yi), |r| r[0]*r[1])) /
+            sum(fixed_weight)
+let q = sum(map(zip(fixed_weight, yi), |r|
+    r[0] * (r[1]-fixed)*(r[1]-fixed)))
+let c = sum(fixed_weight) -
+        sum(map(fixed_weight, |w| w*w)) / sum(fixed_weight)
+let tau2 = max(0.0, (q - (len(yi)-1)) / c)
+let random_weight = map(vi, |v| 1.0/(v+tau2))
+let pooled = sum(map(zip(random_weight, yi), |r| r[0]*r[1])) /
+             sum(random_weight)
+let pooled_se = sqrt(1.0/sum(random_weight))
+
+println("trials " + str(len(yi)) + ", Q " + str(round(q, 3)) +
+        ", tau-squared " + str(round(tau2, 4)))
+println("random-effects RR " + str(round(exp(pooled), 3)) +
+        " (95% CI " + str(round(exp(pooled-1.96*pooled_se), 3)) +
+        " to " + str(round(exp(pooled+1.96*pooled_se), 3)) + ")")

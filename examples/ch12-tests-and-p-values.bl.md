@@ -4,10 +4,74 @@
 going on, how often would I see data this extreme?* — and almost every famous
 misuse comes from answering a different question with it.
 
+**Start here — no maths.**
+
+- **Everyday question:** Would a result this unusual occur often if there were really no effect?
+- **Look first:** The study design, effect size, confidence interval and number of questions tested.
+- **Useful answer:** A p-value measuring how surprising the data is under a specific no-effect model.
+- **It cannot do:** Give the probability that the finding is true, or say whether the effect matters.
+
 This is the chapter where most of the damage happens, so it is the longest one,
 and it argues almost entirely by simulation. You will not be asked to accept
 anything about p-values on authority. We will generate data where we *know*
 there is nothing to find, and watch what the tests do.
+
+## Why test a hypothesis at all?
+
+Two samples are almost never identical, even when the underlying treatment or
+process is identical. A hypothesis test solves one narrow problem:
+
+> Is the observed difference large compared with the differences that ordinary
+> sampling variation would produce under a stated no-effect model?
+
+Use a test when the scientific question genuinely asks whether the data is
+incompatible with a specific null hypothesis. Do not use one merely because a
+software menu offers it. Description, prediction and estimating an effect with
+an interval are often the real jobs.
+
+A test does not decide truth. It measures tension between the data and the null
+model. Study design, bias, effect size, uncertainty and subject knowledge still
+determine what conclusion is justified.
+
+## How a test becomes a p-value
+
+Every classical test follows the same path:
+
+1. **State a null model.** For example, the two population means are equal.
+2. **Choose a statistic suited to the design.** A mean difference, paired
+   difference, proportion difference, rank sum or table discrepancy.
+3. **Measure signal relative to noise.** This produces a z, t, F, chi-square or
+   another test statistic.
+4. **Ask what that statistic would look like under the null.** Use a reference
+   distribution, exact enumeration or shuffled labels.
+5. **Count the tail.** The probability of a result at least as extreme is the
+   p-value.
+
+The p-value is therefore an output of a test, not a different testing algorithm.
+Different tests exist because designs, outcome types and assumptions change
+steps 2–4.
+
+### Optional: what software calculates for z and t
+
+Both start with the same simple ratio:
+
+> test statistic = (observed estimate − null value) ÷ standard error
+
+A **z-test** uses a standard error based on a genuinely known population spread
+and compares the ratio with the standard normal curve. A **t-test** estimates
+spread from the sample and compares the ratio with a wider-tailed t curve. The
+t curve also receives degrees of freedom, which record how much information was
+available for estimating that spread.
+
+Software then calculates a tail area. A **two-sided** p-value counts equally
+extreme results in either direction and is the normal default. A **one-sided**
+p-value counts only a direction specified before seeing the data. Choosing the
+direction afterwards simply discards the inconvenient tail and makes the
+p-value misleadingly small.
+
+Exact and permutation tests reach a p-value differently: they enumerate or
+simulate possible results under the null and count the fraction at least as
+extreme as the observed result. The meaning of the p-value remains the same.
 
 ## The data that invented this
 
@@ -100,11 +164,12 @@ true)*. Both misreadings claim it is *P(null true | data)*, which is a
 different quantity and requires knowing how plausible the null was before you
 started.
 
-The distinction is not pedantry. Consider a test for a disease affecting 1 in
-10,000 people, with a 1% false-positive rate. A positive result has p = 0.01,
-and the probability the person actually has the disease is about 1%. Not 99%.
-The two numbers answer different questions and here they differ by a factor of a
-hundred.
+The distinction is not pedantry. The same reversal appears in diagnostic
+testing. Consider a disease affecting 1 in 10,000 people and a test with a 1%
+false-positive rate. That 1% is *P(positive | no disease)*, not a p-value; after
+accounting for the very low base rate, *P(disease | positive)* is still only
+about 1%. Reversing a conditional probability can change the answer by a
+factor of a hundred.
 
 ## What p-values do when nothing is happening
 
@@ -157,15 +222,30 @@ Which means:
 | **Reject the null** | Type I error (false positive) — rate α | Correct |
 | **Fail to reject** | Correct | Type II error (false negative) — rate β |
 
-α is what you choose: set it to 0.05 and you accept a 5% false-positive rate,
-as the simulation just showed. β is what you get, and it depends on how big the
-real effect is and how much data you have. **Power** is 1 − β: the chance of
-detecting an effect that is genuinely there.
+Use an ordinary treatment example:
 
-The two trade off. Demanding p < 0.001 makes false positives rare and false
-negatives common. Underpowered studies — the usual situation — miss real effects
-routinely, and, more insidiously, the effects they *do* detect are biased
-upwards, because only the luckiest, largest estimates clear the bar.
+- **Type I error — false alarm:** the treatment truly has no benefit, but the
+  study concludes that it does. The significance level α limits how often the
+  testing procedure makes this error under the null.
+- **Type II error — missed signal:** the treatment really has a meaningful
+  benefit, but the study fails to detect it. Its probability is β; **power** is
+  `1 − β`, the chance of detecting that specified benefit.
+
+Which is worse depends on the decision. A false alarm for an expensive or risky
+treatment may be very costly. A missed signal in screening for a dangerous
+condition may be worse. Statistics supplies the trade-off; scientific, ethical
+and practical consequences decide how to set it.
+
+At a fixed sample size, demanding a smaller α reduces false alarms but usually
+increases missed signals. Collecting more independent information can improve
+power without relaxing α. That is why sample-size planning needs a smallest
+effect worth detecting, expected variability, α and desired power—not only a
+conventional number of participants.
+
+Low-powered studies miss real effects frequently. More insidiously, the effects
+they *do* detect tend to look too large, because only the luckiest estimates
+clear the threshold. This is another reason to plan around a meaningful effect
+and report its interval rather than treating significance as the result.
 
 **Not true.** p > 0.05, so there is no effect.
 

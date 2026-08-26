@@ -8,6 +8,17 @@ the *method*, not the particular interval you are holding.
 
 </div>
 
+<div class="first-look">
+
+**Start here — no maths.**
+
+- **Everyday question:** How precisely has this study pinned down the answer?
+- **Look first:** The estimate and the width of its interval, both in meaningful units.
+- **Useful answer:** A range produced by a method that captures the true target at a stated long-run rate.
+- **It cannot do:** Include bias, confounding or measurement problems unless the method models them.
+
+</div>
+
 [Chapter 10](ch10-sampling.md) established that every estimate would have come
 out differently with a different sample, and gave us a number for how
 differently: the standard error. This chapter turns that into something you can
@@ -38,6 +49,10 @@ std error   2.5707163156363495
 
 The recipe is the obvious one: take the estimate and go out a couple of standard
 errors either side.
+
+You do not need to calculate this by hand. The useful reading is: **estimate in
+the middle, uncertainty determining the width**. BioLang performs the remaining
+calculation and reports both endpoints.
 
 > interval = estimate ± (critical value × standard error)
 

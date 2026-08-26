@@ -12,6 +12,20 @@ with the packages it needs. Check it works:
 bl --version
 ```
 
+The foundation chapters use builtins only. Advanced guided examples also use
+the optional statistics package:
+
+```bash
+bl install statistics
+```
+
+```bio,norun
+import "statistics" as stat
+```
+
+If a release archive bundles `packages/statistics` beside `bl`, no separate
+install is needed.
+
 **The book's datasets.** They live in this repository, in
 `packages/statdata/`. Clone it:
 
@@ -43,6 +57,23 @@ working directory. From anywhere else, point at the data directly:
 export BIOLANG_STATDATA=/path/to/biolang-statistics/packages/statdata/datasets
 ```
 
+Windows PowerShell uses:
+
+```powershell
+$env:BIOLANG_STATDATA = "C:\path\to\biolang-statistics\packages\statdata\datasets"
+```
+
+For a BioLang source checkout, point package imports at its package directory:
+
+```powershell
+$env:BIOLANG_PATH = "C:\path\to\biolang\packages"
+```
+
+On macOS/Linux, the equivalent is
+`export BIOLANG_PATH=/path/to/biolang/packages`. An installed GitHub release
+should normally find its bundled or `bl install` packages without this source-
+checkout setting.
+
 ## Seeing what data there is
 
 ```bio,norun
@@ -51,7 +82,7 @@ data.catalogue()
 ```
 
 That prints every dataset with a one-line description. Full sources are in
-[The datasets](book/src/data/index.md).
+[The datasets](data/index.md).
 
 ## Every chapter, ready to run
 
@@ -78,12 +109,29 @@ For the datasets, `statdata` is an ordinary BioLang package: open this
 repository as the workspace root, or copy `packages/statdata` into
 `~/.biolang/packages`, and `import "statdata" as data` works in any cell.
 
+## Interactive workshop workbooks
+
+The sixteen complete workshops also have generated `.bln` companions in the
+repository's `workbooks/` directory. To edit and run one in a lightweight local
+browser page:
+
+```bash
+bl notebook serve workbooks/w01-paired-clinical.bln
+```
+
+Running a later cell automatically executes any earlier cells it needs, so a
+setup variable is not missing merely because you began halfway down the page.
+Use `bl notebook workbooks/w01-paired-clinical.bln` for a terminal run. The
+bring-your-own-data workbook contains a deliberately skipped template cell
+until you replace its path and column names.
+
 ## Rebuilding the book
 
 ```bash
 node scripts/build-figures.mjs      # redraw every generated figure
 node scripts/build-data-pages.mjs   # regenerate the dataset pages from the CSVs
 node scripts/build-examples.mjs     # regenerate the runnable examples
+node scripts/build-workbooks.mjs    # regenerate the workshop notebooks
 node scripts/check-examples.mjs     # check printed output matches the code
 node scripts/compare-with-r.mjs     # check the code agrees with R
 mdbook build book                   # build the site into ./site

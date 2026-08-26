@@ -1,0 +1,31 @@
+# Workshop 5: communicating risk from a table
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w05-risk.bl
+
+import "statdata" as data
+
+let t = data.load("titanic")
+let sex = col(t, "Sex")
+let survived = col(t, "Survived")
+let freq = col(t, "Freq")
+fn n(s, v) {
+    sum(map(filter(zip(zip(sex, survived), freq), |r|
+        r[0][0] == s and r[0][1] == v), |r| r[1]))
+}
+
+let fy = n("Female", "Yes")
+let fn_ = n("Female", "No")
+let my = n("Male", "Yes")
+let mn = n("Male", "No")
+let rw = float(fy) / (fy + fn_)
+let rm = float(my) / (my + mn)
+
+println("women " + str(fy) + "/" + str(fy + fn_) +
+        ", men " + str(my) + "/" + str(my + mn))
+println("risk difference " + str(round(rw - rm, 4)))
+println("relative risk   " + str(round(rw / rm, 4)))
+println("odds ratio      " + str(round(float(fy * mn) / (fn_ * my), 4)))

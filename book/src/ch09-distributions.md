@@ -8,9 +8,43 @@ what the histogram looks like.
 
 </div>
 
+<div class="first-look">
+
+**Start here — no maths.**
+
+- **Everyday question:** What kind of process could have produced these values?
+- **Look first:** Whether the outcome is yes/no, a count, a waiting time or a measurement.
+- **Useful answer:** A simplified reference model for expected variation and uncertainty.
+- **It cannot do:** Become true because its curve resembles one small histogram.
+
+</div>
+
+## Choose from how the values arise
+
+Do not identify a distribution only from a silhouette. Different processes can
+produce similar histograms, especially in small samples. First ask what created
+each value:
+
+| Generating process | Useful starting distribution | Warning sign |
+|---|---|---|
+| Repeated measurement errors added together | Normal | skew, hard bounds, several groups mixed |
+| Number of successes in a fixed number of tries | Binomial | changing probability or dependent tries |
+| Events occurring over time, area or sequence length | Poisson | variance much larger than the mean, excess zeros |
+| Waiting time until an event | Exponential | event rate changes over time |
+| Positive effects multiplying together | Log-normal | exact zeros or negative values |
+
+The distribution is a model for a process, not a label earned by passing a
+normality test. Use the plot to check the model, and the scientific mechanism
+to choose it.
+
 There are hundreds of named distributions. Six matter for a first course, and
 what matters about each is not its formula but **the kind of process that
 produces it**.
+
+The [visual distribution gallery](distribution-gallery.md) supplies the wider
+map: PMF/PDF/CDF/quantiles, support, parameter changes, categorical,
+hypergeometric, geometric, gamma, Weibull, beta, mixture and zero-generating
+models. This chapter keeps the minimum needed for the foundation path.
 
 ## The ones that count things
 
@@ -52,7 +86,7 @@ F  mean 16.667   variance 38.606
 ```
 
 Every group has variance well above its mean — spray F by more than a factor of
-two. This is **overdispersion**, and it is the normal state of real count data.
+two. This is **overdispersion**, and it is common in real count data.
 Insects cluster; plots differ in ways nobody recorded; the rate is not constant.
 
 Assuming Poisson anyway gives standard errors that are too small, confidence
@@ -98,7 +132,7 @@ within 2 sd 0.9545
 
 <div class="plainly">
 
-**Where these numbers come from.** `pnorm` has no closed form — there is no
+**Optional software detail: where these numbers come from.** `pnorm` has no closed form — there is no
 formula for the area under a bell curve — so every implementation computes it,
 and how well it does so is a real property of the software.
 
@@ -117,6 +151,11 @@ Every figure in this chapter is [checked against R](appendix-validation.md) to
 the special case with mean 0 and SD 1 — which is what a z-score from
 [chapter 7](ch07-transformations.md) converts your data into, and why z-scores
 and this table go together.
+
+The [visual distribution guide](distribution-gallery.md#regions-z-scores-significance-and-confidence-intervals)
+shows what the central region and tails mean, why a z-score is a location rather
+than a probability, and how the tail area used for a p-value differs from a
+confidence interval drawn on an effect scale.
 
 ## Testing the claim against real data
 
@@ -235,8 +274,8 @@ about the mechanism, not a reason to abandon the method.
 - Choose a distribution from the mechanism, not the histogram.
 - Binomial and Poisson both assume independence, and it is usually the
   assumption that fails.
-- A Poisson's variance equals its mean. Real counts are almost always
-  overdispersed — check, and reach for the negative binomial.
+- A Poisson's variance equals its mean. Real counts are often overdispersed —
+  check, and consider the negative binomial when the process supports it.
 - The normal gives 68% within 1 SD and 95% within 2, and those counts are a
   weak test of normality.
 - t, chi-square and F describe test statistics, not data.

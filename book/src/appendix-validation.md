@@ -40,7 +40,7 @@ node scripts/compare-with-r.mjs
 ```
 
 ```text
-211 quantities agree with R to 1e-9 relative
+295 quantities agree with R to 1e-9 relative
 ```
 
 The two lists live in `validation/reference.bl` and `validation/reference.R`. A
@@ -52,8 +52,14 @@ The tolerance is `1e-9` relative. The two implementations sum in different
 orders, so the last bit or two of a double differs; anything larger is a real
 disagreement.
 
-No quantity carries an exception, which was not true when this book was first
-written. Two did: BioLang's `pnorm` was a closed-form approximation good to
+One quantity carries a narrow, named exception: the male hazard ratio in the
+real lung-cancer Cox model agrees to `5e-9` relative rather than `1e-9` because
+the independent Newton solvers stop at slightly different final iterates. The
+absolute hazard-ratio difference is `4.5e-9`, far below any displayed digit.
+The exception is local to that quantity; the global tolerance remains strict.
+
+Two other exceptions existed when this book was first written. BioLang's
+`pnorm` was a closed-form approximation good to
 about seven significant figures and could not meet 1e-9 on the 68/95 figures in
 [chapter 9](ch09-distributions.md). The exceptions were per quantity, with a
 written reason, rather than a relaxed global tolerance — and that is what made
@@ -82,12 +88,22 @@ is what stops it.
 Figures are drawn on the CPU (`--no-gpu`) so that the same script produces the
 same picture on every machine.
 
-## What is not checked
+The current book contains 50 generated figures. Twenty-four of these are the
+sampling, plot-reading, distribution, data-quality, design, causal, inference,
+model-family and advanced decision diagrams. Each was also rasterised and visually inspected for
+clipping, overlap, unreadable labels and accidental SVG fills.
 
-- **Diagrams.** Figures that explain an idea rather than display data are drawn
-  by hand and no script verifies them.
+## What is and is not checked
+
+- **Generated diagrams.** Concept diagrams are emitted by BioLang scripts just
+  like the data figures, so the build checks that their committed SVG is current
+  and valid XML. Their wording and teaching meaning still require human review.
 - **The prose.** No script can tell you an explanation is wrong. The
   [misconceptions list](appendix-misconceptions.md) was checked against standard
   references by hand.
-- **Nothing else.** All fifteen chapters and all six tutorial lessons are
-  written, and every code block in them goes through check one.
+- **Runnable examples.** All sixteen foundation chapters, all six tutorial
+  lessons, fifteen runnable workshops, seven runnable advanced routes and the
+  runnable visual-guide examples go through check one. The 122
+  printed output blocks are compared exactly; blocks explicitly marked
+  `bio,norun` are API illustrations requiring caller-supplied data rather than
+  claimed outputs.

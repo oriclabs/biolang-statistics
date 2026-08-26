@@ -3,9 +3,35 @@
 **In one sentence.** Shape decides which summaries are honest, and the extreme
 values that distort them are a judgement call — not a calculation.
 
+**Start here — no maths.**
+
+- **Everyday question:** Is the data balanced, stretched to one side, split into groups, or affected by unusual values?
+- **Look first:** The histogram or ECDF, then the Q–Q plot when a normal-shaped reference matters.
+- **Useful answer:** Which centre, spread, transformation or robust method is believable.
+- **It cannot do:** Decide automatically that an unusual value is an error. Investigate its origin first.
+
 Chapters 4 and 5 kept running into the same thing. The mean and median
 disagreed. The SD dwarfed the IQR. One mistyped value moved everything. All of
 that is *shape*, and this chapter is about naming it and deciding what to do.
+
+## What shape tells you
+
+Shape is not decoration. It tells you what a “typical” value means, whether one
+spread is being dominated by extremes, and whether a proposed model is a useful
+simplification.
+
+| Shape you see | What it suggests | Practical response |
+|---|---|---|
+| One roughly balanced hump | Mean and SD may summarise it well | Check for unusual points, then use ordinary additive methods |
+| Long right tail | A few large values pull the mean upward | Show mean and median; consider log scale or robust summaries |
+| Long left tail | A few small values pull the mean downward | Investigate lower limits and use robust summaries if needed |
+| Two or more humps | Different groups or processes may be mixed | Find and plot the groups; do not force one centre onto all of them |
+| Heavy tails | Extreme values occur more often than a normal model expects | Use robust methods and inspect influence |
+| Hard boundary or many zeros | The outcome cannot vary like an unlimited measurement | Consider a count, proportion or other outcome-specific model |
+
+Shape does not identify the cause. A second hump could be two biological cell
+types, two instruments or a data-processing mistake. It tells you which
+question to investigate next.
 
 ## Skew, as a number
 
@@ -31,11 +57,16 @@ Do not take the thresholds too seriously. Skewness is a single number
 summarising shape, and this book's whole argument is that a single number
 summarising shape is not to be trusted on its own. It is a flag, not a verdict.
 
-## Q-Q plots: shape against a reference
+## Q-Q plots: do the sorted values follow the expected shape?
 
-The more informative tool plots your data against what a normal distribution
-would have produced. Sort the values; sort the values a normal distribution
-would have given at those positions; plot one against the other.
+A Q–Q plot asks a simple question: if these data followed the reference shape,
+where would the smallest, middle and largest values be expected to fall? It
+sorts the observed values and compares each one with its expected position.
+
+The reference is an upward-sloping line, not a horizontal line at zero. A
+horizontal zero line belongs to a residual plot. In a Q–Q plot, dots following
+the sloping line mean the two shapes are similar; systematic bending shows how
+they differ.
 
 normal reference. Straight would mean the shapes match. The upward curve at the
 right is the long tail: the largest days are far larger than a normal

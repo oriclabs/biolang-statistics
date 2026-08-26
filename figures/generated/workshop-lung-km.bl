@@ -1,0 +1,7 @@
+import "statdata" as data
+
+let d = data.load("lung")
+println(kaplan_meier(d, {
+    time: "time", event: "event", width: 780.0, height: 430.0
+}))
+

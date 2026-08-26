@@ -4,6 +4,21 @@
 question — is the gap between these groups bigger than the wobble within them? —
 and the choice of test is mostly about what you are willing to assume.
 
+**Start here — no maths.**
+
+- **Everyday question:** Is the difference between groups large compared with the ordinary differences inside them?
+- **Look first:** The group plots, sample sizes, spreads, outcome type, and whether observations are paired.
+- **Useful answer:** An effect size with uncertainty, plus a test suited to the design.
+- **It cannot do:** Make observational groups equivalent or prove that group membership caused the difference.
+
+column headings can describe two different experiments. Independent groups
+compare different people. Paired data estimates each person's change and must
+keep the connections.</figcaption>
+
+Before looking at normality or p-values, ask who is connected to whom. A paired
+test is not a more powerful option to choose from a menu; it represents a study
+where each value in one condition has a specific partner in the other.
+
 [Chapter 12](ch12-tests-and-p-values.md) covered what a p-value means. This
 chapter is about actually comparing things: two groups, several groups, and the
 traps that live between them.
@@ -182,7 +197,7 @@ exceeds one from the other. That becomes a statement about medians only if the
 two distributions have the same shape. Without that assumption, a rank test can
 be significant when the medians are identical.
 
-**Three answers, and which one you get.** A rank test can be evaluated three
+**Optional software detail: three answers, and which one you get.** A rank test can be evaluated three
 ways, and they do not agree:
 
 ```bio
@@ -223,17 +238,44 @@ println("permutations        " + str(perm.n_permutations))
 println("p                   " + str(perm.p_value))
 ```
 
-p = 0.046, against the t-test's 0.047. They agree, which is the usual outcome
-when the t-test's assumptions are reasonable — and when they are not, the
-permutation test is the one to believe. It assumes almost nothing beyond
-exchangeability under the null.
+p = 0.046, against the t-test's 0.047. They agree here because the design makes
+label shuffling reasonable and the mean difference behaves well. A permutation
+test still has an assumption: under its null, the labels must be exchangeable.
+Raw label shuffling can be wrong for strongly unequal spreads or clustered
+observations, so use a permutation scheme that matches the design.
 
-## Choosing
+## Why z, t and the other tests differ
+
+They all compare signal with expected noise. What differs is how the noise is
+known or estimated, what kind of outcome was recorded, and which observations
+belong together.
+
+| Question and design | Starting method | What the algorithm compares |
+|---|---|---|
+| One numeric mean; population SD genuinely known | One-sample z-test | Difference ÷ known standard error, compared with a standard normal curve |
+| One numeric mean; SD estimated from the sample | One-sample t-test | Difference ÷ estimated standard error, compared with a heavier-tailed t curve |
+| Two independent numeric groups | Welch's t-test | Difference in means ÷ its estimated standard error, allowing different spreads |
+| Same subjects measured twice | Paired t-test | Mean of the within-subject differences ÷ its standard error |
+| More than two numeric groups | ANOVA | Between-group variation ÷ within-group variation, compared with an F curve |
+| Ordinal or highly irregular numeric outcomes | Rank or permutation method | Rank separation, or observed separation against shuffled labels |
+| Two categorical variables, adequate expected counts | Chi-square test | Observed table counts versus counts expected under independence |
+| Small or sparse 2 × 2 table | Fisher's exact test | Enumerates possible tables with the same margins |
+| Count outcome with predictors | Poisson or negative-binomial model | Observed counts against a count-generating model |
+
+The z-test is uncommon for ordinary means because the true population SD is
+rarely known. Replacing an estimated SD with a known one is the main distinction
+between z and t; “large sample” is not the underlying definition. As sample size
+grows, the t curve approaches the normal curve and their answers become close.
+
+The named statistic tells the software which null reference to use. The
+p-value is then a tail area from that reference, or the fraction of exact or
+permuted results at least as extreme as the observed one.
+
+## A practical test chooser
 
 | Situation | Test |
 |---|---|
-| Two independent groups, similar spread | t-test |
-| Two independent groups, different spread | Welch's t-test (or a permutation test) |
+| Two independent groups, numeric outcome | Welch's t-test (or a design-appropriate permutation test) |
 | Same subjects measured twice | Paired t-test — see [chapter 12](ch12-tests-and-p-values.md) |
 | Several independent groups | ANOVA, then adjusted follow-ups |
 | Small samples, odd shapes, no assumption to spare | Permutation or rank test |
@@ -242,6 +284,11 @@ exchangeability under the null.
 The decision is made by **the design**, not by the data. Choosing the test after
 looking at which gives the smaller p-value is p-hacking, even when each
 individual test is correct.
+
+A second decision comes from the **outcome**. A numeric measurement leads to
+methods in this chapter; a yes/no category leads to [counts and tables](ch14-counts-and-tables.md);
+a count often needs a count model; and time until an event needs a survival
+method. “Two groups” alone is not enough information to choose a test.
 
 **Not true.** Run a normality test first; if it fails, switch to a
 non-parametric test.
@@ -263,6 +310,13 @@ residuals, and pick a robust method on its merits rather than as a punishment.
 - Adjust the follow-up comparisons. Three is already enough to matter.
 - Permutation tests assume least and are easy to run.
 - The design picks the test, before you see the answers.
+
+## What to report
+
+Show each group's size, centre, spread and plot; state whether observations were
+independent or paired; give the effect in real units with a confidence interval;
+then give the named test, statistic, degrees of freedom where relevant, and
+p-value. If several comparisons were possible, state how they were adjusted.
 
 Next: [counts and tables](ch14-counts-and-tables.md) — the same questions when
 the outcome is a category rather than a number.

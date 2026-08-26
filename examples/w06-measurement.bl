@@ -1,0 +1,22 @@
+# Workshop 6: finding measurement drift
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w06-measurement.bl
+
+import "statdata" as data
+
+let m = data.load("morley")
+let speed = col(m, "Speed")
+let expt = col(m, "Expt")
+fn speeds(e) { map(filter(zip(speed, expt), |r| r[1] == e), |r| r[0]) }
+
+println("overall mean " + str(round(mean(speed), 1)) +
+        ", SD " + str(round(stdev(speed), 1)))
+for e in [1, 2, 3, 4, 5] {
+    println("experiment " + str(e) + ": mean " +
+            str(round(mean(speeds(e)), 1)) +
+            ", SD " + str(round(stdev(speeds(e)), 1)))
+}

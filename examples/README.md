@@ -18,6 +18,13 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 
 | Example | Chapter |
 |---|---|
+| `agreement-and-reliability.bl` | Agreement, reliability and measurement quality |
+| `diagnostic-testing-and-screening.bl` | Diagnostic tests and screening decisions |
+| `effect-sizes-and-clinical-meaning.bl` | Effect size: how large is the difference? |
+| `evidence-synthesis.bl` | Meta-analysis and evidence synthesis |
+| `executable-recipes.bl` | Executable advanced recipes |
+| `sample-size-planning.bl` | Planning sample size before collecting data |
+| `survival-analysis-in-practice.bl` | Survival analysis in practice |
 | `ch01-what-statistics-is-for.bl` | 1. What statistics is for |
 | `ch02-kinds-of-data.bl` | 2. Kinds of data |
 | `ch03-looking-at-data.bl` | 3. Looking at data |
@@ -33,9 +40,25 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `ch13-comparing-groups.bl` | 13. Comparing groups |
 | `ch14-counts-and-tables.bl` | 14. Counts and tables |
 | `ch15-correlation-and-regression.bl` | 15. Correlation and regression |
+| `ch16-first-analysis.bl` | 16. A first analysis, from question to report |
 | `t01-look.bl` | Lesson 1: Load something and look at it |
 | `t02-centre.bl` | Lesson 2: The centre that lies |
 | `t03-spread.bl` | Lesson 3: One bad keystroke |
 | `t04-uncertainty.bl` | Lesson 4: Your answer would have wobbled |
 | `t05-pvalues.bl` | Lesson 5: Ask for a p-value |
 | `t06-compare.bl` | Lesson 6: Compare two groups properly |
+| `w01-paired-clinical.bl` | Workshop 1: a paired clinical comparison |
+| `w02-agriculture.bl` | Workshop 2: choosing among agricultural treatments |
+| `w03-composition.bl` | Workshop 3: when the population total reverses |
+| `w04-environment.bl` | Workshop 4: environmental monitoring with missing days |
+| `w05-risk.bl` | Workshop 5: communicating risk from a table |
+| `w06-measurement.bl` | Workshop 6: finding measurement drift |
+| `w07-prediction.bl` | Workshop 7: prediction that has not really been validated |
+| `w08-misleading-model.bl` | Workshop 8: a model that passes numerically and fails visually |
+| `w09-screening.bl` | Workshop 9: deciding whether a screening programme helps |
+| `w10-survey-survival.bl` | Workshop 10: surveys and survival studies |
+| `w11-high-dimensional.bl` | Workshop 11: genomics and single-cell studies |
+| `w13-real-survival.bl` | Workshop 13: survival with real patient follow-up |
+| `w14-real-diagnostic.bl` | Workshop 14: choosing a diagnostic threshold |
+| `w15-real-agreement.bl` | Workshop 15: agreement between laboratories |
+| `w16-real-meta-analysis.bl` | Workshop 16: combining vaccine trials |

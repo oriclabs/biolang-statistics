@@ -3,9 +3,10 @@
 A beginner's course in statistics, for people who have a number in front of
 them and want to know what it is safe to say about it.
 
-Every example is BioLang. Every dataset is a real, published set of
-measurements. Every number the book prints is produced by running the code
-beside it, and then checked again against R.
+Every example is BioLang. Every dataset is published and cited; all but
+Anscombe's deliberately constructed quartet are real measurements. Every
+number the book prints is produced by running the code beside it, and then
+checked again against R.
 
 ```
 book/
@@ -13,16 +14,20 @@ book/
   src/
     introduction.md landing page
     tutorial/       the short hands-on path, 6 lessons
-    ch01..ch15.md   the book
+    ch01..ch16.md   the foundation course
+    *-guide.md      visual sampling, plotting, distribution and data-quality guides
+    workshops/      complete case studies and design studios
+    advanced/       optional routes beyond the foundations
     data/           a page per dataset, generated from the CSVs
     appendix-*.md   misconceptions, glossary, setup, validation
   theme/            css, and the interactive-figure script
 packages/
   statdata/         the datasets, as a BioLang package
-    datasets/       real CSVs, exported from R
+    datasets/       real CSVs, exported or reconstructed from cited sources
     PROVENANCE.md   where each one came from
-examples/           every chapter as a runnable .bl, generated
+examples/           runnable foundation, tutorial and workshop code, generated
                     (also the workbench workspace)
+workbooks/          sixteen executable .bln workshop companions, generated
 figures/
   generated/        scripts that draw the data figures
   out/              their output, committed
@@ -58,6 +63,17 @@ twins carry the prose as well, and the BioLang workbench opens a folder of
 `.bl`/`.bl.md` files directly — so pointing it at `examples/` gives you the
 whole book as a workspace.
 
+Every practical workshop also has a dedicated `.bln` companion. Open one in
+the lightweight local browser editor:
+
+```bash
+bl notebook serve workbooks/w01-paired-clinical.bln
+```
+
+Or execute it from beginning to end with
+`bl notebook workbooks/w01-paired-clinical.bln`. See
+[`workbooks/README.md`](workbooks/README.md) for all sixteen.
+
 Examples begin `import "statdata" as data`, which resolves because the package
 sits in `packages/`. From elsewhere, point at the data:
 
@@ -76,6 +92,7 @@ node scripts/compare-with-r.mjs             # the code agrees with R
 node scripts/build-figures.mjs --check      # figures match their scripts
 node scripts/build-data-pages.mjs --check   # dataset pages match the CSVs
 node scripts/build-examples.mjs --check     # examples match the chapters
+node scripts/build-workbooks.mjs --check    # workshop notebooks match the chapters
 ```
 
 The first exists because a draft chapter once quoted a standard deviation that
@@ -95,7 +112,9 @@ Rscript scripts/export-datasets.R
 ```
 
 This rewrites `packages/statdata/datasets/*.csv` and `PROVENANCE.md` from R's
-`datasets` package, which is where the citations come from.
+`datasets`, `survival` and `MASS` data objects plus the cited BCG trial table.
+The provenance record names the original publication, source object and every
+reshaping step.
 
 ## Findings against the runtime
 
@@ -117,15 +136,22 @@ appear as claims to be corrected rather than as text to be quoted.
 
 ## Status
 
-Complete and checked: the introduction, all fifteen chapters, all six tutorial
-lessons and the reference appendices. Every one of the 87 code blocks runs and
-prints what the book shows, and 211 quantities are cross-checked against R
-4.6.1 — see [how the numbers were checked](book/src/appendix-validation.md).
+Complete and checked: the introduction, all sixteen foundation chapters, four
+visual guides, all six tutorial lessons, sixteen practical workshops, twenty-one
+optional advanced routes and the reference appendices. All sixteen workshops
+also have generated `.bln` companions. The executable examples run, 122 printed output blocks
+match what BioLang produces, all 50 figures match their BioLang scripts, and
+295 quantities are cross-checked independently in R — see
+[how the numbers were checked](book/src/appendix-validation.md).
 
-What is not covered by a script is stated there too: the hand-drawn concept
-diagrams, and the prose itself.
+What is not machine-checkable is stated there too: the teaching meaning of a
+diagram and the prose itself.
 
 ## Licence
 
-MIT for the code. The datasets are redistributed from R's `datasets` package
-under its terms, with sources recorded per dataset.
+The original code, prose and figures in this repository are MIT licensed; see
+[LICENSE](LICENSE). Third-party datasets are not relicensed by that file. Their
+sources and transformations are recorded in
+[packages/statdata/PROVENANCE.md](packages/statdata/PROVENANCE.md), with the
+repository-level distinction summarised in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

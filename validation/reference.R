@@ -300,3 +300,164 @@ titanic_mle <- local({
 })
 emit("titanic.sample.odds.ratio", (308 * 709) / (142 * 154))
 emit("titanic.conditional.odds.ratio", titanic_mle)
+
+# Workshop-specific checks not already emitted by the foundation chapters.
+for (k in 1:5) {
+  emit(paste0("workshop.morley.expt", k, ".sd"),
+       sd(morley$Speed[morley$Expt == k]))
+}
+workshop_prediction <- ifelse(
+  iris$Petal.Length < 2.5,
+  "setosa",
+  ifelse(iris$Petal.Width < 1.75, "versicolor", "virginica")
+)
+emit("workshop.iris.rule.correct", sum(workshop_prediction == iris$Species))
+emit("workshop.screening.ppv", 90 / 585)
+
+# Advanced routes: effect translation and diagnostic updating.
+adv_control_risk <- 20 / 100
+adv_treated_risk <- 12 / 100
+emit("advanced.risk.arr", adv_control_risk - adv_treated_risk)
+emit("advanced.risk.rr", adv_treated_risk / adv_control_risk)
+emit("advanced.risk.rrr", 1 - adv_treated_risk / adv_control_risk)
+emit("advanced.risk.nnt", ceiling(1 / (adv_control_risk - adv_treated_risk)))
+
+adv_sensitivity <- 0.90
+adv_specificity <- 0.95
+adv_pretest <- 0.02
+adv_lr_pos <- adv_sensitivity / (1 - adv_specificity)
+adv_lr_neg <- (1 - adv_sensitivity) / adv_specificity
+adv_pre_odds <- adv_pretest / (1 - adv_pretest)
+emit("advanced.diagnostic.lr.pos", adv_lr_pos)
+emit("advanced.diagnostic.lr.neg", adv_lr_neg)
+emit("advanced.diagnostic.post.pos", (adv_pre_odds * adv_lr_pos) / (1 + adv_pre_odds * adv_lr_pos))
+emit("advanced.diagnostic.post.neg", (adv_pre_odds * adv_lr_neg) / (1 + adv_pre_odds * adv_lr_neg))
+
+two_sample_normal_n <- function(d, alpha, power) {
+  ceiling(2 * ((qnorm(1 - alpha / 2) + qnorm(power)) / d)^2)
+}
+emit("advanced.power.d03.n", two_sample_normal_n(0.3, 0.05, 0.80))
+emit("advanced.power.d05.n", two_sample_normal_n(0.5, 0.05, 0.80))
+emit("advanced.power.d05.p90.n", two_sample_normal_n(0.5, 0.05, 0.90))
+
+adv_method_a <- c(10, 12, 15, 18, 21, 24)
+adv_method_b <- c(10.8, 12.6, 16.1, 18.7, 22.0, 25.4)
+adv_diffs <- adv_method_b - adv_method_a
+adv_bias <- mean(adv_diffs)
+adv_diff_sd <- sd(adv_diffs)
+emit("advanced.agreement.bias", adv_bias)
+emit("advanced.agreement.lower", adv_bias - 1.96 * adv_diff_sd)
+emit("advanced.agreement.upper", adv_bias + 1.96 * adv_diff_sd)
+
+# Independent product-limit calculation, avoiding a shared survival package.
+adv_time <- c(2, 3, 4, 5, 7, 8, 10, 12)
+adv_event <- c(1, 0, 1, 1, 0, 1, 0, 1)
+adv_event_times <- sort(unique(adv_time[adv_event == 1]))
+adv_survival <- 1
+for (i in seq_along(adv_event_times)) {
+  ti <- adv_event_times[i]
+  ni <- sum(adv_time >= ti)
+  di <- sum(adv_time == ti & adv_event == 1)
+  adv_survival <- adv_survival * (1 - di / ni)
+  emit(paste0("advanced.km.time", i), ti)
+  emit(paste0("advanced.km.risk", i), ni)
+  emit(paste0("advanced.km.survival", i), adv_survival)
+}
+
+# Independent inverse-variance and DerSimonian-Laird calculations.
+adv_effects <- c(0.10, 0.28, 0.05, 0.42, 0.18)
+adv_variances <- c(0.010, 0.018, 0.008, 0.030, 0.012)
+adv_w <- 1 / adv_variances
+adv_fixed <- sum(adv_w * adv_effects) / sum(adv_w)
+adv_fixed_se <- sqrt(1 / sum(adv_w))
+adv_q <- sum(adv_w * (adv_effects - adv_fixed)^2)
+adv_df <- length(adv_effects) - 1
+adv_c <- sum(adv_w) - sum(adv_w^2) / sum(adv_w)
+adv_tau2 <- max(0, (adv_q - adv_df) / adv_c)
+adv_wr <- 1 / (adv_variances + adv_tau2)
+adv_random <- sum(adv_wr * adv_effects) / sum(adv_wr)
+adv_random_se <- sqrt(1 / sum(adv_wr))
+adv_i2 <- max(0, (adv_q - adv_df) / adv_q * 100)
+emit("advanced.meta.fixed.effect", adv_fixed)
+adv_z95 <- qnorm(0.975)
+emit("advanced.meta.fixed.lower", adv_fixed - adv_z95 * adv_fixed_se)
+emit("advanced.meta.fixed.upper", adv_fixed + adv_z95 * adv_fixed_se)
+emit("advanced.meta.random.effect", adv_random)
+emit("advanced.meta.random.lower", adv_random - adv_z95 * adv_random_se)
+emit("advanced.meta.random.upper", adv_random + adv_z95 * adv_random_se)
+emit("advanced.meta.i2", adv_i2)
+emit("advanced.meta.tau2", adv_tau2)
+
+# Real-data advanced workshops. Read the committed CSVs independently rather
+# than using the BioLang loader or workshop code.
+read_stat <- function(name) read.csv(file.path("packages", "statdata", "datasets", paste0(name, ".csv")), na.strings = "")
+
+val_lung <- read_stat("lung")
+emit("workshop.lung.n", nrow(val_lung))
+emit("workshop.lung.events", sum(val_lung$event))
+km_median_manual <- function(time, event) {
+  event_times <- sort(unique(time[event == 1]))
+  surv <- 1
+  for (t in event_times) {
+    surv <- surv * (1 - sum(time == t & event == 1) / sum(time >= t))
+    if (surv <= 0.5) return(t)
+  }
+  NA_real_
+}
+emit("workshop.lung.median.all", km_median_manual(val_lung$time, val_lung$event))
+emit("workshop.lung.median.female", km_median_manual(val_lung$time[val_lung$sex == "female"], val_lung$event[val_lung$sex == "female"]))
+emit("workshop.lung.median.male", km_median_manual(val_lung$time[val_lung$sex == "male"], val_lung$event[val_lung$sex == "male"]))
+suppressPackageStartupMessages(library(survival))
+val_lr <- survdiff(Surv(time, event) ~ sex, data = val_lung)
+emit("workshop.lung.logrank.chi2", unname(val_lr$chisq))
+emit("workshop.lung.logrank.p", pchisq(val_lr$chisq, 1, lower.tail = FALSE))
+val_cox <- coxph(Surv(time, event) ~ I(age/10) + I(sex == "male"), data = val_lung, ties = "breslow")
+emit("workshop.lung.cox.hr.age10", exp(coef(val_cox)[1]))
+emit("workshop.lung.cox.hr.male", exp(coef(val_cox)[2]))
+
+val_biopsy <- read_stat("biopsy")
+val_truth <- val_biopsy$class == "malignant"
+for (cut in c(3,4,5,6)) {
+  pred <- val_biopsy$cell_size_uniformity >= cut
+  tp <- sum(pred & val_truth); fp <- sum(pred & !val_truth)
+  tn <- sum(!pred & !val_truth); missed <- sum(!pred & val_truth)
+  emit(paste0("workshop.biopsy.cut",cut,".sensitivity"), tp/(tp+missed))
+  emit(paste0("workshop.biopsy.cut",cut,".specificity"), tn/(tn+fp))
+  emit(paste0("workshop.biopsy.cut",cut,".tp"), tp)
+  emit(paste0("workshop.biopsy.cut",cut,".fp"), fp)
+}
+
+val_coop <- read_stat("coop")
+val_cell <- aggregate(concentration ~ laboratory + specimen + batch, val_coop, mean)
+val_pair <- merge(subset(val_cell, laboratory == "L1"), subset(val_cell, laboratory == "L2"), by = c("specimen","batch"))
+val_diff <- val_pair$concentration.x-val_pair$concentration.y
+emit("workshop.coop.correlation", cor(val_pair$concentration.x,val_pair$concentration.y))
+emit("workshop.coop.bias", mean(val_diff))
+emit("workshop.coop.lower", mean(val_diff)-1.96*sd(val_diff))
+emit("workshop.coop.upper", mean(val_diff)+1.96*sd(val_diff))
+
+val_bcg <- read_stat("bcg")
+val_yi <- with(val_bcg, log((treated_cases/(treated_cases+treated_non_cases))/(control_cases/(control_cases+control_non_cases))))
+val_vi <- with(val_bcg, 1/treated_cases-1/(treated_cases+treated_non_cases)+1/control_cases-1/(control_cases+control_non_cases))
+val_wi <- 1/val_vi
+val_fixed <- sum(val_wi*val_yi)/sum(val_wi)
+val_q <- sum(val_wi*(val_yi-val_fixed)^2)
+val_c <- sum(val_wi)-sum(val_wi^2)/sum(val_wi)
+val_tau2 <- max(0,(val_q-(length(val_yi)-1))/val_c)
+val_wr <- 1/(val_vi+val_tau2)
+val_random <- sum(val_wr*val_yi)/sum(val_wr)
+val_random_se <- sqrt(1/sum(val_wr))
+emit("workshop.bcg.q",val_q)
+emit("workshop.bcg.tau2",val_tau2)
+emit("workshop.bcg.rr",exp(val_random))
+emit("workshop.bcg.lower",exp(val_random-1.96*val_random_se))
+emit("workshop.bcg.upper",exp(val_random+1.96*val_random_se))
+
+val_za <- qnorm(0.975); val_zb <- qnorm(0.80)
+emit("advanced.power.prevalence.n",ceiling(val_za^2*0.20*0.80/0.03^2))
+emit("advanced.power.paired.n",ceiling(((val_za+val_zb)*8/5)^2))
+val_p1 <- 0.25; val_p2 <- 0.15; val_pb <- (val_p1+val_p2)/2
+emit("advanced.power.proportions.n",ceiling((val_za*sqrt(2*val_pb*(1-val_pb))+val_zb*sqrt(val_p1*(1-val_p1)+val_p2*(1-val_p2)))^2/(val_p1-val_p2)^2))
+emit("advanced.power.survival.events",ceiling(4*(val_za+val_zb)^2/log(0.75)^2))
+emit("advanced.power.cluster.n",ceiling(63*(1+(20-1)*0.05)))
+emit("advanced.power.cluster.loss.n",ceiling(ceiling(63*(1+(20-1)*0.05))/0.90))

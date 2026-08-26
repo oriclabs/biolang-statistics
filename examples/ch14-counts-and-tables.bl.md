@@ -4,6 +4,13 @@
 data is a table of counts — and the biggest danger is not the test you choose
 but the table you decided to build.
 
+**Start here — no maths.**
+
+- **Everyday question:** Does the proportion with an outcome differ between categories?
+- **Look first:** The raw 2 × 2 counts and percentages using the correct denominator.
+- **Useful answer:** Risk difference for practical change, relative risk for multiplication, and odds ratio when the design requires it.
+- **It cannot do:** Remove confounding; a combined table can even reverse the patterns inside its subgroups.
+
 Everything so far measured something: minutes, grams, km/s. Often the outcome
 is a category instead. Admitted or rejected. Survived or did not. The methods
 are simpler than for numbers. The traps are worse.

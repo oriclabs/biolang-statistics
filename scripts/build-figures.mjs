@@ -41,6 +41,40 @@ const filter = args.find((a) => !a.startsWith("--"));
 
 const bl = findInterpreter();
 
+function validateSvg(svg, scriptPath) {
+  if (/\b(?:NaN|Infinity)\b/.test(svg)) {
+    throw new Error(`${basename(scriptPath)} contains a non-finite coordinate`);
+  }
+  if ((svg.match(/<svg\b/g) || []).length !== 1) {
+    throw new Error(`${basename(scriptPath)} must contain exactly one <svg> root`);
+  }
+  if (!/<svg\b[^>]*\bviewBox=/.test(svg)) {
+    throw new Error(`${basename(scriptPath)} is missing a viewBox`);
+  }
+
+  // Generated figures use a small, predictable SVG subset. A tag stack catches
+  // the failure that start/end checks miss: an inner plot closing </svg> early,
+  // followed by more elements and a second closing root.
+  const stack = [];
+  const tags = svg.match(/<[^>]+>/g) || [];
+  for (const tag of tags) {
+    if (/^<\?|^<!/.test(tag) || /^<\//.test(tag) === false && /\/>$/.test(tag)) continue;
+    const close = tag.match(/^<\/\s*([\w:-]+)/);
+    if (close) {
+      const open = stack.pop();
+      if (open !== close[1]) {
+        throw new Error(`${basename(scriptPath)} closes </${close[1]}> while <${open || "nothing"}> is open`);
+      }
+      continue;
+    }
+    const open = tag.match(/^<\s*([\w:-]+)/);
+    if (open) stack.push(open[1]);
+  }
+  if (stack.length > 0) {
+    throw new Error(`${basename(scriptPath)} leaves <${stack.at(-1)}> unclosed`);
+  }
+}
+
 function render(scriptPath, expectSvg) {
   // --no-gpu because a figure must not depend on which machine drew it. The
   // GPU path computes in f32 above its dispatch thresholds, so the same script
@@ -59,6 +93,7 @@ function render(scriptPath, expectSvg) {
         `  got: ${preview || "(nothing)"}`
     );
   }
+  if (expectSvg) validateSvg(text, scriptPath);
   if (text.length === 0) {
     throw new Error(`${basename(scriptPath)} printed nothing to stdout.`);
   }

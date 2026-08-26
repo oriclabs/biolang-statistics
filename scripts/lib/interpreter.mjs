@@ -11,7 +11,7 @@
 // you know what built it.
 
 import { existsSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..", "..");
 
@@ -46,9 +46,14 @@ export function findInterpreter({ quiet = false } = {}) {
 
 /** The environment a book script needs: the datasets, and no update check. */
 export function runEnvironment() {
+  const sourcePackages = join(root, "..", "biolang", "packages");
+  const existingPath = process.env.BIOLANG_PATH;
   return {
     ...process.env,
     BIOLANG_STATDATA: join(root, "packages", "statdata", "datasets"),
+    BIOLANG_PATH: existingPath
+      ? `${sourcePackages}${delimiter}${existingPath}`
+      : sourcePackages,
     BIOLANG_NO_UPDATE_CHECK: "1",
   };
 }

@@ -1,0 +1,20 @@
+import "statdata" as data
+
+let d = data.load("bcg")
+let a = col(d, "treated_cases")
+let b = col(d, "treated_non_cases")
+let c = col(d, "control_cases")
+let n = col(d, "control_non_cases")
+let label = [
+    "Aronson", "Ferguson", "Rosenthal 1", "Hart", "Frimodt-Moller",
+    "Stein", "Vandiviere", "TPT Madras", "Coetzee", "Rosenthal 2",
+    "Comstock 1", "Comstock-Webster", "Comstock 2"
+]
+let estimate = map(range(0, len(a)), |i|
+    log((float(a[i])/(a[i]+b[i])) / (float(c[i])/(c[i]+n[i]))))
+let variance = map(range(0, len(a)), |i|
+    1.0/a[i] - 1.0/(a[i]+b[i]) + 1.0/c[i] - 1.0/(c[i]+n[i]))
+let lower = map(range(0, len(a)), |i| estimate[i] - 1.96*sqrt(variance[i]))
+let upper = map(range(0, len(a)), |i| estimate[i] + 1.96*sqrt(variance[i]))
+let forest = table({label: label, estimate: estimate, lower: lower, upper: upper})
+println(forest_plot(forest, {width: 820.0, height: 560.0}))

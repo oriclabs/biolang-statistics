@@ -4,6 +4,13 @@
 into well-behaved data — and it changes what your answer means, which is the
 part people forget.
 
+**Start here — no maths.**
+
+- **Everyday question:** Are units or a long tail preventing a fair comparison?
+- **Look first:** Skew, changing spread, zeros, negative values and the meaning of the original scale.
+- **Useful answer:** Standardising makes scales comparable; transforming changes shape or spread.
+- **It cannot do:** Remove bias, create normal data by magic, or replace assay-specific normalisation.
+
 [Chapter 6](ch06-shape-and-outliers.md) diagnosed shape. This chapter does
 something about it, with two quite different tools that are often confused:
 **standardising**, which makes variables comparable, and **transforming**, which
@@ -97,7 +104,7 @@ grows by multiplication rather than addition.
 Which is most things that are skewed: concentrations, incomes, populations,
 gene expression, reaction rates.
 
-## Counts want a square root
+## Poisson-like counts often want a square root
 
 Chapter 13 will need groups with comparable spread. The insect sprays do not
 have it:
@@ -118,11 +125,14 @@ for s in ["A", "C", "F"] {
 Raw, the spreads differ by a factor of three. On the square-root scale they are
 nearly identical.
 
-That is not luck. For counts, variance tends to grow with the mean — a plot
-averaging 16 insects varies more than one averaging 2 — and the square root is
-the transformation that cancels exactly that relationship. Methods assuming
-equal variance become reasonable on the transformed scale when they were not on
-the original one.
+That is not luck. For Poisson-like counts, variance grows with the mean — a
+plot averaging 16 insects varies more than one averaging 2 — and the square
+root approximately stabilises that relationship. It can make an equal-variance
+method more reasonable when it was not reasonable on the original scale.
+
+It is not a universal prescription for count data. Overdispersed biological
+counts, library-size differences and many zeros usually need a count model or
+a domain-specific normalisation rather than an automatic square root.
 
 ## The catch: your units are gone
 
@@ -153,7 +163,7 @@ Transform for the analysis, then decide deliberately how to report:
 | Data | Try | Because |
 |---|---|---|
 | Right-skewed, all positive | log | Compresses the tail; suits multiplicative quantities |
-| Counts | square root | Stabilises variance growing with the mean |
+| Poisson-like counts | square root | Often stabilises variance growing with the mean |
 | Proportions | logit | Unbounds a 0–1 scale |
 | Right-skewed with zeros | `log(x + 1)`, or square root | log(0) is undefined |
 | Left-skewed | square or cube | Stretches the upper end |

@@ -1,0 +1,107 @@
+# Workshop 16: combining vaccine trials
+
+<div class="plainly">
+
+**Problem.** Thirteen trials estimate different effects of BCG vaccination.
+What does a pooled result mean when the studies disagree strongly?
+
+</div>
+
+## 1. Briefing
+
+Each row supplies tuberculosis cases and non-cases in vaccinated and control
+groups. We compute each log risk ratio and sampling variance, then show a
+DerSimonian-Laird random-effects calculation because every step fits on the
+page. A modern analysis should compare estimators and investigate why studies
+differ.
+
+## 2. Units and design
+
+The unit of synthesis is a study estimate, not an individual participant. The
+thirteen trials differ in place, year, allocation and tuberculosis context.
+Treating their participants as one giant 2x2 table would erase that structure.
+
+## 3. Look first
+
+<figure class="bl-figure">
+
+{{#include ../../../figures/out/workshop-bcg-forest.svg}}
+
+<figcaption>Figure W.16.1. A forest plot keeps every trial and its uncertainty
+visible. Effects vary far beyond a common sampling wobble, so the pooled diamond
+must not replace the study-level pattern.</figcaption>
+</figure>
+
+## 4. Analyse
+
+```bio
+import "statdata" as data
+
+let d = data.load("bcg")
+let ai = col(d, "treated_cases")
+let bi = col(d, "treated_non_cases")
+let ci = col(d, "control_cases")
+let di = col(d, "control_non_cases")
+let yi = map(range(0, len(ai)), |i|
+    log((float(ai[i]) / (ai[i] + bi[i])) /
+        (float(ci[i]) / (ci[i] + di[i]))))
+let vi = map(range(0, len(ai)), |i|
+    1.0/ai[i] - 1.0/(ai[i]+bi[i]) +
+    1.0/ci[i] - 1.0/(ci[i]+di[i]))
+let fixed_weight = map(vi, |v| 1.0/v)
+let fixed = sum(map(zip(fixed_weight, yi), |r| r[0]*r[1])) /
+            sum(fixed_weight)
+let q = sum(map(zip(fixed_weight, yi), |r|
+    r[0] * (r[1]-fixed)*(r[1]-fixed)))
+let c = sum(fixed_weight) -
+        sum(map(fixed_weight, |w| w*w)) / sum(fixed_weight)
+let tau2 = max(0.0, (q - (len(yi)-1)) / c)
+let random_weight = map(vi, |v| 1.0/(v+tau2))
+let pooled = sum(map(zip(random_weight, yi), |r| r[0]*r[1])) /
+             sum(random_weight)
+let pooled_se = sqrt(1.0/sum(random_weight))
+
+println("trials " + str(len(yi)) + ", Q " + str(round(q, 3)) +
+        ", tau-squared " + str(round(tau2, 4)))
+println("random-effects RR " + str(round(exp(pooled), 3)) +
+        " (95% CI " + str(round(exp(pooled-1.96*pooled_se), 3)) +
+        " to " + str(round(exp(pooled+1.96*pooled_se), 3)) + ")")
+```
+
+```text
+trials 13, Q 152.233, tau-squared 0.3088
+random-effects RR 0.49 (95% CI 0.345 to 0.695)
+```
+
+## 5. Decision
+
+The pooled estimate suggests lower tuberculosis risk with vaccination, but the
+large Q and between-study variance say that one common effect is not an adequate
+description. A prediction interval, prespecified moderators such as latitude,
+and study-design appraisal are more informative than simply declaring the
+diamond statistically significant.
+
+DerSimonian-Laird is retained here for transparent arithmetic and cross-checking.
+For final work, compare REML and suitable interval methods; with few studies,
+their uncertainty can differ materially.
+
+## 6. Challenge the conclusion
+
+- Are effect definitions and follow-up comparable across trials?
+- Does allocation quality alter the estimate?
+- Were moderators chosen before seeing the forest plot?
+- Is publication bias plausible, and can it be distinguished from heterogeneity?
+- Does a pooled relative effect translate into a useful absolute effect in the
+  target population?
+
+## 7. Report
+
+> Thirteen BCG trials gave a DerSimonian-Laird pooled risk ratio of 0.490 (95%
+> CI 0.345 to 0.695), with substantial heterogeneity (Q = 152.23, tau-squared =
+> 0.309). The pooled average should be interpreted with the study-level effects,
+> prediction uncertainty, design quality and plausible moderators.
+
+**Source:** Colditz et al. (1994), with the trial table documented as
+[`metafor::dat.colditz1994`](https://wviechtb.github.io/metafor/).
+Continue with [meta-analysis and evidence synthesis](../advanced/evidence-synthesis.md).
+

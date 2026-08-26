@@ -1,0 +1,23 @@
+# 16. A first analysis, from question to report
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/ch16-first-analysis.bl
+
+import "statdata" as data
+
+let air = data.load("airquality")
+let ozone_all = col(air, "Ozone")
+let ozone = filter(ozone_all, |v| v != nil and v != "")
+fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
+
+println("days in table  " + str(nrow(air)))
+println("ozone present " + str(len(ozone)))
+println("ozone missing " + str(nrow(air) - len(ozone)))
+
+println("mean   " + str(mean(ozone)))
+println("median " + str(median(ozone)))
+println("sd     " + str(stdev(ozone)))
+println("iqr    " + str(iqr(ozone)))

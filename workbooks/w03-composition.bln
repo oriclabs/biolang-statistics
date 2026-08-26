@@ -1,0 +1,87 @@
+# Workshop 3: when the population total reverses
+
+> **Interactive workbook.** Run the code cells from top to bottom. The
+> browser notebook automatically runs required earlier cells when you
+> start later in the page. A cell marked `# @skip` is a template that
+> needs your own data before it can run.
+
+> This file is generated from the matching book workshop. Edit the
+> chapter, then run `node scripts/build-workbooks.mjs`.
+
+**Problem.** Berkeley’s 1973 graduate-admission totals show a lower admission
+rate for women. Does the same pattern hold inside the departments where
+applications were actually decided?
+
+## 1. Briefing
+
+This is a comparison problem with an aggregation decision hidden inside it.
+The first task is not choosing χ²; it is deciding which table represents the
+question.
+
+## 2. Units and design
+
+The published table contains aggregated application counts, not one row per
+person. `Freq` supplies the denominator. Department is related both to who
+applied and to admission difficulty, so discarding it changes the comparison.
+
+## 3. Look first
+
+![Workshop figure](../figures/out/ch14-berkeley.svg)
+
+The university total and the department-specific comparisons are
+both correct summaries. They answer different questions.
+
+## 4. Analyse
+
+```biolang
+import "statdata" as data
+
+let u = data.load("berkeley")
+let gender = col(u, "Gender")
+let admit = col(u, "Admit")
+let dept = col(u, "Dept")
+let freq = col(u, "Freq")
+
+fn total(g, a, d) {
+    sum(map(filter(zip(zip(zip(gender, admit), dept), freq), |r|
+        r[0][0][0] == g and r[0][0][1] == a and (d == "" or r[0][1] == d)), |r| r[1]))
+}
+fn rate(g, d) {
+    let yes = total(g, "Admitted", d)
+    100.0 * yes / (yes + total(g, "Rejected", d))
+}
+
+println("all departments: men " + str(round(rate("Male", ""), 1)) +
+        "%, women " + str(round(rate("Female", ""), 1)) + "%")
+for d in ["A", "B", "C", "D", "E", "F"] {
+    println(d + ": men " + str(round(rate("Male", d), 1)) +
+            "%, women " + str(round(rate("Female", d), 1)) + "%")
+}
+```
+
+## 5. Decision
+
+The aggregate gap cannot be interpreted as a uniform within-department gap.
+Women applied more often to departments with lower overall admission rates.
+Four of six department-specific rates are higher for women.
+
+## 6. Challenge the conclusion
+
+Stratification resolves the arithmetic reversal; it does not prove that the
+admissions process was fair. Department choice could itself reflect earlier
+barriers, and aggregate records omit qualifications and individual decisions.
+“Adjust for department” is therefore a causal choice, not an automatic repair.
+
+For a survey, add another layer: ask who entered the sampling frame, who was
+selected, who responded and which weights recover the target population. A
+large χ² cannot repair coverage or nonresponse bias.
+
+## 7. Report
+
+> The pooled admission rates were 44.5% for men and 30.4% for women, but the
+> direction reversed in four of six departments. The pooled association is
+> strongly affected by different application patterns across departments and
+> should not be reported as a single within-department effect.
+
+See [how samples are selected](../book/src/sampling-visual-guide.md) and
+[causal roles](../book/src/advanced/designs-and-causality.md).

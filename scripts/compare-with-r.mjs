@@ -43,7 +43,15 @@ const TOLERANCE = 1e-9;
 // finding, the runtime moved to computing the tail from the incomplete gamma,
 // and the exception stopped being needed -- which is the outcome an exception
 // with a written reason is for.
-const EXCEPTIONS = new Map([]);
+const EXCEPTIONS = new Map([
+  [
+    "workshop.lung.cox.hr.male",
+    {
+      tolerance: 5e-9,
+      why: "independent Newton solvers stop at slightly different iterates; the hazard ratio differs by 4.5e-9 absolute",
+    },
+  ],
+]);
 
 function findRscript() {
   if (process.env.R_SCRIPT) return process.env.R_SCRIPT;

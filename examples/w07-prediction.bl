@@ -1,0 +1,22 @@
+# Workshop 7: prediction that has not really been validated
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w07-prediction.bl
+
+import "statdata" as data
+
+let iris = data.load("iris")
+let length = col(iris, "Petal.Length")
+let width = col(iris, "Petal.Width")
+let truth = col(iris, "Species")
+let predicted = map(zip(length, width), |r|
+    if r[0] < 2.5 { "setosa" }
+    else if r[1] < 1.75 { "versicolor" }
+    else { "virginica" })
+let correct = sum(map(zip(predicted, truth), |r| if r[0] == r[1] { 1 } else { 0 }))
+
+println("correct " + str(correct) + " of " + str(len(truth)))
+println("apparent accuracy " + str(round(100.0 * correct / len(truth), 1)) + "%")

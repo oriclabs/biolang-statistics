@@ -20,7 +20,8 @@ let log_panel = histogram(logged, {bins: 20, width: 430.0, height: 330.0,
 fn body(svg) {
     # Strip the <svg ...> wrapper and the opaque white background rect, leaving
     # the drawing itself so it can be placed inside a wider canvas.
-    let inner = substr(svg, index_of(svg, ">") + 1, len(svg) - 6)
+    let start = index_of(svg, ">") + 1
+    let inner = substr(svg, start, len(svg) - start - 6)
     replace(inner, "<rect width=\"430\" height=\"330\" fill=\"white\" />", "")
 }
 

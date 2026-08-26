@@ -8,6 +8,17 @@ A*.
 
 </div>
 
+<div class="first-look">
+
+**Start here — no maths.**
+
+- **Everyday question:** Out of the cases I am considering, how often does the event happen?
+- **Look first:** The denominator — exactly which people or outcomes count as “out of”.
+- **Useful answer:** A chance from 0 to 1, or 0% to 100%, for a clearly stated group.
+- **It cannot do:** Let you reverse “among people with A, how many have B?” into “among people with B, how many have A?”
+
+</div>
+
 This is not a probability course. Everything from here on — sampling
 distributions, confidence intervals, p-values — is built on a small number of
 ideas, and this chapter covers those and stops.
@@ -152,6 +163,16 @@ Work through 1,000,000 people:
 
 So 10,098 positives, of whom 99 are genuine: **about 1%**.
 
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch08-base-rate-flow.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 8.1.</span> Follow counts,
+not intuition. The false-positive rate is small, but it is applied to an
+enormous healthy group. The base rate determines which branch supplies most
+positive results.</figcaption>
+</figure>
+
 P(positive | condition) = 99%. P(condition | positive) = 1%. Same test, same two
 events, reversed condition, and the answers differ by a factor of a hundred.
 
@@ -207,7 +228,7 @@ P(survived | 3rd class) 0.2521
 [chapter 14](ch14-counts-and-tables.md) shows what happens when you pick the
 wrong one.
 
-## Random variables and expectation
+## Optional: under the hood — random variables and expectation
 
 A **random variable** attaches a number to each outcome. Its **expected value**
 is the long-run average: each value times its probability, summed.
@@ -239,5 +260,12 @@ results are diluted rather than corrected.
   about 1% of the time it fires.
 - Bayes' theorem converts between the two conditionals.
 - Variances add; standard deviations grow like √n.
+
+## What to report
+
+For any conditional probability, write the denominator in words: “among people
+who tested positive” or “among people who have the condition.” For a diagnostic
+test, report the 2 × 2 counts, sensitivity, specificity, prevalence and both
+predictive values. “99% accurate” hides the information a reader needs.
 
 Next: [the distributions worth knowing](ch09-distributions.md).

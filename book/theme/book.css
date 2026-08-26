@@ -10,7 +10,15 @@ figure.bl-figure {
   padding: 0;
 }
 
+/* mdBook's Markdown renderer wraps an included SVG in a paragraph. Keep the
+ * direct-child selector for hand-written HTML, and cover the generated wrapper
+ * so a fixed-width SVG cannot be clipped by the reading column. */
+figure.bl-figure > p {
+  margin: 0;
+}
+
 figure.bl-figure > svg,
+figure.bl-figure > p > svg,
 figure.bl-figure > .bl-widget svg {
   display: block;
   width: 100%;
@@ -119,6 +127,42 @@ figure.bl-figure > figcaption .bl-figure-number {
 
 .plainly > p:last-child {
   margin-bottom: 0;
+}
+
+/* A non-mathematical entry point placed near the start of every foundation
+ * chapter. It tells a reader what ordinary question is being answered before
+ * introducing the formal vocabulary. */
+.first-look {
+  border: 1px solid rgba(67, 140, 101, 0.38);
+  background: rgba(67, 140, 101, 0.07);
+  padding: 0.9rem 1.05rem;
+  margin: 1.2rem 0 1.6rem;
+  border-radius: 8px;
+}
+
+.first-look > p:first-child {
+  margin-top: 0;
+  color: #34734f;
+}
+
+.first-look > ul {
+  margin-bottom: 0;
+}
+
+.first-look li {
+  margin: 0.3rem 0;
+}
+
+.under-hood {
+  border-top: 1px solid rgba(127, 127, 127, 0.3);
+  border-bottom: 1px solid rgba(127, 127, 127, 0.3);
+  padding: 0.65rem 0;
+  margin: 1.4rem 0;
+}
+
+.under-hood summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .not-true {

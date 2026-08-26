@@ -1,0 +1,15 @@
+# Survival analysis in practice
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/survival-analysis-in-practice.bl
+
+let follow_up = [2, 3, 4, 5, 7, 8, 10, 12]
+let event =     [1, 0, 1, 1, 0, 1,  0,  1]
+let km = kaplan_meier(follow_up, event)
+
+println("event times " + str(km.times))
+println("survival    " + str(map(km.survival, |x| round(x, 3))))
+println("at risk     " + str(km.at_risk))

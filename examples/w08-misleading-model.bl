@@ -1,0 +1,19 @@
+# Workshop 8: a model that passes numerically and fails visually
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w08-misleading-model.bl
+
+import "statdata" as data
+
+let a = data.load("anscombe")
+for i in ["1", "2", "3", "4"] {
+    let x = col(a, "x" + i)
+    let y = col(a, "y" + i)
+    let fit = lm(x, y)
+    println("set " + i + ": r " + str(round(cor(x, y), 3)) +
+            ", slope " + str(round(fit.slope, 3)) +
+            ", R2 " + str(round(fit.r_squared, 3)))
+}

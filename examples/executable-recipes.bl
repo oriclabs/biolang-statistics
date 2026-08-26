@@ -1,0 +1,51 @@
+# Executable advanced recipes
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/executable-recipes.bl
+
+import "statdata" as data
+import "statistics" as stat
+
+let tooth = data.load("ToothGrowth")
+let adjusted = stat.multiple_linear_diagnostics(
+    table({dose: col(tooth, "dose"), supplement: col(tooth, "supp")}),
+    col(tooth, "len"))
+println("R-squared " + str(round(adjusted.r_squared, 3)))
+println("maximum VIF " + str(round(adjusted.maximum_vif, 3)))
+println("Cook review flags " + str(adjusted.cook_review_flags))
+
+let morley = data.load("morley")
+let repeated = stat.random_intercept_model(
+    table({run: col(morley, "Run")}),
+    col(morley, "Speed"),
+    col(morley, "Expt"))
+println("clusters " + str(repeated.clusters))
+println("ICC " + str(round(repeated.intraclass_correlation, 3)))
+println("random-intercept SD " + str(round(repeated.random_intercept_sd, 2)))
+
+let sprays = data.load("InsectSprays")
+let count_model = stat.glm_diagnostics(
+    table({spray: col(sprays, "spray")}),
+    col(sprays, "count"), {family: "poisson"})
+println("converged " + str(count_model.converged))
+println("Pearson dispersion " +
+        str(round(count_model.pearson_dispersion, 3)))
+println("review rows " + str(len(count_model.review_rows)))
+
+let ordered = stat.time_series_diagnostics(
+    col(morley, "Speed"), {max_lag: 5})
+println("trend per observation " +
+        str(round(ordered.trend_per_observation, 3)))
+println("lag-1 autocorrelation " +
+        str(round(ordered.autocorrelations[0].autocorrelation, 3)))
+println("Ljung-Box p " + str(round(ordered.ljung_box_p_value, 7)))
+
+let cars = data.load("mtcars")
+let assignment = stat.glm_diagnostics(
+    table({mpg: col(cars, "mpg"), weight: col(cars, "wt")}),
+    col(cars, "am"), {family: "binomial"})
+println("assignment model converged " + str(assignment.converged))
+println("Brier score " + str(round(assignment.brier_score, 3)))

@@ -4,6 +4,13 @@
 other whenever data is skewed, and which one is honest depends on what question
 you are answering.
 
+**Start here — no maths.**
+
+- **Everyday question:** What value best represents a typical observation?
+- **Look first:** Whether the distribution is balanced, skewed, grouped or affected by extremes.
+- **Useful answer:** Mean for an equal-share balance point; median for a halfway point; mode for the commonest value.
+- **It cannot do:** Describe variability. A centre always needs a spread and a plot.
+
 Everyone knows how to find an average: add the numbers up, divide by how many
 there are. That is the *arithmetic mean*, and it is the right answer often
 enough that most people never learn there was a choice.
@@ -54,8 +61,10 @@ Incomes, house prices, waiting times, pollutant concentrations, gene expression
 counts, hospital stays: all of them look like this.
 
 The rule is easy to remember once you have seen the see-saw: **the mean is
-pulled towards the tail.** Right-skewed data has mean above median. Left-skewed
-has mean below.
+pulled towards the tail.** Right-skewed data therefore often has mean above
+median; left-skewed data often has mean below. This is a useful clue, not a
+definition: unusual shapes and mixtures can break the shortcut, so look at the
+distribution too.
 
 Comparing the mean and the median is a free skewness check. If they are close,
 the distribution is roughly symmetric. If the mean is well above the median,
@@ -167,15 +176,31 @@ A distribution with two humps has two typical values and no single one. A
 distribution with a long tail has a typical value that the mean overstates. The
 mean is always computable, always looks reasonable, and never warns you.
 
-## Choosing
+## Why there is more than one centre
+
+“Typical” can mean different things. No formula can choose the meaning for you:
+
+- **Equal share:** pool the total and divide it equally — use the arithmetic mean.
+- **Middle person:** half are below and half above — use the median.
+- **Common value or category:** ask what occurs most — use the mode.
+- **Typical multiplier:** combine growth ratios or fold-changes — use the geometric mean.
+- **Typical rate over a fixed amount:** combine speeds or rates — use the harmonic mean.
+- **A mean protected from a few extremes:** remove equal portions from both ends — use a trimmed mean.
+
+These methods disagree because they deliberately protect different meanings.
+The disagreement is useful: a mean far above the median points toward a long
+upper tail or an unusual large value; several modes suggest that one centre may
+not exist at all.
+
+## A quick centre chooser
 
 | Situation | Use | Because |
 |---|---|---|
 | Roughly symmetric, no wild values | Mean | Uses all the data, and standard methods build on it |
 | Skewed | Median, or say both | The mean describes a total, not a typical case |
 | Possible errors or extreme values | Median or trimmed mean | One bad row cannot move it |
-| Ratios, growth, fold-changes | Geometric mean | The quantity multiplies rather than adds |
-| Rates over a fixed distance | Harmonic mean | Reciprocals are what average |
+| Multiplicative ratios, growth, fold-changes | Geometric mean | Multiplication rather than addition defines the change |
+| Rates measured over equal distances or amounts | Harmonic mean | Time or another reciprocal quantity is what adds |
 | Categories | Mode | Nothing else is defined |
 | Two or more humps | None of them | Report the humps instead |
 
@@ -186,9 +211,11 @@ they disagree, find out why before reporting either.**
 
 - The mean balances; the median splits. Both are correct, for different
   questions.
-- The mean is pulled towards the tail. Mean ≫ median means right skew.
+- The mean is pulled towards extremes. Mean well above median often signals a
+  right tail, but the plot decides.
 - The median and the trimmed mean survive bad data; the mean does not.
-- Ratios want the geometric mean; rates want the harmonic mean.
+- Multiplicative ratios often suit the geometric mean; rates over equal
+  distances or amounts often suit the harmonic mean.
 - If there are two humps, no measure of centre is an honest summary.
 
 Next: [spread and position](ch05-spread.md) — because a centre without a spread

@@ -350,3 +350,174 @@ emit("wilcoxon.continuity.p", wilcoxon(pg_ctrl, pg_trt2, {continuity: true}).p_v
 let titanic_fisher = fisher_exact(308, 142, 154, 709)
 emit("titanic.sample.odds.ratio", titanic_fisher.odds_ratio)
 emit("titanic.conditional.odds.ratio", titanic_fisher.conditional_odds_ratio)
+
+# Workshop-specific checks not already emitted by the foundation chapters.
+for k in [1, 2, 3, 4, 5] {
+    let run = map(filter(zip(m, morley_expt), |r| r[1] == k), |r| r[0])
+    emit("workshop.morley.expt" + str(k) + ".sd", stdev(run))
+}
+let workshop_iris = data.load("iris")
+let workshop_length = col(workshop_iris, "Petal.Length")
+let workshop_width = col(workshop_iris, "Petal.Width")
+let workshop_truth = col(workshop_iris, "Species")
+let workshop_predicted = map(zip(workshop_length, workshop_width), |r|
+    if r[0] < 2.5 { "setosa" }
+    else if r[1] < 1.75 { "versicolor" }
+    else { "virginica" })
+emit("workshop.iris.rule.correct",
+     sum(map(zip(workshop_predicted, workshop_truth),
+             |r| if r[0] == r[1] { 1 } else { 0 })))
+emit("workshop.screening.ppv", 90.0 / 585.0)
+
+# Advanced routes: effect translation and diagnostic updating.
+let adv_control_risk = 20.0 / 100.0
+let adv_treated_risk = 12.0 / 100.0
+emit("advanced.risk.arr", adv_control_risk - adv_treated_risk)
+emit("advanced.risk.rr", adv_treated_risk / adv_control_risk)
+emit("advanced.risk.rrr", 1.0 - adv_treated_risk / adv_control_risk)
+emit("advanced.risk.nnt", ceil(1.0 / (adv_control_risk - adv_treated_risk)))
+
+let adv_sensitivity = 0.90
+let adv_specificity = 0.95
+let adv_pretest = 0.02
+let adv_lr_pos = adv_sensitivity / (1.0 - adv_specificity)
+let adv_lr_neg = (1.0 - adv_sensitivity) / adv_specificity
+let adv_pre_odds = adv_pretest / (1.0 - adv_pretest)
+emit("advanced.diagnostic.lr.pos", adv_lr_pos)
+emit("advanced.diagnostic.lr.neg", adv_lr_neg)
+emit("advanced.diagnostic.post.pos", (adv_pre_odds * adv_lr_pos) / (1.0 + adv_pre_odds * adv_lr_pos))
+emit("advanced.diagnostic.post.neg", (adv_pre_odds * adv_lr_neg) / (1.0 + adv_pre_odds * adv_lr_neg))
+
+# The current power_t_test builtin uses the documented two-sample normal
+# approximation, checked independently with qnorm in reference.R.
+emit("advanced.power.d03.n", power_t_test(0.3, 0.05, 0.80).n)
+emit("advanced.power.d05.n", power_t_test(0.5, 0.05, 0.80).n)
+emit("advanced.power.d05.p90.n", power_t_test(0.5, 0.05, 0.90).n)
+
+# Agreement arithmetic.
+let adv_method_a = [10.0, 12.0, 15.0, 18.0, 21.0, 24.0]
+let adv_method_b = [10.8, 12.6, 16.1, 18.7, 22.0, 25.4]
+let adv_diffs = map(zip(adv_method_a, adv_method_b), |p| p[1] - p[0])
+let adv_bias = mean(adv_diffs)
+let adv_diff_sd = stdev(adv_diffs)
+emit("advanced.agreement.bias", adv_bias)
+emit("advanced.agreement.lower", adv_bias - 1.96 * adv_diff_sd)
+emit("advanced.agreement.upper", adv_bias + 1.96 * adv_diff_sd)
+
+# Kaplan-Meier risk sets and survival steps.
+let adv_km = kaplan_meier([2, 3, 4, 5, 7, 8, 10, 12], [1, 0, 1, 1, 0, 1, 0, 1])
+for i in range(0, len(adv_km.times)) {
+    emit("advanced.km.time" + str(i + 1), adv_km.times[i])
+    emit("advanced.km.risk" + str(i + 1), adv_km.at_risk[i])
+    emit("advanced.km.survival" + str(i + 1), adv_km.survival[i])
+}
+
+# Fixed and DerSimonian-Laird random-effects synthesis.
+let adv_meta_fixed = meta_analysis([0.10, 0.28, 0.05, 0.42, 0.18], [0.010, 0.018, 0.008, 0.030, 0.012], "fixed")
+let adv_meta_random = meta_analysis([0.10, 0.28, 0.05, 0.42, 0.18], [0.010, 0.018, 0.008, 0.030, 0.012], "random")
+emit("advanced.meta.fixed.effect", adv_meta_fixed.pooled_effect)
+emit("advanced.meta.fixed.lower", adv_meta_fixed.ci_lower)
+emit("advanced.meta.fixed.upper", adv_meta_fixed.ci_upper)
+emit("advanced.meta.random.effect", adv_meta_random.pooled_effect)
+emit("advanced.meta.random.lower", adv_meta_random.ci_lower)
+emit("advanced.meta.random.upper", adv_meta_random.ci_upper)
+emit("advanced.meta.i2", adv_meta_random.i_squared)
+emit("advanced.meta.tau2", adv_meta_random.tau_squared)
+
+# Real-data advanced workshops.
+let val_lung = data.load("lung")
+let val_lung_time = col(val_lung, "time")
+let val_lung_event = col(val_lung, "event")
+let val_lung_sex = col(val_lung, "sex")
+fn val_lung_pick(values, group) {
+    map(filter(zip(values, val_lung_sex), |r| r[1] == group), |r| r[0])
+}
+fn val_km_median(km) {
+    let hit = filter(range(0, len(km.times)), |i| km.survival[i] <= 0.5)
+    if len(hit) == 0 { nil } else { km.times[hit[0]] }
+}
+emit("workshop.lung.n", len(val_lung_time))
+emit("workshop.lung.events", sum(val_lung_event))
+emit("workshop.lung.median.all", val_km_median(kaplan_meier(val_lung_time, val_lung_event)))
+emit("workshop.lung.median.female", val_km_median(kaplan_meier(val_lung_pick(val_lung_time, "female"), val_lung_pick(val_lung_event, "female"))))
+emit("workshop.lung.median.male", val_km_median(kaplan_meier(val_lung_pick(val_lung_time, "male"), val_lung_pick(val_lung_event, "male"))))
+let val_lr = log_rank_test(val_lung_pick(val_lung_time, "female"), val_lung_pick(val_lung_event, "female"), val_lung_pick(val_lung_time, "male"), val_lung_pick(val_lung_event, "male"))
+emit("workshop.lung.logrank.chi2", val_lr.chi2)
+emit("workshop.lung.logrank.p", val_lr.p_value)
+let val_age10 = map(col(val_lung, "age"), |x| x/10.0)
+let val_male = map(val_lung_sex, |x| if x == "male" { 1.0 } else { 0.0 })
+let val_cox_rows = map(range(0, len(val_lung_time)), |i| [val_age10[i], val_male[i]])
+let val_cox = cox_ph(val_lung_time, val_lung_event, val_cox_rows)
+emit("workshop.lung.cox.hr.age10", exp(val_cox.coefficients[0]))
+emit("workshop.lung.cox.hr.male", exp(val_cox.coefficients[1]))
+
+let val_biopsy = data.load("biopsy")
+let val_biopsy_score = col(val_biopsy, "cell_size_uniformity")
+let val_biopsy_truth = map(col(val_biopsy, "class"), |x| x == "malignant")
+for cut in [3, 4, 5, 6] {
+    let pred = map(val_biopsy_score, |x| x >= cut)
+    let tp = sum(map(zip(pred, val_biopsy_truth), |r| if r[0] and r[1] {1} else {0}))
+    let fp = sum(map(zip(pred, val_biopsy_truth), |r| if r[0] and not r[1] {1} else {0}))
+    let tn = sum(map(zip(pred, val_biopsy_truth), |r| if not r[0] and not r[1] {1} else {0}))
+    let missed = sum(map(zip(pred, val_biopsy_truth), |r| if not r[0] and r[1] {1} else {0}))
+    emit("workshop.biopsy.cut" + str(cut) + ".sensitivity", float(tp)/(tp+missed))
+    emit("workshop.biopsy.cut" + str(cut) + ".specificity", float(tn)/(tn+fp))
+    emit("workshop.biopsy.cut" + str(cut) + ".tp", tp)
+    emit("workshop.biopsy.cut" + str(cut) + ".fp", fp)
+}
+
+let val_coop = data.load("coop")
+let val_lab = col(val_coop, "laboratory")
+let val_spc = col(val_coop, "specimen")
+let val_bat = col(val_coop, "batch")
+let val_conc = col(val_coop, "concentration")
+fn val_cell_mean(l, s, b) {
+    mean(map(filter(range(0, len(val_conc)), |i| val_lab[i] == l and val_spc[i] == s and val_bat[i] == b), |i| val_conc[i]))
+}
+let val_l1 = []
+let val_l2 = []
+for s in unique(val_spc) {
+    for b in unique(val_bat) {
+        val_l1 = val_l1 + [val_cell_mean("L1", s, b)]
+        val_l2 = val_l2 + [val_cell_mean("L2", s, b)]
+    }
+}
+let val_diff = map(zip(val_l1,val_l2), |r| r[0]-r[1])
+emit("workshop.coop.correlation", cor(val_l1,val_l2))
+emit("workshop.coop.bias", mean(val_diff))
+emit("workshop.coop.lower", mean(val_diff)-1.96*stdev(val_diff))
+emit("workshop.coop.upper", mean(val_diff)+1.96*stdev(val_diff))
+
+let val_bcg = data.load("bcg")
+let val_ai = col(val_bcg,"treated_cases")
+let val_bi = col(val_bcg,"treated_non_cases")
+let val_ci = col(val_bcg,"control_cases")
+let val_di = col(val_bcg,"control_non_cases")
+let val_yi = map(range(0,len(val_ai)), |i| log((float(val_ai[i])/(val_ai[i]+val_bi[i]))/(float(val_ci[i])/(val_ci[i]+val_di[i]))))
+let val_vi = map(range(0,len(val_ai)), |i| 1.0/val_ai[i]-1.0/(val_ai[i]+val_bi[i])+1.0/val_ci[i]-1.0/(val_ci[i]+val_di[i]))
+let val_wi = map(val_vi, |v| 1.0/v)
+let val_fixed = sum(map(zip(val_wi,val_yi), |r| r[0]*r[1]))/sum(val_wi)
+let val_q = sum(map(zip(val_wi,val_yi), |r| r[0]*(r[1]-val_fixed)*(r[1]-val_fixed)))
+let val_c = sum(val_wi)-sum(map(val_wi,|w| w*w))/sum(val_wi)
+let val_tau2 = max(0.0,(val_q-(len(val_yi)-1))/val_c)
+let val_wr = map(val_vi,|v| 1.0/(v+val_tau2))
+let val_random = sum(map(zip(val_wr,val_yi),|r| r[0]*r[1]))/sum(val_wr)
+let val_random_se = sqrt(1.0/sum(val_wr))
+emit("workshop.bcg.q", val_q)
+emit("workshop.bcg.tau2", val_tau2)
+emit("workshop.bcg.rr", exp(val_random))
+emit("workshop.bcg.lower", exp(val_random-1.96*val_random_se))
+emit("workshop.bcg.upper", exp(val_random+1.96*val_random_se))
+
+# Extended sample-size approximations.
+let val_za = qnorm(0.975)
+let val_zb = qnorm(0.80)
+emit("advanced.power.prevalence.n", ceil(val_za*val_za*0.20*0.80/(0.03*0.03)))
+emit("advanced.power.paired.n", ceil(pow((val_za+val_zb)*8.0/5.0,2)))
+let val_p1 = 0.25
+let val_p2 = 0.15
+let val_pb = (val_p1+val_p2)/2.0
+emit("advanced.power.proportions.n", ceil(pow(val_za*sqrt(2*val_pb*(1-val_pb))+val_zb*sqrt(val_p1*(1-val_p1)+val_p2*(1-val_p2)),2)/pow(val_p1-val_p2,2)))
+emit("advanced.power.survival.events", ceil(4*pow(val_za+val_zb,2)/pow(log(0.75),2)))
+emit("advanced.power.cluster.n", ceil(63*(1+(20-1)*0.05)))
+emit("advanced.power.cluster.loss.n", ceil(ceil(63*(1+(20-1)*0.05))/0.90))

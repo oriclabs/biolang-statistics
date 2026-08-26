@@ -1,0 +1,22 @@
+# Diagnostic tests and screening decisions
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/diagnostic-testing-and-screening.bl
+
+fn probability_to_odds(p) { p / (1 - p) }
+fn odds_to_probability(o) { o / (1 + o) }
+
+let sensitivity = 0.90
+let specificity = 0.95
+let pretest = 0.02
+let lr_pos = sensitivity / (1 - specificity)
+let lr_neg = (1 - sensitivity) / specificity
+let positive = odds_to_probability(probability_to_odds(pretest) * lr_pos)
+let negative = odds_to_probability(probability_to_odds(pretest) * lr_neg)
+
+println("LR+ " + str(round(lr_pos, 2)) + ", LR- " + str(round(lr_neg, 3)))
+println("after a positive: " + str(round(100 * positive, 1)) + "%")
+println("after a negative: " + str(round(100 * negative, 2)) + "%")

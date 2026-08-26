@@ -50,9 +50,9 @@ fn root() {
 # book has one place that says what is available.
 fn names() {
     [
-        "airquality", "anscombe", "berkeley", "chickwts", "faithful", "haireye",
+        "airquality", "anscombe", "bcg", "berkeley", "biopsy", "chickwts", "coop", "faithful", "haireye",
         "InsectSprays", "iris", "morley", "mtcars", "PlantGrowth",
-        "sleep", "swiss", "titanic", "ToothGrowth"
+        "sleep", "swiss", "titanic", "ToothGrowth", "lung"
     ]
 }
 
@@ -78,12 +78,16 @@ fn describe(name) {
     let notes = {
         airquality: "New York air quality, May-Sep 1973. 153 rows, with missing values.",
         anscombe: "CONSTRUCTED, not measured. Four x/y pairs with identical summaries.",
+        bcg: "Thirteen BCG vaccine trials with treated and control 2x2 counts.",
         berkeley: "Berkeley graduate admissions by department and sex, 1973. 24 cells.",
+        biopsy: "Wisconsin breast-cancer cytology. 699 samples, with missing bare-nuclei values.",
         chickwts: "Chick weight after six weeks on six feeds. 71 chicks.",
+        coop: "Analytical-chemistry trial: 7 specimens, 6 labs, 3 batches, duplicate analyses.",
         faithful: "Old Faithful eruption duration and waiting time. 272 eruptions.",
         haireye: "Hair and eye colour of statistics students. 32 cells.",
         InsectSprays: "Insect counts under six sprays. 72 plots.",
         iris: "Sepal and petal measurements, three species. 150 flowers.",
+        lung: "Advanced lung-cancer survival with censoring. 228 patients.",
         morley: "Michelson's 1879 speed-of-light measurements. 100 runs.",
         mtcars: "Fuel consumption and design of 32 cars, 1973-74.",
         PlantGrowth: "Dried plant weight, control and two treatments. 30 plants.",

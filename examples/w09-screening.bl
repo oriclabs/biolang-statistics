@@ -1,0 +1,30 @@
+# Workshop 9: deciding whether a screening programme helps
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w09-screening.bl
+
+let population = 10000
+let true_cases = 100
+let true_positive = 90
+let false_positive = 495
+let false_negative = 10
+let true_negative = 9405
+let all_positive = true_positive + false_positive
+let all_negative = true_negative + false_negative
+let sensitivity = float(true_positive) / true_cases
+let specificity = float(true_negative) / (population - true_cases)
+let lr_positive = sensitivity / (1 - specificity)
+let lr_negative = (1 - sensitivity) / specificity
+
+println("screened " + str(population))
+println("positive tests " + str(all_positive))
+println("true cases among positives " + str(true_positive))
+println("positive predictive value " +
+        str(round(100.0 * true_positive / all_positive, 1)) + "%")
+println("negative predictive value " +
+        str(round(100.0 * true_negative / all_negative, 1)) + "%")
+println("LR+ " + str(round(lr_positive, 1)) +
+        ", LR- " + str(round(lr_negative, 3)))

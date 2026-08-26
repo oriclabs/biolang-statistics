@@ -1,0 +1,31 @@
+# Workshop 3: when the population total reverses
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w03-composition.bl
+
+import "statdata" as data
+
+let u = data.load("berkeley")
+let gender = col(u, "Gender")
+let admit = col(u, "Admit")
+let dept = col(u, "Dept")
+let freq = col(u, "Freq")
+
+fn total(g, a, d) {
+    sum(map(filter(zip(zip(zip(gender, admit), dept), freq), |r|
+        r[0][0][0] == g and r[0][0][1] == a and (d == "" or r[0][1] == d)), |r| r[1]))
+}
+fn rate(g, d) {
+    let yes = total(g, "Admitted", d)
+    100.0 * yes / (yes + total(g, "Rejected", d))
+}
+
+println("all departments: men " + str(round(rate("Male", ""), 1)) +
+        "%, women " + str(round(rate("Female", ""), 1)) + "%")
+for d in ["A", "B", "C", "D", "E", "F"] {
+    println(d + ": men " + str(round(rate("Male", d), 1)) +
+            "%, women " + str(round(rate("Female", d), 1)) + "%")
+}

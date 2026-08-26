@@ -1,0 +1,21 @@
+# Meta-analysis and evidence synthesis
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/evidence-synthesis.bl
+
+let effects = [0.10, 0.28, 0.05, 0.42, 0.18]
+let variances = [0.010, 0.018, 0.008, 0.030, 0.012]
+let fixed = meta_analysis(effects, variances, "fixed")
+let random = meta_analysis(effects, variances, "random")
+
+println("fixed  " + str(round(fixed.pooled_effect, 3)) +
+        " [" + str(round(fixed.ci_lower, 3)) + ", " +
+        str(round(fixed.ci_upper, 3)) + "]")
+println("random " + str(round(random.pooled_effect, 3)) +
+        " [" + str(round(random.ci_lower, 3)) + ", " +
+        str(round(random.ci_upper, 3)) + "]")
+println("I2 " + str(round(random.i_squared, 1)) +
+        "%, tau2 " + str(round(random.tau_squared, 4)))

@@ -74,11 +74,13 @@ function header(chapter) {
   ].join("\n");
 }
 
-// Numbered chapters and tutorial lessons only. The introduction and
-// "how to read" pages contain code, but a file called introduction.bl in an
-// examples folder is not an example of anything.
+// Numbered chapters, tutorial lessons, runnable workshops and advanced routes.
+// The introduction and "how to read" pages contain code, but a file called
+// introduction.bl in an examples folder is not an example of anything.
 const chapters = readChapters(srcDir)
-  .filter((chapter) => /^(ch|t)\d/.test(chapter.slug))
+  .filter((chapter) =>
+    /^(ch|t|w)\d/.test(chapter.slug) || chapter.file.startsWith("advanced/")
+  )
   .filter((chapter) =>
     chapter.blocks.some((block) => !block.norun && block.expected !== null)
   );

@@ -4,6 +4,13 @@
 what you are allowed to do with a variable depends on what kind of thing it is
 rather than on what the computer will let you type.
 
+**Start here — no maths.**
+
+- **Everyday question:** Is this column a name, an ordered label, a count or a measurement?
+- **Look first:** What one value means in the real world, including its units and codes.
+- **Useful answer:** The summaries and plots that make sense for that kind of value.
+- **It cannot do:** Turn category codes such as `1`, `2`, `3` into genuine quantities.
+
 Every method in the rest of this book expects a particular kind of variable.
 Choose the wrong one and nothing complains: the code runs, a number comes out,
 and it means nothing. This chapter is the vocabulary that stops that happening.
@@ -35,6 +42,23 @@ temperature.
 The line between discrete and continuous matters less than it seems — a count
 big enough is usually treated as continuous, and that is fine. The line between
 categorical and numeric matters enormously.
+
+## A ten-second way to classify a column
+
+Ask these questions in order:
+
+1. **Are the values names or quantities?** If they are names, the variable is
+   categorical even when the file stores `1`, `2`, `3`.
+2. **If they are names, is there a defensible order?** No gives nominal; yes
+   gives ordinal. Exactly two categories is also worth marking as binary.
+3. **If they are quantities, are they counted or measured?** Whole objects or
+   events are discrete counts; a measurement on a scale is continuous.
+4. **What are the units and what does zero mean?** This decides whether ratios,
+   logs and coefficients of variation will make sense later.
+
+Do not begin by asking which data type the software reports. Begin by completing
+the sentence “one row records ___, and this column records ___ in ___ units.”
+If that sentence is unclear, the analysis is not ready.
 
 ## The trap: categories stored as numbers
 
@@ -261,6 +285,12 @@ do about bias.
 
 The dashes are not omissions. There is no spread of a nominal variable, because
 spread measures distance and labels have none.
+
+## What to report
+
+State the observational unit, each variable's kind, measurement units, category
+codes, missing-value code and number missing. This short data dictionary makes
+every later summary easier to interpret and reproduce.
 
 ## What to remember
 

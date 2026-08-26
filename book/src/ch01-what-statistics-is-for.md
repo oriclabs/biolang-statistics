@@ -8,6 +8,17 @@ telling you how much of what you see is real.
 
 </div>
 
+<div class="first-look">
+
+**Start here — no maths.**
+
+- **Everyday question:** What can these observations safely tell me?
+- **Look first:** Who or what was measured, how they were chosen, and what is missing.
+- **Useful answer:** A clear description plus an honest statement of uncertainty.
+- **It cannot do:** Repair biased sampling, poor measurement or a missing comparison group.
+
+</div>
+
 You have some numbers. You want to say something that is true beyond those
 numbers: that this treatment works, that this difference is real, that the next
 patient will probably look like the last hundred.
@@ -15,6 +26,67 @@ patient will probably look like the last hundred.
 That step — from *the data I have* to *the thing I want to know* — is the whole
 subject. Everything in this book is a tool for taking it carefully, or a warning
 about a way of taking it badly.
+
+## The two jobs: describe and infer
+
+These jobs are related, but they answer different questions.
+
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch01-two-jobs.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 1.1.</span> Descriptive
+statistics stays with the observations that were collected. Inferential
+statistics reaches from a sample toward a wider group or process, so it must
+carry uncertainty and assumptions with it.</figcaption>
+</figure>
+
+### Descriptive statistics: what happened in this data?
+
+**The problem it solves.** A table may contain hundreds or millions of values.
+You need a truthful way to see and communicate what is in it.
+
+**Why use it.** Reading every row does not reveal the overall pattern. Counts,
+plots, a centre and a spread make the pattern visible without pretending the
+data represents anything beyond itself.
+
+**How to use it.** Check missing and impossible values, draw the observations,
+then report suitable summaries. For example: “Of the 100 participants we
+observed, 62 improved; the typical improvement was 4 points, with substantial
+person-to-person variation.”
+
+**What it solves—and what it does not.** It accurately describes those 100
+participants. It does not, by itself, say that 62% of all future patients will
+improve or that the treatment caused the improvement.
+
+### Inferential statistics: what does the sample support beyond itself?
+
+**The problem it solves.** Usually you care about more than the observations in
+the file: future patients, all products from a process, or the effect a
+treatment would have in a wider population. Measuring every case is usually
+impossible.
+
+**Why use it.** A different sample would give a different answer. Inference
+measures that sampling wobble and states what wider conclusion the design can
+support.
+
+**How to use it.** Define the wider population and the quantity of interest;
+collect a suitable sample; describe it first; then use a confidence interval,
+test or model that matches the design. Report the estimated effect and its
+uncertainty, not only a p-value.
+
+**What it solves—and what it does not.** It can turn “62 of these 100 improved”
+into an estimate with an uncertainty range for a defensible target population.
+It cannot make a convenience sample representative or turn an uncontrolled
+association into a treatment effect.
+
+| If your question says… | Job | Typical tools | Finished answer |
+|---|---|---|---|
+| “What happened in the data I collected?” | Descriptive | counts, plots, mean/median, SD/IQR | a factual summary of the observed data |
+| “What might this sample tell me about a wider population or process?” | Inferential | standard error, interval, test, regression | an estimate plus uncertainty and assumptions |
+
+Every inferential analysis begins with description. Sometimes description is
+the entire job, and no p-value is required.
 
 ## A statistical question has three parts
 
@@ -190,6 +262,46 @@ errors in published biology. No test will detect it: the arithmetic is fine, the
 question was wrong.
 
 </div>
+
+## Why there are different ways to sample
+
+A sample must represent the population relevant to the question. There is no
+single best sampling method because populations are organised differently and
+some groups are easier or more expensive to reach than others.
+
+Before choosing, write down the **sampling frame**: the actual list or process
+from which cases can be selected. “All adults in the city” is a population;
+“people listed in one online panel” is a sampling frame. A random selection from
+an incomplete frame is still incomplete.
+
+| Sampling method | Problem it solves | How it is used | Main caution |
+|---|---|---|---|
+| Simple random | Every listed individual should have a known, equal chance | Randomly select individuals from a complete frame | Hard when no complete list exists |
+| Stratified | Small but important groups might be missed | Split into groups such as age or treatment site, then sample within each | Weight groups correctly if sampled at different rates |
+| Cluster | Individuals are naturally grouped or costly to reach | Randomly choose schools, clinics or villages, then observe people inside them | People in one cluster resemble one another; they are not all independent |
+| Systematic | A long ordered list makes individual random draws inconvenient | Choose a random start, then every kth item | A repeating pattern in the list can bias the sample |
+| Convenience | Fast exploration or pilot work is needed | Use cases that are readily available | Usually supports description of those cases, not confident population inference |
+
+**Why random sampling is used.** It prevents the investigator from choosing the
+most convenient or favourable cases and gives inference a known selection
+process to reason about.
+
+**Why stratify.** A simple random sample of 100 may contain very few people from
+a group that makes up only 2% of the population. Stratification guarantees that
+the group is observed, then weighting reconstructs the population balance.
+
+**Why cluster.** Sampling 500 people spread across a country may be impossible;
+sampling people in 20 randomly selected clinics may be affordable. The saving
+comes with less independent information, so the analysis must retain clinic
+membership.
+
+The method is chosen from how the population can be reached, not from the test
+you hope to run later. Record who had no chance to enter the sample: they define
+the conclusion's boundary.
+
+The [visual sampling guide](sampling-visual-guide.md) draws SRS, systematic,
+stratified, cluster, multistage and non-probability selection side by side, and
+separates random sampling from random treatment assignment.
 
 ## What statistics cannot do
 

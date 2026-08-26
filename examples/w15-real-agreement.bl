@@ -1,0 +1,38 @@
+# Workshop 15: agreement between laboratories
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w15-real-agreement.bl
+
+import "statdata" as data
+
+let d = data.load("coop")
+let laboratory = col(d, "laboratory")
+let specimen = col(d, "specimen")
+let batch = col(d, "batch")
+let concentration = col(d, "concentration")
+fn cell_mean(l, s, b) {
+    mean(map(filter(range(0, len(concentration)), |i|
+        laboratory[i] == l and specimen[i] == s and batch[i] == b),
+        |i| concentration[i]))
+}
+
+let l1 = []
+let l2 = []
+for s in unique(specimen) {
+    for b in unique(batch) {
+        l1 = l1 + [cell_mean("L1", s, b)]
+        l2 = l2 + [cell_mean("L2", s, b)]
+    }
+}
+
+let difference = map(zip(l1, l2), |r| r[0] - r[1])
+let bias = mean(difference)
+let difference_sd = stdev(difference)
+println("paired specimen-batches " + str(len(difference)))
+println("correlation " + str(round(cor(l1, l2), 3)))
+println("bias L1-L2 " + str(round(bias, 4)))
+println("95% limits " + str(round(bias - 1.96 * difference_sd, 4)) +
+        " to " + str(round(bias + 1.96 * difference_sd, 4)))

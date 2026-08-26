@@ -182,6 +182,92 @@ record(
   reshaped = "CONSTRUCTED, not measured -- built to have matching summary statistics"
 )
 
+# --- Advanced real-data workshops -----------------------------------------
+
+# These four datasets support complete advanced workshops. They are kept out
+# of the foundation path because the design, missingness and interpretation
+# require survival, diagnostic, reliability or meta-analytic reasoning.
+if (!requireNamespace("survival", quietly = TRUE)) {
+  stop("the recommended R package 'survival' is required to export lung.csv")
+}
+lung <- survival::lung
+lung$event <- as.integer(lung$status == 2)
+lung$sex <- ifelse(lung$sex == 1, "male", "female")
+lung$status <- NULL
+record(
+  "lung", lung,
+  "Survival of 228 patients with advanced lung cancer",
+  paste(
+    "Loprinzi, C. L. et al. (1994). Prospective evaluation of prognostic",
+    "variables from patient-completed questionnaires. Journal of Clinical",
+    "Oncology 12(3), 601-607. Via survival::lung."
+  ),
+  reshaped = "status 1/2 recoded to event 0/1; sex 1/2 labelled female/male"
+)
+
+if (!requireNamespace("MASS", quietly = TRUE)) {
+  stop("the recommended R package 'MASS' is required to export biopsy and coop")
+}
+biopsy <- MASS::biopsy
+names(biopsy) <- c(
+  "id", "clump_thickness", "cell_size_uniformity", "cell_shape_uniformity",
+  "marginal_adhesion", "single_epithelial_size", "bare_nuclei",
+  "bland_chromatin", "normal_nucleoli", "mitoses", "class"
+)
+biopsy$class <- as.character(biopsy$class)
+record(
+  "biopsy", biopsy,
+  "Wisconsin breast-cancer cytology measurements and benign/malignant class",
+  paste(
+    "Wolberg, W. H. and Mangasarian, O. L. (1990). Multisurface method of",
+    "pattern separation for medical diagnosis applied to breast cytology.",
+    "PNAS 87, 9193-9196. UCI dataset DOI 10.24432/C5HP4Z; via MASS::biopsy."
+  ),
+  reshaped = "descriptive column names added; class kept as benign/malignant"
+)
+
+coop <- MASS::coop
+names(coop) <- c("laboratory", "specimen", "batch", "concentration")
+record(
+  "coop", coop,
+  "Co-operative analytical-chemistry trial across laboratories and specimens",
+  paste(
+    "Analytical Methods Committee (1987). Recommendations for the conduct",
+    "and interpretation of co-operative trials. The Analyst 112, 679-686.",
+    "Via MASS::coop."
+  ),
+  reshaped = "columns renamed descriptively; observations unchanged"
+)
+
+# The 13 trial-level 2x2 tables commonly distributed as dat.bcg (now
+# dat.colditz1994). Values are written here so regeneration does not depend on
+# an optional meta-analysis package.
+bcg <- data.frame(
+  trial = 1:13,
+  author = c(
+    "Aronson", "Ferguson and Simes", "Rosenthal et al.",
+    "Hart and Sutherland", "Frimodt-Moller et al.", "Stein and Aronson",
+    "Vandiviere et al.", "TPT Madras", "Coetzee and Berjak",
+    "Rosenthal et al.", "Comstock et al.", "Comstock and Webster",
+    "Comstock et al."
+  ),
+  year = c(1948, 1949, 1960, 1977, 1973, 1953, 1973, 1980, 1968, 1961, 1974, 1969, 1976),
+  treated_cases = c(4, 6, 3, 62, 33, 180, 8, 505, 29, 17, 186, 5, 27),
+  treated_non_cases = c(119, 300, 228, 13536, 5036, 1361, 2537, 87886, 7470, 1699, 50448, 2493, 16886),
+  control_cases = c(11, 29, 11, 248, 47, 372, 10, 499, 45, 65, 141, 3, 29),
+  control_non_cases = c(128, 274, 209, 12619, 5761, 1079, 619, 87892, 7232, 1600, 27197, 2338, 17825)
+)
+record(
+  "bcg", bcg,
+  "Thirteen trials of BCG vaccination against tuberculosis",
+  paste(
+    "Colditz, G. A. et al. (1994). Efficacy of BCG vaccine in the prevention",
+    "of tuberculosis. JAMA 271, 698-702. Trial table distributed as",
+    "metafor::dat.colditz1994 (formerly dat.bcg)."
+  ),
+  reshaped = "published trial 2x2 counts given descriptive column names"
+)
+
 # --- Provenance record -----------------------------------------------------
 
 lines <- c(

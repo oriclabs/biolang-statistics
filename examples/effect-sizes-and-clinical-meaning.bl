@@ -1,0 +1,22 @@
+# Effect size: how large is the difference?
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/effect-sizes-and-clinical-meaning.bl
+
+let control_events = 20
+let control_total = 100
+let treated_events = 12
+let treated_total = 100
+
+let control_risk = float(control_events) / control_total
+let treated_risk = float(treated_events) / treated_total
+let arr = control_risk - treated_risk
+let rr = treated_risk / control_risk
+
+println("absolute reduction " + str(round(arr, 3)))
+println("relative risk     " + str(round(rr, 3)))
+println("relative reduction " + str(round(1 - rr, 3)))
+println("NNT                " + str(ceil(1 / arr)))

@@ -3,7 +3,7 @@
 Every dataset the book uses, where it came from, and any reshaping applied.
 Regenerate with `Rscript scripts/export-datasets.R`.
 
-Exported 2026-08-21 with R version 4.6.1 (2026-06-24 ucrt).
+Exported 2026-08-22 with R version 4.5.2 (2025-10-31 ucrt).
 
 | File | Rows | Contents | Source | Reshaping |
 |---|---:|---|---|---|
@@ -22,3 +22,7 @@ Exported 2026-08-21 with R version 4.6.1 (2026-06-24 ucrt).
 | `haireye.csv` | 32 | Hair and eye colour of statistics students, by sex | Snee, R. D. (1974). The American Statistician 28, 9-12. Via R datasets::HairEyeColor. | 3-way contingency table flattened to one row per cell with Freq |
 | `iris.csv` | 150 | Sepal and petal measurements for 150 iris flowers of three species | Anderson, E. (1935). The irises of the Gaspe Peninsula; used by Fisher, R. A. (1936). Annals of Eugenics 7, 179-188. Via R datasets::iris. | none |
 | `anscombe.csv` | 11 | Anscombe's quartet: four constructed x/y pairs with identical summaries | Anscombe, F. J. (1973). Graphs in statistical analysis. The American Statistician 27, 17-21. Via R datasets::anscombe. | CONSTRUCTED, not measured -- built to have matching summary statistics |
+| `lung.csv` | 228 | Survival of 228 patients with advanced lung cancer | Loprinzi, C. L. et al. (1994). Prospective evaluation of prognostic variables from patient-completed questionnaires. Journal of Clinical Oncology 12(3), 601-607. Via survival::lung. | status 1/2 recoded to event 0/1; sex 1/2 labelled female/male |
+| `biopsy.csv` | 699 | Wisconsin breast-cancer cytology measurements and benign/malignant class | Wolberg, W. H. and Mangasarian, O. L. (1990). Multisurface method of pattern separation for medical diagnosis applied to breast cytology. PNAS 87, 9193-9196. UCI dataset DOI 10.24432/C5HP4Z; via MASS::biopsy. | descriptive column names added; class kept as benign/malignant |
+| `coop.csv` | 252 | Co-operative analytical-chemistry trial across laboratories and specimens | Analytical Methods Committee (1987). Recommendations for the conduct and interpretation of co-operative trials. The Analyst 112, 679-686. Via MASS::coop. | columns renamed descriptively; observations unchanged |
+| `bcg.csv` | 13 | Thirteen trials of BCG vaccination against tuberculosis | Colditz, G. A. et al. (1994). Efficacy of BCG vaccine in the prevention of tuberculosis. JAMA 271, 698-702. Trial table distributed as metafor::dat.colditz1994 (formerly dat.bcg). | published trial 2x2 counts given descriptive column names |

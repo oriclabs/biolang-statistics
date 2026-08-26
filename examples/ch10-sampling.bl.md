@@ -4,6 +4,23 @@
 would have come out differently with a different sample — and the whole of
 statistical inference is about predicting how differently.
 
+**Start here — no maths.**
+
+- **Everyday question:** If I repeated this study with different people or observations, how much would my answer change?
+- **Look first:** The number of independent observations and how variable they are.
+- **Useful answer:** The standard error: the expected wobble of an estimate across repeated samples.
+- **It cannot do:** Measure bias. Repeating a biased sampling method repeats the bias.
+
+that are easy to mix up. The raw observations have an SD. One sample produces
+one estimate. The hypothetical estimates from repeated samples form a sampling
+distribution whose width is the standard error.</figcaption>
+
+Keep the nouns separate: a **population distribution** describes individuals;
+a **sample distribution** is the individuals actually observed; a **sampling
+distribution** describes how an estimate would vary if the whole study were
+repeated. The central limit theorem concerns the third one. It does not claim
+that the raw data becomes normal.
+
 You have a sample. You compute its mean. You write the number down.
 
 Someone else, measuring the same thing on a different day with a different
@@ -88,7 +105,7 @@ the lower strip is a tidy bell shape centred on 70.9.
 That is the central limit theorem, and seeing it happen is worth more than the
 statement of it.
 
-## How much narrower? The √n rule
+## How much narrower? A useful √n rule
 
 The spread of the sample mean falls as the square root of the sample size:
 
