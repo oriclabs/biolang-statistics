@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "reference": "https://bdsr.stephenturner.us/stats.html",
+  "checked": "2026-08-27",
+  "datasetSha256": "82150bdf7d167e56e5f68552f49b6de85a1abfac2396ab5642bd90c945488c81",
+  "metrics": [
+    {"name": "dimensions", "biolang": [5000, 32], "reference": [5000, 32], "status": "exact"},
+    {"name": "mean age", "biolang": 36.708, "reference": 36.708, "status": "exact"},
+    {"name": "adult age by gender Welch t", "biolang": 1.9122057083, "reference": 1.9122, "status": "rounded match"},
+    {"name": "adult age by gender p", "biolang": 0.055927017, "reference": 0.05593, "status": "rounded match"},
+    {"name": "alcohol by relationship Wilcoxon p", "biolang": 0.0001658551, "reference": 0.0001659, "status": "rounded match"},
+    {"name": "weight-height intercept", "biolang": -73.7058963, "reference": -73.70590, "status": "rounded match"},
+    {"name": "weight-height slope", "biolang": 0.9199613842, "reference": 0.91996, "status": "rounded match"},
+    {"name": "race-insurance chi square", "biolang": 323.3016487, "reference": 323.3, "status": "rounded match"},
+    {"name": "two-sample power required n", "biolang": 8, "reference": 8.764711, "status": "known approximation difference", "note": "BioLang uses a normal approximation; R pwr uses a noncentral-t solution."}
+  ]
+}

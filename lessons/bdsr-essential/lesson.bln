@@ -1,0 +1,139 @@
+# Essential statistics with NHANES
+
+This optional lab follows practical questions from the BDSR essential-statistics chapter using independently written BioLang. Add or remove it from Studio without changing Studio itself.
+
+Select **Prepare** for both declared files before running. Studio verifies their exact size and SHA-256.
+
+## Inspect before analysing
+
+Each row is a person and each column is a measurement or label. Confirm that assumption and consult the dictionary before choosing a method.
+
+```biolang
+let nhanes = read_csv("nhanes.csv")
+let dictionary = read_csv("nhanes_dd.csv")
+println({people: nrow(nhanes), variables: ncol(nhanes)})
+head(nhanes, 6)
+```
+
+```biolang
+head(dictionary, 12)
+```
+
+## Centre, spread, and missing values
+
+The mean is the equal-share centre; the median is the halfway value after sorting. SD is a typical distance from the mean. Variance is SD squared, so it has squared units.
+
+```biolang
+let age = nhanes |> col("Age")
+let observed_pulse = nhanes |> drop_null("Pulse") |> col("Pulse")
+let observed_income = nhanes |> drop_null("Income") |> col("Income")
+{
+    age: summary(age),
+    age_q1: quantile(age, 0.25),
+    age_q3: quantile(age, 0.75),
+    mean_pulse: mean(observed_pulse),
+    income_variance: variance(observed_income),
+    income_sd: stdev(observed_income)
+}
+```
+
+The numeric summary reports how many non-missing observations it used. Missing values are unknown measurements, not zeros.
+
+```biolang
+{
+    all_rows: nrow(nhanes),
+    bmi_observed: summary(nhanes |> col("BMI")).count,
+    income_observed: summary(nhanes |> col("Income")).count
+}
+```
+
+## Look at shape
+
+The BMI histogram reveals a long right tail and extreme observations. Bin width changes the appearance, so use the plot as a diagnostic view rather than proof of a distribution.
+
+```biolang
+histogram(nhanes |> col("BMI"), {
+    bins: 30, format: "svg",
+    title: "BMI: one main mound with a long right tail",
+    x_label: "BMI (kg/m²)", y_label: "People"
+})
+```
+
+```biolang
+histogram(nhanes |> col("Age"), {
+    bins: 30, format: "svg",
+    title: "Age: children and adults are both present",
+    x_label: "Age (years)", y_label: "People"
+})
+```
+
+## Compare two independent groups
+
+Among adults, the female and male groups contain different people. Welch's test compares their means without assuming equal variance.
+
+```biolang
+let adults = nhanes |> filter(|row| row.Age >= 18)
+let female_age = adults |> filter(|row| row.Gender == "female") |> col("Age")
+let male_age = adults |> filter(|row| row.Gender == "male") |> col("Age")
+ttest(female_age, male_age, {variance: "welch"})
+```
+
+The estimated difference is about 1.10 years; the 95% interval crosses zero and p≈0.0559. This is weak evidence against equal population means, not proof of equality.
+
+## Use ranks when the data story calls for them
+
+Alcohol days are skewed and tied at common values. A rank-sum test asks whether observations in one group tend to rank above the other; it is not simply a test of means.
+
+```biolang
+let alcohol = adults |> drop_null("RelationshipStatus") |> drop_null("AlcoholYear")
+let committed = alcohol |> filter(|row| row.RelationshipStatus == "Committed") |> col("AlcoholYear")
+let single = alcohol |> filter(|row| row.RelationshipStatus == "Single") |> col("AlcoholYear")
+histogram(alcohol |> col("AlcoholYear"), {
+    bins: 35, format: "svg",
+    title: "Alcohol days per year: skew and many ties",
+    x_label: "Days in the previous year", y_label: "People"
+})
+```
+
+```biolang
+wilcoxon(committed, single, {method: "normal", continuity: true})
+```
+
+The p-value is about 0.000166, matching the published R calculation after selecting the same approximation and correction. Effect size and the distributions still matter.
+
+## Describe a continuous relationship
+
+```biolang
+let height_weight = adults |> drop_null("Height") |> drop_null("Weight")
+stats_relationship_plot(
+    height_weight |> col("Height"), height_weight |> col("Weight"),
+    {title: "Adult height and weight", x_label: "Height (cm)", y_label: "Weight (kg)"}
+)
+```
+
+```biolang
+lm(height_weight |> col("Height"), height_weight |> col("Weight"))
+```
+
+The fitted slope is about 0.920 kg/cm and R²≈0.203. This is association within the observed range—not causation, and not permission to extrapolate to impossible heights.
+
+## Compare two categorical labels
+
+```biolang
+let race_insured = adults |> drop_null("Race") |> drop_null("Insured") |> cross_tab("Race", "Insured")
+race_insured
+```
+
+```biolang
+chi_square_contingency(race_insured |> drop_cols("Race"))
+```
+
+The chi-square statistic is about 323.30 with 5 degrees of freedom. It describes association in this teaching extract; it neither identifies a cause nor replaces survey-weighted analysis of original NHANES.
+
+## Plan sample size openly
+
+```biolang
+power_t_test(1.0 / 0.7, 0.05, 0.8)
+```
+
+BioLang currently returns 8 per group from a normal approximation. R `pwr.t.test` uses a noncentral-t solution and returns 8.764711, rounded up to 9. The validation record marks this as a known difference.
