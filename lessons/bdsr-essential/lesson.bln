@@ -51,6 +51,8 @@ The numeric summary reports how many non-missing observations it used. Missing v
 
 ## Look at shape
 
+**Figure provenance:** Every chart below is rendered independently by BioLang from the checksum-verified, source-hosted BDSR teaching data. No plot image, plotting code, or rendered figure from the original BDSR chapter is included. See the attribution above for the original chapter, author, repository, and licence.
+
 The BMI histogram reveals a long right tail and extreme observations. Bin width changes the appearance, so use the plot as a diagnostic view rather than proof of a distribution.
 
 ```biolang
@@ -58,6 +60,26 @@ histogram(nhanes |> col("BMI"), {
     bins: 30, format: "svg",
     title: "BMI: one main mound with a long right tail",
     x_label: "BMI (kg/m²)", y_label: "People"
+})
+```
+
+The same body weights can be displayed in kilograms or pounds. Changing units moves the horizontal scale but must not change the distribution's shape. More bins reveal finer structure but can also exaggerate noise.
+
+```biolang
+let observed_weight = nhanes |> drop_null("Weight") |> col("Weight")
+histogram(observed_weight, {
+    bins: 30, format: "svg",
+    title: "Body weight in kilograms",
+    x_label: "Weight (kg)", y_label: "People"
+})
+```
+
+```biolang
+let weight_pounds = observed_weight |> map(|value| value * 2.2)
+histogram(weight_pounds, {
+    bins: 80, format: "svg",
+    title: "The same body weights in pounds, with finer bins",
+    x_label: "Weight (lb)", y_label: "People"
 })
 ```
 
@@ -103,6 +125,16 @@ wilcoxon(committed, single, {method: "normal", continuity: true})
 
 The p-value is about 0.000166, matching the published R calculation after selecting the same approximation and correction. Effect size and the distributions still matter.
 
+The source chapter also uses a boxplot to compare BMI across smoking-status groups. BioLang's grouped diagnostic adds lightly jittered observations so group size, overlap, and unusual values remain visible instead of reducing each group to five summary numbers.
+
+```biolang
+let smoking_bmi = adults |> drop_null("SmokingStatus") |> drop_null("BMI")
+stats_group_plot(
+    smoking_bmi |> col("BMI"), smoking_bmi |> col("SmokingStatus"),
+    {title: "Adult BMI by smoking status", y_label: "BMI (kg/m^2)"}
+)
+```
+
 ## Describe a continuous relationship
 
 ```biolang
@@ -113,8 +145,24 @@ stats_relationship_plot(
 )
 ```
 
+The original chapter also colours an exploratory height-weight scatterplot by gender. The current BioLang relationship diagnostic fits the complete sample; this separate grouped view makes the gender comparison explicit without pretending it is the same graphical encoding.
+
+```biolang
+stats_group_plot(
+    height_weight |> col("Weight"), height_weight |> col("Gender"),
+    {title: "Adult weight by gender", y_label: "Weight (kg)"}
+)
+```
+
 ```biolang
 lm(height_weight |> col("Height"), height_weight |> col("Weight"))
+```
+
+```biolang
+stats_linear_diagnostic_plot(
+    height_weight |> col("Height"), height_weight |> col("Weight"),
+    {view: "residuals", title: "Height-weight model: residuals versus fitted"}
+)
 ```
 
 The fitted slope is about 0.920 kg/cm and R²≈0.203. This is association within the observed range—not causation, and not permission to extrapolate to impossible heights.
@@ -124,6 +172,16 @@ The fitted slope is about 0.920 kg/cm and R²≈0.203. This is association withi
 ```biolang
 let race_insured = adults |> drop_null("Race") |> drop_null("Insured") |> cross_tab("Race", "Insured")
 race_insured
+```
+
+The BDSR chapter uses a mosaic plot. BioLang renders the same contingency counts as a labelled heatmap: colour and printed values encode cell counts, whereas a mosaic uses rectangle area. The statistical table is the same; the visual encoding is intentionally different.
+
+```biolang
+heatmap(race_insured |> drop_cols("Race"), {
+    row_labels: race_insured |> col("Race"),
+    title: "Race and insurance: contingency counts",
+    legend_title: "People", show_values: true, format: "svg"
+})
 ```
 
 ```biolang

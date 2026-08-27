@@ -14,5 +14,16 @@
     {"name": "weight-height slope", "biolang": 0.9199613842, "reference": 0.91996, "status": "rounded match"},
     {"name": "race-insurance chi square", "biolang": 323.3016487, "reference": 323.3, "status": "rounded match"},
     {"name": "two-sample power required n", "biolang": 8, "reference": 8.764711, "status": "known approximation difference", "note": "BioLang uses a normal approximation; R pwr uses a noncentral-t solution."}
+  ],
+  "visuals": [
+    {"question": "BMI distribution", "biolang": "30-bin histogram", "status": "same statistical view, independently rendered"},
+    {"question": "weight in kg and lb", "biolang": "30-bin kg and 80-bin lb histograms", "status": "same statistical views, independently rendered"},
+    {"question": "age distribution", "biolang": "30-bin histogram", "status": "same statistical view, independently rendered"},
+    {"question": "alcohol-use distribution", "biolang": "35-bin histogram", "status": "same statistical view, independently rendered"},
+    {"question": "BMI by smoking status", "biolang": "grouped box-and-jitter diagnostic", "status": "BioLang enhancement; not copied geometry"},
+    {"question": "height and weight", "biolang": "scatterplot with fitted relationship", "status": "same statistical view, independently rendered"},
+    {"question": "gender in height-weight exploration", "biolang": "separate grouped weight diagnostic", "status": "different encoding, disclosed in notebook"},
+    {"question": "linear-model diagnostics", "biolang": "residuals-versus-fitted plot", "status": "same diagnostic question, independently rendered"},
+    {"question": "race and insurance contingency", "biolang": "labelled count heatmap", "status": "different encoding from BDSR mosaic plot, disclosed in notebook"}
   ]
 }
