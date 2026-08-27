@@ -1,6 +1,8 @@
 # Essential statistics with NHANES
 
-This optional lab follows practical questions from the BDSR essential-statistics chapter using independently written BioLang. Add or remove it from Studio without changing Studio itself.
+This optional lab is an independent BioLang companion to Stephen D. Turner's [Essential statistics](https://bdsr.stephenturner.us/stats.html) chapter in *Biological Data Science with R* (BDSR). The [canonical BDSR source](https://github.com/stephenturner/bdsr) is copyright © 2019 Stephen D. Turner, Ph.D. and licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). OriClabs independently wrote this notebook's BioLang code, explanations, and figures; the upstream BDSR text, R code, and figures are not included or relicensed under MIT. This is not an official BDSR publication or endorsement.
+
+Use the linked BDSR chapter for the original R lesson and its surrounding explanation. This notebook focuses on learning the same statistical ideas through BioLang and records where its numerical methods differ.
 
 Select **Prepare** for both declared files before running. Studio verifies their exact size and SHA-256.
 

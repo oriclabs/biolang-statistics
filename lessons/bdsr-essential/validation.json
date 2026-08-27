@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "reference": "https://bdsr.stephenturner.us/stats.html",
+  "attribution": "Stephen D. Turner, Ph.D., Biological Data Science with R — Essential statistics, © 2019, CC BY-NC 4.0, https://github.com/stephenturner/bdsr. Independent OriClabs BioLang implementation; upstream prose, R code, and figures are not included or relicensed.",
   "checked": "2026-08-27",
   "datasetSha256": "82150bdf7d167e56e5f68552f49b6de85a1abfac2396ab5642bd90c945488c81",
   "metrics": [
