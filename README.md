@@ -70,6 +70,11 @@ the lightweight local browser editor:
 bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
+Or choose the downloaded workbook at
+[lang.bio/notebook](https://lang.bio/notebook/). BioLang does not ship these
+datasets: the browser downloads the versioned `statdata` bundle from this
+repository only when a workbook imports it.
+
 Or execute it from beginning to end with
 `bl notebook workbooks/w01-paired-clinical.bln`. See
 [`workbooks/README.md`](workbooks/README.md) for all sixteen.
@@ -93,6 +98,7 @@ node scripts/build-figures.mjs --check      # figures match their scripts
 node scripts/build-data-pages.mjs --check   # dataset pages match the CSVs
 node scripts/build-examples.mjs --check     # examples match the chapters
 node scripts/build-workbooks.mjs --check    # workshop notebooks match the chapters
+node scripts/build-browser-bundle.mjs --check # optional browser data matches statdata
 ```
 
 The first exists because a draft chapter once quoted a standard deviation that

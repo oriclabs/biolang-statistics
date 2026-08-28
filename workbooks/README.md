@@ -10,13 +10,17 @@ Open a workbook in the local browser editor:
 bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
+You can also open [lang.bio/notebook](https://lang.bio/notebook/), choose
+a downloaded `.bln` file, and run it without installing BioLang. The page
+downloads the small `statdata` bundle only when a workbook imports it.
+
 Or run it from beginning to end in a terminal:
 
 ```powershell
 bl notebook workbooks/w01-paired-clinical.bln
 ```
 
-Run commands from the repository root so BioLang can find
+Native CLI commands should run from the repository root so BioLang can find
 `packages/statdata`. An installed release also needs the `statistics`
 package for advanced exercises; use `bl install statistics` when it is not
 already bundled.

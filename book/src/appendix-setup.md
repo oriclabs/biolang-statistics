@@ -119,6 +119,12 @@ browser page:
 bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
+Without installing BioLang, open
+[lang.bio/notebook](https://lang.bio/notebook/), choose a downloaded workbook,
+and run it there. The browser fetches this repository's small `statdata`
+bundle only after a workbook imports it. The datasets are not compiled into or
+shipped with `bl`.
+
 Running a later cell automatically executes any earlier cells it needs, so a
 setup variable is not missing merely because you began halfway down the page.
 Use `bl notebook workbooks/w01-paired-clinical.bln` for a terminal run. The

@@ -174,15 +174,18 @@ let race_insured = adults |> drop_null("Race") |> drop_null("Insured") |> cross_
 race_insured
 ```
 
-The BDSR chapter uses a mosaic plot. BioLang renders the same contingency counts as a labelled heatmap: colour and printed values encode cell counts, whereas a mosaic uses rectangle area. The statistical table is the same; the visual encoding is intentionally different.
+The BDSR chapter uses a mosaic plot, so this companion now uses the same visual idea. The width of each race group shows its share of adults; each coloured slice then shows the insured split inside that group. Multiply the width by the slice height and you get that cell's share of the full table.
 
 ```biolang
-heatmap(race_insured |> drop_cols("Race"), {
-    row_labels: race_insured |> col("Race"),
-    title: "Race and insurance: contingency counts",
-    legend_title: "People", show_values: true, format: "svg"
+mosaic_plot(race_insured, {
+    row: "Race",
+    title: "Race and insurance",
+    subtitle: "Area shows people; colour shows insurance category",
+    view: "count", show_values: true, format: "svg"
 })
 ```
+
+Use `{shade: "residual"}` when the question changes from “how many?” to “which cells drive the association?”. Blue and red then show fewer or more people than independence would predict. Keep the ordinary category colours for a first reading because they are easier to explain.
 
 ```biolang
 chi_square_contingency(race_insured |> drop_cols("Race"))
