@@ -19,13 +19,19 @@ import { dirname, join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const packageRoot = join(root, "packages", "statdata");
-const nativeSource = readFileSync(join(packageRoot, "src", "mod.bl"), "utf8");
+const nativeSource = readText(join(packageRoot, "src", "mod.bl"));
 const datasetRoot = join(packageRoot, "datasets");
 const output = join(root, "browser", "statdata.json");
 const checkOnly = process.argv.includes("--check");
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
+}
+
+// Git may materialize text files with CRLF on Windows and LF elsewhere. The
+// browser artifact and its integrity hashes must not depend on the builder OS.
+function readText(path) {
+  return readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 }
 
 function extractFunction(source, name) {
@@ -85,7 +91,7 @@ const files = Object.fromEntries(
   readdirSync(datasetRoot)
     .filter(name => name.endsWith(".csv"))
     .sort((left, right) => left.localeCompare(right))
-    .map(name => [`statdata/${name}`, readFileSync(join(datasetRoot, name), "utf8")]),
+    .map(name => [`statdata/${name}`, readText(join(datasetRoot, name))]),
 );
 const declaredNames = [...extractFunction(nativeSource, "names").matchAll(/"([^"]+)"/g)]
   .map(match => match[1])
@@ -102,10 +108,10 @@ const fileHashes = Object.fromEntries(
   Object.entries(files).map(([name, contents]) => [name, sha256(contents)]),
 );
 const packageVersion = /version\s*=\s*"([^"]+)"/.exec(
-  readFileSync(join(packageRoot, "biolang.toml"), "utf8"),
+  readText(join(packageRoot, "biolang.toml")),
 )?.[1] || "unknown";
-const provenance = readFileSync(join(packageRoot, "PROVENANCE.md"), "utf8");
-const thirdPartyNotices = readFileSync(join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+const provenance = readText(join(packageRoot, "PROVENANCE.md"));
+const thirdPartyNotices = readText(join(root, "THIRD_PARTY_NOTICES.md"));
 
 const payload = {
   schema: 1,
