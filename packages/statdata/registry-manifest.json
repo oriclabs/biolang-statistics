@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "package",
+  "id": "oriclabs/statdata",
+  "version": "0.1.0",
+  "title": "Statistics teaching datasets",
+  "summary": "Versioned real-world datasets used by Statistics, Plainly, with source and transformation provenance.",
+  "entry": "biolang.toml",
+  "source": {
+    "repository": "https://github.com/oriclabs/biolang-statistics",
+    "provenance": "PROVENANCE.md"
+  },
+  "licence": {
+    "code": "MIT",
+    "data": "Source-specific terms recorded in PROVENANCE.md"
+  },
+  "validation": {
+    "evidence": "../../book/src/appendix-validation.md",
+    "method": "Generated examples and figures are checked for drift; 295 reported quantities are independently cross-checked with R."
+  }
+}
