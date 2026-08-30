@@ -79,6 +79,12 @@ Or execute it from beginning to end with
 `bl notebook workbooks/w01-paired-clinical.bln`. See
 [`workbooks/README.md`](workbooks/README.md) for all sixteen.
 
+Installable, registry-discovered teaching collections are maintained in
+[`biolang-lessons`](https://github.com/oriclabs/biolang-lessons), grouped by
+subject. This repository keeps the statistics package, its reference book, and
+the workbooks generated directly from that book; it no longer owns standalone
+Studio lesson packages.
+
 Examples begin `import "statdata" as data`, which resolves because the package
 sits in `packages/`. From elsewhere, point at the data:
 

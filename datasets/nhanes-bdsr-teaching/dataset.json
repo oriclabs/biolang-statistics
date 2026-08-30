@@ -14,14 +14,14 @@
   "access": {
     "kind": "public",
     "requiresAcceptance": false,
-    "termsUrl": "https://bdsr.stephenturner.us/stats.html"
+    "termsUrl": "https://www.cdc.gov/nchs/policy/data-user-agreement.html"
   },
   "source": {
     "accession": "NHANES-2011-2012-BDSR-RESAMPLE",
     "landingPage": "https://bdsr.stephenturner.us/stats.html",
     "citation": "CDC National Health and Nutrition Examination Survey; resampled teaching extract distributed with Biological Data Science with R.",
-    "licence": "Source terms apply",
-    "rights": "Referenced from the BDSR source host and downloaded on demand. This registry entry does not redistribute or relicense the data."
+    "licence": "CDC/NCHS public-use terms; BDSR derivative licence not stated",
+    "rights": "CDC/NCHS materials are generally public domain with citation requested; public-use data are limited to statistical reporting and analysis. The resampled teaching derivative is referenced from the BDSR source host because no explicit derivative licence was located. This entry does not redistribute or relicense it."
   },
   "files": [
     {
