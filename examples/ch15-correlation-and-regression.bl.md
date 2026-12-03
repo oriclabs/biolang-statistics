@@ -49,8 +49,10 @@ println("slope     " + str(round(fit.slope, 4)))
 println("intercept " + str(round(fit.intercept, 4)))
 println("r_squared " + str(round(fit.r_squared, 4)))
 println("slope std error " + str(round(fit.std_error, 4)))
-println("slope 95% CI    " + str(round(fit.slope - 1.96 * fit.std_error, 2)) +
-        " to " + str(round(fit.slope + 1.96 * fit.std_error, 2)))
+let t = qt(0.975, len(e) - 2)
+println("t multiplier    " + str(round(t, 3)))
+println("slope 95% CI    " + str(round(fit.slope - t * fit.std_error, 2)) +
+        " to " + str(round(fit.slope + t * fit.std_error, 2)))
 println("r times r       " + str(round(cor(e, w) * cor(e, w), 4)))
 println("eruptions from  " + str(min(e)) + " to " + str(max(e)) + " minutes")
 ```
@@ -63,8 +65,10 @@ means something.
 The slope is an estimate, so it has a standard error and an interval like any
 other. The recipe is [chapter 11's](ch11-confidence-intervals.md): slope ± about
 two standard errors. The standard error is 0.31, so the interval is 10.11 to
-11.35 minutes of waiting per minute of eruption. (The multiplier used is the
-normal 1.96; with 272 points the t multiplier is practically the same.)
+11.35 minutes of waiting per minute of eruption. The exact multiplier comes
+from the t distribution: `qt(0.975, n − 2)`, where the 2 is the two numbers the
+line estimated (slope and intercept). With 272 points it is 1.969, barely above
+the 1.96 of a very large sample; with 10 points it would be 2.31.
 
 **Intercept** is the predicted wait after an eruption lasting zero minutes,
 which is not a thing that happens. Intercepts are frequently meaningless on

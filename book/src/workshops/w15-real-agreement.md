@@ -88,6 +88,8 @@ These are **limits of agreement**: the average difference plus and minus 1.96
 standard deviations of the differences. About 95% of the time, the two
 laboratories measuring the same specimen should differ by an amount inside this
 range — here from 1.29 g/kg lower to 0.54 g/kg higher.
+`stat.limits_of_agreement(l1, l2)` from the statistics package returns the same
+bias and limits in one call, with an interval for each.
 
 ## 5. Decision
 

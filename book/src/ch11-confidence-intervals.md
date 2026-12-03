@@ -363,10 +363,29 @@ std error  0.0204
 way.
 
 That comes with two warnings. The approximation is poor when p is near 0 or 1,
-or when n is small. The **Wilson interval**, a corrected version of the same
-idea that most statistical software offers, is the better choice there. And an interval for a proportion
-can extend below 0 or above 1, which is a signal you are using the wrong method,
-not a discovery about the world.
+or when n is small. And it can produce an interval that extends below 0 or
+above 1, which is a signal you are using the wrong method, not a discovery
+about the world. The **Wilson interval**, a corrected version of the same idea,
+is the better choice in both cases. Suppose 9 of 10 patients respond:
+
+```bio
+import "statistics" as stat
+
+let simple = stat.proportion_ci(9, 10, {method: "wald"})
+let wilson = stat.proportion_ci(9, 10)
+println("simple " + str(round(simple.lower, 3)) + " to " + str(round(simple.upper, 3)))
+println("Wilson " + str(round(wilson.lower, 3)) + " to " + str(round(wilson.upper, 3)))
+```
+
+```text
+simple 0.714 to 1.086
+Wilson 0.596 to 0.982
+```
+
+The simple interval claims the response rate could exceed 100%. Wilson's stays
+inside the possible range and reaches further down, which is the honest reading
+of ten patients. With the 470 women above, the two agree to within half a
+percentage point.
 
 ## What to remember
 

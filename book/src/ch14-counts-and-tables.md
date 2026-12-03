@@ -156,6 +156,10 @@ println("odds ratio      " + str(round(odds_ratio, 2)) + "   95% CI " +
         str(round(exp(log(odds_ratio) - 1.96 * se_log_or), 2)) + " to " + str(round(exp(log(odds_ratio) + 1.96 * se_log_or), 2)))
 ```
 
+The formulas are written out so you can see them once. In your own work,
+`stat.risk_comparison(344, 126, 367, 1364)` from the statistics package returns
+all three measures with these intervals in one call.
+
 ```text
 risk difference 0.52   95% CI 0.475 to 0.564
 relative risk   3.45   95% CI 3.1 to 3.84

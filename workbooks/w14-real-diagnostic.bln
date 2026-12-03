@@ -78,14 +78,14 @@ Each sensitivity and specificity is a proportion from a limited number of
 samples, so it needs an interval. The **Wilson interval** is a standard 95%
 interval for a proportion that cannot stray below 0 or above 1, which the
 simpler plus-and-minus formula can do when a proportion is close to 1.
+`stat.proportion_ci` computes it.
 
 ```biolang
+import "statistics" as stat
+
 fn wilson(x, n) {
-    let z = 1.96
-    let p = float(x) / n
-    let centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    let half = z * sqrt(p * (1 - p) / n + z * z / (4.0 * n * n)) / (1 + z * z / n)
-    str(round(centre - half, 3)) + " to " + str(round(centre + half, 3))
+    let ci = stat.proportion_ci(x, n)
+    str(round(ci.lower, 3)) + " to " + str(round(ci.upper, 3))
 }
 
 let n_malignant = sum(map(malignant, |m| if m { 1 } else { 0 }))

@@ -126,6 +126,10 @@ println("odds ratio      " + str(round(odds_ratio, 2)) + "   95% CI " +
         str(round(exp(log(odds_ratio) - 1.96 * se_log_or), 2)) + " to " + str(round(exp(log(odds_ratio) + 1.96 * se_log_or), 2)))
 ```
 
+The formulas are written out so you can see them once. In your own work,
+`stat.risk_comparison(344, 126, 367, 1364)` from the statistics package returns
+all three measures with these intervals in one call.
+
 - **Risk difference:** between 48 and 56 more survivors per hundred women than
   per hundred men.
 - **Relative risk:** women were between 3.1 and 3.8 times as likely to survive.

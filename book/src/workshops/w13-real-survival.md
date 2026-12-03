@@ -94,6 +94,7 @@ let rows = map(range(0, len(time)), |i| [age10[i], male[i]])
 let cox = cox_ph(time, event, rows)
 println("Cox HR per 10 years " + str(round(exp(cox.coefficients[0]), 3)))
 println("Cox HR male vs female " + str(round(exp(cox.coefficients[1]), 3)))
+println("concordance " + str(round(cox.concordance, 3)))
 ```
 
 ```text
@@ -102,12 +103,19 @@ median days: all 310.0, female 426.0, male 270.0
 log-rank chi-square 10.327, p 0.001311
 Cox HR per 10 years 1.185
 Cox HR male vs female 1.67
+concordance 0.603
 ```
 
 The median is the first event time at which estimated survival reaches 0.5.
 The **log-rank test** compares two whole survival curves: its p-value answers
 whether curves this far apart would be surprising if women and men shared one
 curve.
+
+The **concordance** asks how well the model orders patients: take two patients
+where one is known to have died first, and it is the share of such pairs in
+which the model gave the earlier death the higher risk. 0.5 is a coin toss and
+1 is perfect, so age and sex alone order these patients only a little better
+than chance.
 
 The **hazard** is the rate at which deaths occur among patients still alive at
 that moment. A **hazard ratio** divides one group’s hazard by another’s: 1 means
@@ -116,18 +124,16 @@ estimates hazard ratios for several variables at once, and assumes
 **proportional hazards**: each ratio stays the same throughout follow-up.
 Hazard ratios are not ratios of median survival times.
 
-`cox_ph` returns the ratios without their uncertainty. The statistics
-package fits the same model and adds a standard error and a 95% interval for
-each one.
+An estimated ratio needs its uncertainty. `cox_ph` returns a 95% interval for
+each one. (The statistics package's `stat.cox_diagnostics` fits the same model
+and adds residuals and a check of the proportional-hazards assumption.)
 
 ```bio
-import "statistics" as stat
-
-let detail = stat.cox_diagnostics(time, event, table({age10: age10, male: male}))
-for row in detail.coefficients {
-    println(row.name + ": HR " + str(round(row.hazard_ratio, 3)) +
-            ", 95% CI " + str(round(row.hazard_ratio_lower, 3)) +
-            " to " + str(round(row.hazard_ratio_upper, 3)))
+let names = ["age10", "male"]
+for i in [0, 1] {
+    println(names[i] + ": HR " + str(round(cox.hazard_ratios[i], 3)) +
+            ", 95% CI " + str(round(cox.hazard_ratio_lower[i], 3)) +
+            " to " + str(round(cox.hazard_ratio_upper[i], 3)))
 }
 ```
 

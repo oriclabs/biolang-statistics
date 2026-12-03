@@ -55,8 +55,9 @@ println("eruptions " + str(n) + ", lasting " + str(min(e)) + " to " +
 println("intercept " + str(round(fit.intercept, 2)) + " minutes")
 println("slope     " + str(round(fit.slope, 2)) +
         " minutes of waiting per minute of eruption")
-println("95% CI    " + str(round(fit.slope - 1.96 * fit.std_error, 2)) +
-        " to " + str(round(fit.slope + 1.96 * fit.std_error, 2)))
+let t = qt(0.975, n - 2)
+println("95% CI    " + str(round(fit.slope - t * fit.std_error, 2)) +
+        " to " + str(round(fit.slope + t * fit.std_error, 2)))
 println("R2        " + str(round(fit.r_squared, 3)))
 ```
 
@@ -70,8 +71,8 @@ R2        0.811
 
 Each extra minute of eruption goes with about 10.7 more minutes of waiting, and
 the interval, 10.11 to 11.35, is narrow. `fit.std_error` is the standard error
-of the slope; with 272 eruptions, plus and minus 1.96 standard errors is an
-accurate enough 95% interval. The intercept is the predicted wait after an
+of the slope, and `qt(0.975, n - 2)` is the multiplier for a 95% interval: 1.97
+here, and larger for a smaller sample. The intercept is the predicted wait after an
 eruption of zero minutes, which nobody observed, so it has no meaning by itself.
 
 Now check the residuals, each observed wait minus the wait the line predicts.
@@ -129,17 +130,17 @@ let se_new = s * sqrt(1 + 1.0 / n + (x0 - xbar) * (x0 - xbar) / sxx)
 println("predicted wait after a 4-minute eruption " +
         str(round(predicted, 1)) + " minutes")
 println("95% interval for the average wait " +
-        str(round(predicted - 1.96 * se_line, 1)) + " to " +
-        str(round(predicted + 1.96 * se_line, 1)))
+        str(round(predicted - t * se_line, 1)) + " to " +
+        str(round(predicted + t * se_line, 1)))
 println("95% interval for one new wait     " +
-        str(round(predicted - 1.96 * se_new, 1)) + " to " +
-        str(round(predicted + 1.96 * se_new, 1)))
+        str(round(predicted - t * se_new, 1)) + " to " +
+        str(round(predicted + t * se_new, 1)))
 ```
 
 ```text
 predicted wait after a 4-minute eruption 76.4 minutes
 95% interval for the average wait 75.6 to 77.2
-95% interval for one new wait     64.8 to 88.0
+95% interval for one new wait     64.7 to 88.1
 ```
 
 The average is pinned down to within a minute. One new wait is not: the
@@ -179,7 +180,7 @@ is time for lunch.
 > Residual spread was similar across eruption lengths (residual SD 5.91
 > minutes), with small departures from a straight line. For a four-minute
 > eruption the predicted wait was 76.4 minutes, with a 95% prediction interval
-> of 64.8 to 88.0 minutes. The prediction applies to eruptions of 1.6 to 5.1
+> of 64.7 to 88.1 minutes. The prediction applies to eruptions of 1.6 to 5.1
 > minutes in the period observed and was not checked on held-out data.
 
 Continue with [correlation and regression](../ch15-correlation-and-regression.md)

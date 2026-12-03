@@ -12,8 +12,12 @@ with the packages it needs. Check it works:
 bl --version
 ```
 
-The foundation chapters use builtins only. Advanced guided examples also use
-the optional statistics package:
+The book needs BioLang 1.7.0 or later: the t multiplier `qt`, the intervals
+`cox_ph` returns and the statistics package's interval functions arrived in
+that release.
+
+The foundation chapters use builtins, plus one call to the statistics package
+in chapter 11. Workshops and advanced examples use that package more:
 
 ```bash
 bl install statistics

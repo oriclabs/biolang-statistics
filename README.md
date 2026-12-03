@@ -151,7 +151,7 @@ appear as claims to be corrected rather than as text to be quoted.
 Complete and checked: the introduction, all sixteen foundation chapters, four
 visual guides, all six tutorial lessons, nineteen practical workshops, twenty
 optional advanced routes and the reference appendices. All nineteen workshops
-also have generated `.bln` companions. The executable examples run, 169 printed output blocks
+also have generated `.bln` companions. The executable examples run, 171 printed output blocks
 match what BioLang produces, all 55 figures match their BioLang scripts, and
 295 quantities are cross-checked independently in R — see
 [how the numbers were checked](book/src/appendix-validation.md).

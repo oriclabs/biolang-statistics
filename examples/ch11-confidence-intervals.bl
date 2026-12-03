@@ -74,3 +74,10 @@ let se = sqrt(p * (1.0 - p) / 470)
 println("proportion " + str(round(p, 4)))
 println("std error  " + str(round(se, 4)))
 println("95% CI     " + str(round(p - 1.96 * se, 3)) + " to " + str(round(p + 1.96 * se, 3)))
+
+import "statistics" as stat
+
+let simple = stat.proportion_ci(9, 10, {method: "wald"})
+let wilson = stat.proportion_ci(9, 10)
+println("simple " + str(round(simple.lower, 3)) + " to " + str(round(simple.upper, 3)))
+println("Wilson " + str(round(wilson.lower, 3)) + " to " + str(round(wilson.upper, 3)))

@@ -37,3 +37,11 @@ println("trials " + str(len(yi)) + ", Q " + str(round(q, 3)) +
 println("random-effects RR " + str(round(exp(pooled), 3)) +
         " (95% CI " + str(round(exp(pooled-1.96*pooled_se), 3)) +
         " to " + str(round(exp(pooled+1.96*pooled_se), 3)) + ")")
+
+import "statistics" as stat
+
+let new_trial = stat.prediction_interval(yi, vi)
+println("I-squared " + str(round(new_trial.i_squared, 1)) + "%")
+println("95% prediction interval for a new trial's RR " +
+        str(round(exp(new_trial.prediction_lower), 2)) + " to " +
+        str(round(exp(new_trial.prediction_upper), 2)))

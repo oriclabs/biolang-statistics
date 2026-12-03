@@ -91,11 +91,29 @@ I-squared, is (152 − 12) ÷ 152 = 92%: about nine tenths of the spread between
 trials is real disagreement, not sampling wobble. Tau-squared is the variance of
 the trials' true effects on the log scale.
 
-That disagreement widens what a new setting can expect. A 95% prediction
-interval for the true risk ratio in one new trial runs from about 0.14 to 1.77
-(exp of −0.713 ± 2.20 × √(0.3088 + 0.179²), using the numbers above). The
-average effect is protective, but a single new setting could see anything from
-strong protection to none.
+That disagreement widens what a new setting can expect. The interval above is
+for the *average* effect across trials. A **prediction interval** is for the
+true effect in one new trial, and has to include how much trials differ:
+
+```bio
+import "statistics" as stat
+
+let new_trial = stat.prediction_interval(yi, vi)
+println("I-squared " + str(round(new_trial.i_squared, 1)) + "%")
+println("95% prediction interval for a new trial's RR " +
+        str(round(exp(new_trial.prediction_lower), 2)) + " to " +
+        str(round(exp(new_trial.prediction_upper), 2)))
+```
+
+```text
+I-squared 92.1%
+95% prediction interval for a new trial's RR 0.14 to 1.77
+```
+
+The arithmetic behind it is exp of −0.713 ± 2.20 × √(0.3088 + 0.179²), where
+2.20 is the t multiplier for 13 − 2 degrees of freedom. The average effect is
+protective, but a single new setting could see anything from strong protection
+to none.
 
 ## 5. Decision
 
