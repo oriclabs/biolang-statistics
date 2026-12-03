@@ -145,6 +145,13 @@ figure.bl-figure > figcaption .bl-figure-number {
   color: #34734f;
 }
 
+/* The light-mode green is too dim on a dark page (3:1); this one is 8:1. */
+.ayu .first-look > p:first-child,
+.navy .first-look > p:first-child,
+.coal .first-look > p:first-child {
+  color: #7fd0a0;
+}
+
 .first-look > ul {
   margin-bottom: 0;
 }
