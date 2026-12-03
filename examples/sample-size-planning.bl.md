@@ -126,13 +126,13 @@ where `m` is average cluster size and `rho` is the intraclass correlation. If
 independent-sample requirement. Unequal cluster sizes can make matters worse.
 
 ```bio
-let independent_per_group = 63
+let independent_per_group = 64
 let average_cluster_size = 20
 let icc = 0.05
 let design_effect = 1 + (average_cluster_size-1)*icc
 let clustered_per_group = ceil(independent_per_group*design_effect)
 let allowing_loss = ceil(clustered_per_group/0.90)
-println("cluster adjusted 63 -> " + str(clustered_per_group) +
+println("cluster adjusted 64 -> " + str(clustered_per_group) +
         ", then 10% loss -> " + str(allowing_loss))
 ```
 

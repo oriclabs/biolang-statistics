@@ -58,9 +58,9 @@ println("d=0.5, 90% power: " + str(high_power.n) + " per group")
 ```
 
 ```text
-d=0.3, 80% power: 175 per group
-d=0.5, 80% power: 63 per group
-d=0.5, 90% power: 85 per group
+d=0.3, 80% power: 176 per group
+d=0.5, 80% power: 64 per group
+d=0.5, 90% power: 86 per group
 ```
 
 This calculation is only a starting model: equal groups, independent values,
@@ -149,18 +149,18 @@ where `m` is average cluster size and `rho` is the intraclass correlation. If
 independent-sample requirement. Unequal cluster sizes can make matters worse.
 
 ```bio
-let independent_per_group = 63
+let independent_per_group = 64
 let average_cluster_size = 20
 let icc = 0.05
 let design_effect = 1 + (average_cluster_size-1)*icc
 let clustered_per_group = ceil(independent_per_group*design_effect)
 let allowing_loss = ceil(clustered_per_group/0.90)
-println("cluster adjusted 63 -> " + str(clustered_per_group) +
+println("cluster adjusted 64 -> " + str(clustered_per_group) +
         ", then 10% loss -> " + str(allowing_loss))
 ```
 
 ```text
-cluster adjusted 63 -> 123, then 10% loss -> 137
+cluster adjusted 64 -> 125, then 10% loss -> 139
 ```
 
 This still does not prove that the number of clusters is adequate. Ten clusters

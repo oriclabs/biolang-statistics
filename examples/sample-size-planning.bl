@@ -39,11 +39,11 @@ println("paired comparison n " + str(paired_n))
 println("two proportions n/group " + str(proportions_n))
 println("survival events " + str(survival_events))
 
-let independent_per_group = 63
+let independent_per_group = 64
 let average_cluster_size = 20
 let icc = 0.05
 let design_effect = 1 + (average_cluster_size-1)*icc
 let clustered_per_group = ceil(independent_per_group*design_effect)
 let allowing_loss = ceil(clustered_per_group/0.90)
-println("cluster adjusted 63 -> " + str(clustered_per_group) +
+println("cluster adjusted 64 -> " + str(clustered_per_group) +
         ", then 10% loss -> " + str(allowing_loss))
