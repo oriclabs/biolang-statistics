@@ -120,7 +120,7 @@ bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
 Without installing BioLang, open
-[lang.bio/notebook](https://lang.bio/notebook/), choose a downloaded workbook,
+[biolang.dev/notebook](https://biolang.dev/notebook/), choose a downloaded workbook,
 and run it there. The browser fetches this repository's small `statdata`
 bundle only after a workbook imports it. The datasets are not compiled into or
 shipped with `bl`.

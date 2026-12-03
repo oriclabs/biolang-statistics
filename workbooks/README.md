@@ -10,7 +10,7 @@ Open a workbook in the local browser editor:
 bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
-You can also open [lang.bio/notebook](https://lang.bio/notebook/), choose
+You can also open [biolang.dev/notebook](https://biolang.dev/notebook/), choose
 a downloaded `.bln` file, and run it without installing BioLang. The page
 downloads the small `statdata` bundle only when a workbook imports it.
 

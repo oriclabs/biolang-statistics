@@ -10,7 +10,7 @@ touching the book.
 mdbook build book        # -> ./site
 ```
 
-## On lang.bio, as part of the BioLang docs
+## On biolang.dev, as part of the BioLang docs
 
 **This is wired up.** `biolang-website` commit `45c9e35` adds the checkout, the
 build and the URL assertion. It stays inert until this repository exists at
@@ -49,7 +49,7 @@ Then link it from `books.html` beside the others.
 
 **Why this rather than a separate domain.** A new domain starts with no
 audience, no search presence, and its own nav, sitemap, 404 and analytics to
-maintain. lang.bio already has readers, and a statistics book that teaches
+maintain. biolang.dev already has readers, and a statistics book that teaches
 BioLang is an on-ramp to BioLang rather than a separate product — a reader of
 the biostatistics book should find this one, and vice versa. The decision is
 also reversible in the cheap direction: pointing a dedicated domain at this
@@ -58,7 +58,7 @@ established domains afterwards is not.
 
 ## Standalone
 
-Nothing about the repository assumes lang.bio. To serve it on its own:
+Nothing about the repository assumes biolang.dev. To serve it on its own:
 
 ```bash
 mdbook build book

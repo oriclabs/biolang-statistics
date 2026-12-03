@@ -71,7 +71,7 @@ bl notebook serve workbooks/w01-paired-clinical.bln
 ```
 
 Or choose the downloaded workbook at
-[lang.bio/notebook](https://lang.bio/notebook/). BioLang does not ship these
+[biolang.dev/notebook](https://biolang.dev/notebook/). BioLang does not ship these
 datasets: the browser downloads the versioned `statdata` bundle from this
 repository only when a workbook imports it.
 
