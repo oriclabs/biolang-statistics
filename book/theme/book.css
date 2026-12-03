@@ -181,8 +181,16 @@ figure.bl-figure > figcaption .bl-figure-number {
   margin-bottom: 0;
 }
 
+/* One red cannot carry both themes on this tint: dark enough for the pale
+ * panel is too dark for the dark one. */
 .not-true strong:first-child {
-  color: #d1495b;
+  color: #b3273c;
+}
+
+.ayu .not-true strong:first-child,
+.navy .not-true strong:first-child,
+.coal .not-true strong:first-child {
+  color: #f08a97;
 }
 
 /* Numbers a chapter prints are checked against R. The check lives in
