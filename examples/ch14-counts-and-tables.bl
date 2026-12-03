@@ -37,6 +37,23 @@ println("risk difference " + str(round(risk_women - risk_men, 4)))
 println("relative risk   " + str(round(risk_women / risk_men, 4)))
 println("odds ratio      " + str(round(float(fy * mn) / (fn_ * my), 4)))
 
+let n_women = fy + fn_
+let n_men = my + mn
+let risk_diff = risk_women - risk_men
+let rel_risk = risk_women / risk_men
+let odds_ratio = float(fy * mn) / (fn_ * my)
+
+let se_diff = sqrt(risk_women * (1.0 - risk_women) / n_women + risk_men * (1.0 - risk_men) / n_men)
+let se_log_rr = sqrt(1.0 / fy - 1.0 / n_women + 1.0 / my - 1.0 / n_men)
+let se_log_or = sqrt(1.0 / fy + 1.0 / fn_ + 1.0 / my + 1.0 / mn)
+
+println("risk difference " + str(round(risk_diff, 3)) + "   95% CI " +
+        str(round(risk_diff - 1.96 * se_diff, 3)) + " to " + str(round(risk_diff + 1.96 * se_diff, 3)))
+println("relative risk   " + str(round(rel_risk, 2)) + "   95% CI " +
+        str(round(exp(log(rel_risk) - 1.96 * se_log_rr), 2)) + " to " + str(round(exp(log(rel_risk) + 1.96 * se_log_rr), 2)))
+println("odds ratio      " + str(round(odds_ratio, 2)) + "   95% CI " +
+        str(round(exp(log(odds_ratio) - 1.96 * se_log_or), 2)) + " to " + str(round(exp(log(odds_ratio) + 1.96 * se_log_or), 2)))
+
 let f = fisher_exact(fy, fn_, my, mn)
 println("fisher odds ratio " + str(round(f.odds_ratio, 4)))
 # The p-value is around 1e-96, which prints as a wall of zeros. Scale it so the
@@ -64,15 +81,15 @@ let expected = [float(men * admitted) / grand, float(men * rejected) / grand,
 
 println("observed " + str(obs))
 println("expected " + str(map(expected, |e| round(e, 1))))
-println("chi2     " + str(round(chi_square(obs, expected).chi2, 4)))
 
-let table = [[1198.0, 1493.0], [557.0, 1278.0]]
+let table = [[obs[0], obs[1]], [obs[2], obs[3]]]
 let test = chi_square_contingency(table)
 
 println("chi2 " + str(round(test.chi2, 4)))
 println("df   " + str(test.df))
 println("p    " + str(test.p_value))
 println("yates correction " + str(test.yates_correction))
+println("chi2 without it  " + str(round(chi_square_contingency(table, {correct: false}).chi2, 4)))
 
 let dept = col(ucb, "Dept")
 

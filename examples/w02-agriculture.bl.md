@@ -4,6 +4,9 @@
 treatments. Is there an overall treatment signal, and which differences remain
 credible after looking at several pairs?
 
+**Read first:** [chapter 11](../ch11-confidence-intervals.md) for intervals and
+[chapter 13](../ch13-comparing-groups.md) for ANOVA and many comparisons.
+
 ## 1. Briefing
 
 The outcome is dried plant weight. A grower needs the size and direction of

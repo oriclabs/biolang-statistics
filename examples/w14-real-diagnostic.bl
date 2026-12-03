@@ -33,3 +33,21 @@ for cut in [3, 4, 5, 6] {
             str(round(m.specificity, 3)) + ", TP/FP " +
             str(m.tp) + "/" + str(m.fp))
 }
+
+fn wilson(x, n) {
+    let z = 1.96
+    let p = float(x) / n
+    let centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    let half = z * sqrt(p * (1 - p) / n + z * z / (4.0 * n * n)) / (1 + z * z / n)
+    str(round(centre - half, 3)) + " to " + str(round(centre + half, 3))
+}
+
+let n_malignant = sum(map(malignant, |m| if m { 1 } else { 0 }))
+let n_benign = len(malignant) - n_malignant
+for cut in [3, 5] {
+    let m = assess(cut)
+    println("cut " + str(cut) + ": sensitivity " + str(m.tp) + "/" + str(n_malignant) +
+            ", 95% CI " + wilson(m.tp, n_malignant))
+    println("cut " + str(cut) + ": specificity " + str(n_benign - m.fp) + "/" + str(n_benign) +
+            ", 95% CI " + wilson(n_benign - m.fp, n_benign))
+}

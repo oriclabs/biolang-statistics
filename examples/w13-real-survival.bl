@@ -40,3 +40,12 @@ let rows = map(range(0, len(time)), |i| [age10[i], male[i]])
 let cox = cox_ph(time, event, rows)
 println("Cox HR per 10 years " + str(round(exp(cox.coefficients[0]), 3)))
 println("Cox HR male vs female " + str(round(exp(cox.coefficients[1]), 3)))
+
+import "statistics" as stat
+
+let detail = stat.cox_diagnostics(time, event, table({age10: age10, male: male}))
+for row in detail.coefficients {
+    println(row.name + ": HR " + str(round(row.hazard_ratio, 3)) +
+            ", 95% CI " + str(round(row.hazard_ratio_lower, 3)) +
+            " to " + str(round(row.hazard_ratio_upper, 3)))
+}

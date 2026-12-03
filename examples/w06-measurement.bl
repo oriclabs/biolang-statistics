@@ -13,6 +13,12 @@ let speed = col(m, "Speed")
 let expt = col(m, "Expt")
 fn speeds(e) { map(filter(zip(speed, expt), |r| r[1] == e), |r| r[0]) }
 
+for e in [1, 2, 3, 4, 5] {
+    println("experiment " + str(e) + ": lowest " + str(min(speeds(e))) +
+            ", median " + str(median(speeds(e))) +
+            ", highest " + str(max(speeds(e))))
+}
+
 println("overall mean " + str(round(mean(speed), 1)) +
         ", SD " + str(round(stdev(speed), 1)))
 for e in [1, 2, 3, 4, 5] {
@@ -20,3 +26,9 @@ for e in [1, 2, 3, 4, 5] {
             str(round(mean(speeds(e)), 1)) +
             ", SD " + str(round(stdev(speeds(e)), 1)))
 }
+
+let across = anova(map([1, 2, 3, 4, 5], |e| speeds(e)))
+
+println("F " + str(round(across.f_statistic, 2)) +
+        ", p " + str(round(across.p_value, 4)) +
+        ", eta2 " + str(round(across.eta_squared, 3)))

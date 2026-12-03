@@ -58,6 +58,14 @@ use a working correlation with robust uncertainty when enough independent
 clusters are available. Mixed models and GEE answer related but not identical
 questions.
 
+**Cluster-robust standard errors** widen the uncertainty of an ordinary model
+to allow for dependence within clusters. They need enough independent clusters
+to work, and they do not describe how individual clusters differ.
+
+Neither a mixed model nor GEE makes informative dropout disappear: if people
+leave the study because of how they are doing, the remaining visits are a
+selected set.
+
 ## Blocks, nests and split plots
 
 - **Blocking:** group similar units, then randomise within blocks to remove
@@ -114,6 +122,7 @@ fixed and random effects, covariance/correlation structure, missing visits,
 small-cluster method, planned contrasts, multiplicity handling and an ordinary-
 unit interpretation of interactions.
 
-Continue with [dependent data](dependent-survival-time.md), [study designs and
-causality](designs-and-causality.md) and [sample-size planning](sample-size-planning.md).
+Continue with [time series, spatial and other dependence](dependent-survival-time.md),
+[study designs and causal questions](designs-and-causality.md) and
+[planning sample size](sample-size-planning.md).
 

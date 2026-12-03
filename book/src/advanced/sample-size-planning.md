@@ -217,5 +217,8 @@ effect, spread/event assumption and source, alpha, power or target interval
 width, allocation, clustering, expected loss, stopping rule and sensitivity
 range. This record belongs in the protocol and later methods section.
 
+Why a small study that reaches significance tends to overstate its effect is
+explained in [estimation, power and many questions](estimation-power-multiplicity.md).
+
 Continue with [effect size](effect-sizes-and-clinical-meaning.md) and
 [repeated and complex designs](repeated-and-complex-designs.md).

@@ -19,3 +19,7 @@ println("q1 " + str(shape.q1) + "   q3 " + str(shape.q3) + "   iqr " + str(iqr))
 println("upper fence " + str(shape.q3 + 1.5 * iqr))
 let beyond = filter(ozone, |v| v > shape.q3 + 1.5 * iqr)
 println("beyond it: " + str(len(beyond)) + " days — " + str(sort(beyond)))
+
+let inside = filter(ozone, |v| v >= shape.q1 - 1.5 * iqr and v <= shape.q3 + 1.5 * iqr)
+println("lower fence " + str(shape.q1 - 1.5 * iqr))
+println("whiskers reach from " + str(min(inside)) + " to " + str(max(inside)))

@@ -79,9 +79,18 @@ happens after the result.</figcaption>
 
 ## Continuous tests require a threshold
 
-Moving the threshold usually trades sensitivity against specificity. An ROC
-curve displays this trade across thresholds, but its AUC does not select the
-right threshold. Threshold choice depends on:
+Moving the threshold usually trades sensitivity against specificity. A **ROC
+curve** displays this trade: it plots sensitivity against the false-positive
+rate (1 − specificity), with one point for each possible threshold. The **AUC**
+is the area under that curve. It is 1 for a test that ranks every diseased
+person above every healthy one and 0.5 for a test no better than chance.
+
+[Workshop 14](../workshops/w14-real-diagnostic.md) builds the curve for a real
+cytology score, one threshold at a time, and shows sensitivity and specificity
+at each cut.
+
+The AUC summarises ranking across all thresholds. It does not select the right
+one. Threshold choice depends on:
 
 - harm of a missed case
 - harm and cost of a false positive

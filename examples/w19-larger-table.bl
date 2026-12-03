@@ -1,0 +1,53 @@
+# Workshop 19: a table with more than four cells
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w19-larger-table.bl
+
+import "statdata" as data
+
+let h = data.load("haireye")
+let hair = col(h, "Hair")
+let eye = col(h, "Eye")
+let freq = col(h, "Freq")
+let hairs = ["Black", "Brown", "Red", "Blond"]
+let eyes = ["Brown", "Blue", "Hazel", "Green"]
+fn count(a, b) {
+    sum(map(filter(range(0, len(freq)), |i| hair[i] == a and eye[i] == b),
+            |i| freq[i]))
+}
+let observed = map(hairs, |a| map(eyes, |b| count(a, b)))
+
+println("eye colours " + str(eyes))
+for i in range(0, 4) {
+    println(hairs[i] + " hair " + str(observed[i]) +
+            ", total " + str(sum(observed[i])))
+}
+println("students " + str(sum(freq)))
+
+let test = chi_square_contingency(observed)
+
+println("chi-square " + str(round(test.chi2, 2)) + ", df " + str(test.df) +
+        ", p " + (if test.p_value < 0.001 { "below 0.001" }
+                  else { str(round(test.p_value, 3)) }))
+for i in range(0, 4) {
+    println(hairs[i] + " expected " +
+            str(map(test.expected[i], |x| round(x, 1))))
+}
+println("smallest expected count " +
+        str(round(min(map(test.expected, |r| min(r))), 1)))
+
+fn residual(i, j) {
+    (observed[i][j] - test.expected[i][j]) / sqrt(test.expected[i][j])
+}
+for i in range(0, 4) {
+    println(hairs[i] + " residuals " +
+            str(map(range(0, 4), |j| round(residual(i, j), 1))))
+}
+let big = [[3, 1], [3, 0], [0, 0], [0, 1]]
+let part = sum(map(big, |c| residual(c[0], c[1]) * residual(c[0], c[1])))
+println("four largest cells: " + str(round(part, 1)) + " of " +
+        str(round(test.chi2, 1)) + ", " +
+        str(round(100.0 * part / test.chi2, 1)) + "%")

@@ -7,6 +7,10 @@ days or allowing a long right tail to make “typical” ambiguous.
 
 </div>
 
+**Read first:** [chapter 4](../ch04-centre.md) for mean and median,
+[chapter 5](../ch05-spread.md) for SD and IQR, and
+[chapter 6](../ch06-shape-and-outliers.md) for skew.
+
 ## 1. Briefing
 
 The table records 153 consecutive days. The practical questions are what a
@@ -20,17 +24,53 @@ simple random sample of every possible future summer day.
 
 ## 3. Look first
 
-The ozone histogram is right-skewed. Plot by month and date as well: a missing
-block or seasonal shift matters more than the overall missing percentage.
+<figure class="bl-figure">
 
-## 4. Analyse
+{{#include ../../../figures/out/ch04-ozone-skew.svg}}
+
+<figcaption>Ozone on the 116 recorded days. Most days are low and a few are
+several times higher: the histogram is right-skewed.</figcaption>
+</figure>
+
+The histogram shows only the days that were recorded. Look by month as well: a
+missing block or a seasonal shift matters more than the overall missing
+percentage.
 
 ```bio
 import "statdata" as data
 
 let air = data.load("airquality")
 let ozone_all = col(air, "Ozone")
-let ozone = filter(ozone_all, |v| v != nil and v != "")
+let month = col(air, "Month")
+fn recorded(v) { v != nil and v != "" }
+
+for m in [5, 6, 7, 8, 9] {
+    let days = filter(zip(ozone_all, month), |r| r[1] == m)
+    let seen = map(filter(days, |r| recorded(r[0])), |r| r[0])
+    println("month " + str(m) + ": " + str(len(days)) + " days, " +
+            str(len(days) - len(seen)) + " missing, median of the rest " +
+            str(median(seen)))
+}
+```
+
+```text
+month 5: 31 days, 5 missing, median of the rest 18.0
+month 6: 30 days, 21 missing, median of the rest 23.0
+month 7: 31 days, 5 missing, median of the rest 60.0
+month 8: 31 days, 5 missing, median of the rest 52.0
+month 9: 30 days, 1 missing, median of the rest 23.0
+```
+
+The missing days are not spread evenly. June lost 21 of its 30 days; no other
+month lost more than five. The recorded months also differ: the July and August
+medians are more than twice those of May, June and September. So the overall
+summary is mostly a description of four months, and what June would have added
+cannot be recovered from the nine days that remain.
+
+## 4. Analyse
+
+```bio
+let ozone = filter(ozone_all, |v| recorded(v))
 fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
 
 println("days " + str(nrow(air)) + ", observed " + str(len(ozone)) +
@@ -50,7 +90,8 @@ mean 42.13, SD 32.99
 
 Use median and IQR for a typical recorded day because the long upper tail pulls
 the mean upward. Keep mean and SD when total burden or an additive model is the
-scientific target. State the 37 missing values before either summary.
+scientific target. State the 37 missing values, and that 21 of them fall in
+June, before either summary.
 
 ## 6. Challenge the conclusion
 
@@ -69,8 +110,9 @@ about why the measurement is absent.
 
 > Ozone was recorded on 116 of 153 days. The median was 31.5 ppb and the IQR
 > was 45.25 ppb; the right-skewed distribution had a mean of 42.13 ppb (SD
-> 32.99). Conclusions apply to recorded days and may be biased if monitor
-> missingness depended on pollution or weather.
+> 32.99). Of the 37 missing days, 21 were in June. Conclusions apply to
+> recorded days and may be biased if monitor missingness depended on pollution
+> or weather.
 
 Continue with [spotting data problems](../data-quality-visual-guide.md) and
 [dependent time observations](../advanced/dependent-survival-time.md).

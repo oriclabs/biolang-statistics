@@ -77,7 +77,8 @@ where would the smallest, middle and largest values be expected to fall? It
 sorts the observed values and compares each one with its expected position.
 
 The reference is an upward-sloping line, not a horizontal line at zero. A
-horizontal zero line belongs to a residual plot. In a Q–Q plot, dots following
+horizontal zero line belongs to a different picture, the residual plot of
+[chapter 15](ch15-correlation-and-regression.md). In a Q–Q plot, dots following
 the sloping line mean the two shapes are similar; systematic bending shows how
 they differ.
 
@@ -112,13 +113,13 @@ where you can see them.
 
 **Not true.** A normality test is the way to decide this.
 
-Normality tests detect trivial departures in large samples, where the central
-limit theorem has already made normality irrelevant, and miss serious ones in
-small samples, where it matters most. That is close to the opposite of useful.
+Normality tests flag harmless departures when the sample is large and miss
+serious ones when it is small. That is close to the opposite of useful;
+[chapters 10](ch10-sampling.md) and [12](ch12-tests-and-p-values.md) explain
+why.
 
-Look at the Q-Q plot, and ask what the method you intend to use actually
-requires. Usually it is a statement about residuals or about a sampling
-distribution, not about your raw data at all.
+Look at the Q-Q plot instead, and ask what the method you intend to use
+actually requires. Often it is not normal-looking raw data at all.
 
 </div>
 
@@ -139,6 +140,38 @@ q1 18.0   q3 63.25   iqr 45.25
 upper fence 131.125
 beyond it: 2 days — [135, 168]
 ```
+
+This rule is also how a **box plot** is drawn, which is why it matters even if
+you never compute a fence yourself.
+
+<figure class="bl-figure">
+
+{{#include ../../figures/out/ch06-ozone-box.svg}}
+
+<figcaption><span class="bl-figure-number">Figure 6.2.</span> The same 116 days
+as a box plot. The dashed fence is not normally drawn; it is shown here to
+explain where the right-hand whisker stops and why two days are drawn on their
+own.</figcaption>
+</figure>
+
+The box runs from Q1 to Q3, so it holds the middle half of the data. The line
+inside it is the median. Each whisker runs out to the last value still inside
+its fence, and any value beyond a fence is drawn as a separate point.
+
+```bio
+let inside = filter(ozone, |v| v >= shape.q1 - 1.5 * iqr and v <= shape.q3 + 1.5 * iqr)
+println("lower fence " + str(shape.q1 - 1.5 * iqr))
+println("whiskers reach from " + str(min(inside)) + " to " + str(max(inside)))
+```
+
+```text
+lower fence -49.875
+whiskers reach from 1 to 122
+```
+
+The lower fence is below zero, where no reading can be, so the left whisker
+simply stops at the smallest day. A box plot is five numbers and a rule. That
+makes it compact, and it is also why it cannot show two humps.
 
 Two days out of 116. Now — are they errors?
 
@@ -193,7 +226,8 @@ analysis**: report the result with it and without it.
 This is a strictly better move than deletion, because it is impossible to do
 dishonestly. It also removes the temptation that makes outlier removal
 dangerous: deciding to drop a point *after* seeing which answer that gives is
-p-hacking with extra steps.
+p-hacking (choosing the analysis after seeing which gives the answer you want)
+with extra steps.
 
 <div class="plainly">
 

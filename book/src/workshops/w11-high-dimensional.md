@@ -8,6 +8,25 @@ workflow must be validated as a sequence, not only as a final p-value.
 
 </div>
 
+**Who this is for:** readers who work with gene-expression or single-cell
+data, or are about to. It assumes you know what those experiments measure. If
+you do not, the only part you need is the small example in section 4 on
+adjusting many p-values, which uses nothing beyond chapters 12 and 13.
+
+**Read first:** [chapter 12](../ch12-tests-and-p-values.md) for p-values,
+[chapter 13](../ch13-comparing-groups.md) for the problem of many comparisons,
+then [high-dimensional biology](../advanced/high-dimensional-biology.md).
+
+**New words on this page:** *batch* (samples processed together), *library*
+(the prepared material from one sample that goes into the sequencer),
+*normalisation* (rescaling so that samples measured at different depths can be
+compared), *dimensional reduction* (summarising thousands of measurements per
+cell in a few numbers), *biological replicate* (a separate donor or animal, as
+opposed to a repeat measurement of the same one), *false discovery rate* (the
+expected share of false alarms among the results called findings) and
+*leakage* (information from the test data reaching choices made during
+training). See also the [glossary](../appendix-glossary.md).
+
 ## 1. Briefing
 
 Two common goals are:
@@ -62,6 +81,10 @@ println("BH  " + str(map(p_adjust(raw_p, "bh"), |p| round(p, 4))))
 raw [0.0004, 0.003, 0.012, 0.031, 0.049, 0.2]
 BH  [0.0024, 0.009, 0.024, 0.0465, 0.0588, 0.2]
 ```
+
+Read the BH line like this: an adjusted value of 0.0465 means that calling
+that test and every test with a smaller p-value a finding keeps the expected
+share of false alarms among those findings at about 4.65% or less.
 
 The fifth raw p-value is below 0.05 but its adjusted value is not. The adjustment
 does not “ruin” a finding; it accounts for the fact that the finding was chosen

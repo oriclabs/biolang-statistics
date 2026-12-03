@@ -10,13 +10,15 @@ import "statdata" as data
 let toothgrowth = data.load("ToothGrowth")
 ```
 
+**Used in:** [Chapter 2. Kinds of data](../ch02-kinds-of-data.md), [Executable advanced recipes](../advanced/executable-recipes.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `len` | number | 4.2 to 33.9, mean 18.813 | 0 |
-| `supp` | category | `VC`, `OJ` | 0 |
-| `dose` | number | 0.5 to 2, mean 1.167 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `len` | Length of the odontoblasts (the cells responsible for tooth growth) in one guinea pig | not stated in the R documentation | number | 4.2 to 33.9, mean 18.813 | 0 |
+| `supp` | How the vitamin C was given: `VC` is ascorbic acid, `OJ` is orange juice | — | category | `VC`, `OJ` | 0 |
+| `dose` | Daily dose of vitamin C; only three doses were used | milligrams per day | number | 0.5 to 2, mean 1.167 | 0 |
 
 ## First rows
 

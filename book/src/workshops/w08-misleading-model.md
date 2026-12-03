@@ -7,6 +7,9 @@ lines. Would the same model interpretation be reasonable for all four?
 
 </div>
 
+**Read first:** [chapter 15](../ch15-correlation-and-regression.md) for
+correlation, the fitted line and residuals.
+
 ## 1. Briefing
 
 Anscombe constructed the quartet specifically to show why statistical

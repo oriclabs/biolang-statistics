@@ -8,6 +8,10 @@ without exaggerating it?
 
 </div>
 
+**Read first:** [chapter 8](../ch08-probability.md) for probability and
+[chapter 14](../ch14-counts-and-tables.md) for tables, risk difference,
+relative risk and odds ratio.
+
 ## 1. Briefing
 
 The outcome is binary: survived or did not survive. The immediate target is a
@@ -59,6 +63,29 @@ relative risk   3.4522
 odds ratio      10.147
 ```
 
+The book’s rule is that an effect is reported with an interval. For a
+difference between two proportions, the standard error is the square root of
+p(1 − p)/n added across the two groups, and the 95% interval is the difference
+plus and minus 1.96 standard errors.
+
+```bio
+let se = sqrt(rw * (1 - rw) / (fy + fn_) + rm * (1 - rm) / (my + mn))
+
+println("standard error " + str(round(se, 4)))
+println("95% interval   " + str(round(rw - rm - 1.96 * se, 3)) +
+        " to " + str(round(rw - rm + 1.96 * se, 3)))
+```
+
+```text
+standard error 0.0227
+95% interval   0.475 to 0.564
+```
+
+The interval is narrow because both groups are large, and it is nowhere near
+zero. The table counts everyone on board rather than a sample, so read the
+interval as how far a difference of this size could move by chance in groups
+this large, not as doubt about what was recorded.
+
 ## 5. Decision
 
 For practical communication, start with the risk difference: about 52
@@ -85,9 +112,9 @@ time-to-event data and cannot support a Kaplan–Meier curve or hazard ratio.
 ## 7. Report
 
 > Survival was recorded for 344 of 470 women and 367 of 1,731 men. The absolute
-> difference was 0.520 and the relative risk was 3.45. These are unadjusted
-> historical comparisons and should not be interpreted as an isolated causal
-> effect of sex.
+> difference was 0.520 (95% CI 0.475 to 0.564) and the relative risk was 3.45.
+> These are unadjusted historical comparisons and should not be interpreted as
+> an isolated causal effect of sex.
 
 See [counts and tables](../ch14-counts-and-tables.md) for Fisher, χ² and
 stratified comparisons, and [effect sizes and clinical meaning](../advanced/effect-sizes-and-clinical-meaning.md)

@@ -12,6 +12,15 @@ let iris = data.load("iris")
 let length = col(iris, "Petal.Length")
 let width = col(iris, "Petal.Width")
 let truth = col(iris, "Species")
+
+for s in ["setosa", "versicolor", "virginica"] {
+    let rows = filter(range(0, len(truth)), |i| truth[i] == s)
+    println(s + ": petal length " + str(min(map(rows, |i| length[i]))) +
+            " to " + str(max(map(rows, |i| length[i]))) +
+            ", petal width " + str(min(map(rows, |i| width[i]))) +
+            " to " + str(max(map(rows, |i| width[i]))))
+}
+
 let predicted = map(zip(length, width), |r|
     if r[0] < 2.5 { "setosa" }
     else if r[1] < 1.75 { "versicolor" }
@@ -20,3 +29,22 @@ let correct = sum(map(zip(predicted, truth), |r| if r[0] == r[1] { 1 } else { 0 
 
 println("correct " + str(correct) + " of " + str(len(truth)))
 println("apparent accuracy " + str(round(100.0 * correct / len(truth), 1)) + "%")
+
+fn rule(i, lc, wc) {
+    if length[i] < lc { "setosa" } else if width[i] < wc { "versicolor" } else { "virginica" }
+}
+fn accuracy(rows, lc, wc) {
+    100.0 * len(filter(rows, |i| rule(i, lc, wc) == truth[i])) / len(rows)
+}
+# Position 0 is row 1 of the file, so even positions are the odd-numbered rows.
+let odd = filter(range(0, len(truth)), |i| i % 2 == 0)
+let even = filter(range(0, len(truth)), |i| i % 2 == 1)
+let lc = (max(map(filter(odd, |i| truth[i] == "setosa"), |i| length[i])) +
+          min(map(filter(odd, |i| truth[i] != "setosa"), |i| length[i]))) / 2.0
+let tries = map(range(10, 21), |k| k / 10.0)
+let scores = map(tries, |wc| accuracy(odd, lc, wc))
+let wc = tries[filter(range(0, len(tries)), |k| scores[k] == max(scores))[0]]
+
+println("cuts chosen from the odd rows: length " + str(lc) + ", width " + str(wc))
+println("accuracy on the odd rows that chose them " + str(round(accuracy(odd, lc, wc), 1)) + "%")
+println("accuracy on the even rows, held out      " + str(round(accuracy(even, lc, wc), 1)) + "%")

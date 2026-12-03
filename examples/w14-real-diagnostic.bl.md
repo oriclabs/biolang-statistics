@@ -3,6 +3,10 @@
 **Problem.** A cytology score tends to be larger for malignant samples. Where
 should a threshold go, and what does changing it cost?
 
+**Read first:** [chapter 8](../ch08-probability.md) for conditional
+probability, [chapter 11](../ch11-confidence-intervals.md) for intervals, and
+[Workshop 9](w09-screening.md), which defines sensitivity and specificity.
+
 ## 1. Briefing
 
 The Wisconsin breast-cancer dataset contains 699 clinical samples, nine
@@ -18,6 +22,11 @@ split can give an optimistic validation compared with testing on a later group
 or a different clinic.
 
 ## 3. Look first
+
+A **ROC curve** plots sensitivity against the false-positive rate (the share of
+benign samples wrongly called malignant, which is 1 − specificity), with one
+point for each possible threshold. A curve that hugs the top-left corner means
+few errors of either kind.
 
 greater sensitivity usually accepts more false positives. The ROC curve shows
 ranking across thresholds; it does not choose the clinically right threshold.</figcaption>
@@ -54,6 +63,34 @@ for cut in [3, 4, 5, 6] {
 }
 ```
 
+Each sensitivity and specificity is a proportion from a limited number of
+samples, so it needs an interval. The **Wilson interval** is a standard 95%
+interval for a proportion that cannot stray below 0 or above 1, which the
+simpler plus-and-minus formula can do when a proportion is close to 1.
+
+```bio
+fn wilson(x, n) {
+    let z = 1.96
+    let p = float(x) / n
+    let centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    let half = z * sqrt(p * (1 - p) / n + z * z / (4.0 * n * n)) / (1 + z * z / n)
+    str(round(centre - half, 3)) + " to " + str(round(centre + half, 3))
+}
+
+let n_malignant = sum(map(malignant, |m| if m { 1 } else { 0 }))
+let n_benign = len(malignant) - n_malignant
+for cut in [3, 5] {
+    let m = assess(cut)
+    println("cut " + str(cut) + ": sensitivity " + str(m.tp) + "/" + str(n_malignant) +
+            ", 95% CI " + wilson(m.tp, n_malignant))
+    println("cut " + str(cut) + ": specificity " + str(n_benign - m.fp) + "/" + str(n_benign) +
+            ", 95% CI " + wilson(n_benign - m.fp, n_benign))
+}
+```
+
+The sensitivity intervals are the wider ones, partly because they rest on 241
+malignant samples while specificity rests on 458 benign ones.
+
 ## 5. Decision
 
 Raising the threshold from 3 to 5 removes 36 false positives but misses 56
@@ -78,9 +115,11 @@ automatically the prevalence of a future screening programme.
 ## 7. Report
 
 > For the single cell-size-uniformity score, a threshold of 3 gave sensitivity
-> 0.950 and specificity 0.910 in the development data; a threshold of 5 gave
-> sensitivity 0.718 and specificity 0.989. This illustrates the error trade-off
-> and is not an externally validated diagnostic rule.
+> 0.950 (229 of 241; 95% CI 0.915 to 0.971) and specificity 0.910 (417 of 458;
+> 95% CI 0.881 to 0.933) in the development data. A threshold of 5 gave
+> sensitivity 0.718 (95% CI 0.658 to 0.771) and specificity 0.989 (95% CI 0.975
+> to 0.995). This illustrates the error trade-off and is not an externally
+> validated diagnostic rule.
 
 **Source:** Wolberg (1990), [UCI Breast Cancer Wisconsin (Original), DOI
 10.24432/C5HP4Z](https://archive.ics.uci.edu/ml/datasets/Breast%2BCancer%2BWisconsin%2B%2528Original%2529),

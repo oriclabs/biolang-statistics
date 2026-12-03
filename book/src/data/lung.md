@@ -10,20 +10,25 @@ import "statdata" as data
 let lung = data.load("lung")
 ```
 
+**Used in:** [Workshop 13: survival with real patient follow-up](../workshops/w13-real-survival.md), [Survival analysis in practice](../advanced/survival-analysis-in-practice.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `inst` | number | 1 to 33, mean 11.088 | 1 |
-| `time` | number | 5 to 1022, mean 305.232 | 0 |
-| `age` | number | 39 to 82, mean 62.447 | 0 |
-| `sex` | category | `male`, `female` | 0 |
-| `ph.ecog` | number | 0 to 3, mean 0.952 | 1 |
-| `ph.karno` | number | 50 to 100, mean 81.938 | 1 |
-| `pat.karno` | number | 30 to 100, mean 79.956 | 3 |
-| `meal.cal` | number | 96 to 2600, mean 928.779 | 47 |
-| `wt.loss` | number | -24 to 68, mean 9.832 | 14 |
-| `event` | number | 0 to 1, mean 0.724 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `inst` | Code of the institution that enrolled the patient | — | code | 1 to 33 | 1 |
+| `time` | Follow-up time: to death if `event` is 1, to the last contact if `event` is 0 | days | number | 5 to 1022, mean 305.232 | 0 |
+| `age` | Age of the patient | years | number | 39 to 82, mean 62.447 | 0 |
+| `sex` | Sex of the patient (coded 1 for male and 2 for female in the R original) | — | category | `male`, `female` | 0 |
+| `ph.ecog` | ECOG performance score rated by the physician: 0 is no symptoms, higher is worse, 4 is confined to bed | score, 0 to 4 | number | 0 to 3, mean 0.952 | 1 |
+| `ph.karno` | Karnofsky performance score rated by the physician: 0 is worst, 100 is best | score, 0 to 100 | number | 50 to 100, mean 81.938 | 1 |
+| `pat.karno` | Karnofsky performance score rated by the patient | score, 0 to 100 | number | 30 to 100, mean 79.956 | 3 |
+| `meal.cal` | Calories consumed at meals | calories | number | 96 to 2600, mean 928.779 | 47 |
+| `wt.loss` | Weight lost in the last six months; a negative value is a gain | pounds | number | -24 to 68, mean 9.832 | 14 |
+| `event` | 1 if the death was observed, 0 if the patient was alive at the last contact (censored). The R original codes these 2 and 1 in a column called `status` | — | code | `0`, `1` | 0 |
+
+A *code* is a number used as a label, such as a patient number or a month, so
+no mean is given for it.
 
 ## First rows
 

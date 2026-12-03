@@ -23,6 +23,25 @@ blocks randomise within known groups; repeated and crossover measurements stay
 connected within a unit; cluster trials assign whole groups.</figcaption>
 </figure>
 
+## Begin with the unit
+
+Name the unit that was independently sampled or randomised. Ten measurements
+from each of six mice usually provide six independent biological units, not
+sixty. Treating repeat measurements as new animals is **pseudoreplication**,
+and it makes uncertainty look much smaller than it is.
+
+Then give each variable a role:
+
+- **Outcome:** what you want to explain or predict.
+- **Exposure or treatment:** the comparison of scientific interest.
+- **Potential confounder:** a cause of both exposure and outcome that can create
+  a misleading association.
+
+A causal diagram, with an arrow from each cause to its effect, is often more
+useful than a long variable list. It forces you to state which causes you
+believe connect the variables. The roles a variable can play in such a diagram
+are described [further down this page](#confounder-mediator-collider-and-modifier).
+
 ## Experimental designs
 
 | Design | Structure | Problem it solves | Analysis must preserve |
@@ -49,6 +68,7 @@ They may use the same grouping variable but are not interchangeable.
 | Longitudinal panel | Repeated observations over time | Change and temporal patterns | Attrition and within-unit dependence |
 | Ecological | Groups rather than individuals | Population-level patterns | Group association need not hold within people |
 | Natural experiment | External event changes exposure | Causal evidence when assumptions are credible | Comparison and timing assumptions require defence |
+| Diagnostic accuracy | People tested with both a new test and a reference standard | How well the test separates disease from no disease | Unrepresentative patients and an unsuitable reference standard; see [diagnostic tests and screening decisions](diagnostic-testing-and-screening.md) |
 
 ## Confounder, mediator, collider and modifier
 
@@ -143,3 +163,7 @@ made before outcomes were unblinded.
 Report eligibility, recruitment, sampling, assignment, unit, clustering,
 follow-up, exclusions, missingness and the causal contrast. A methods section
 should let the reader redraw the design without guessing.
+
+Continue with [planning sample size](sample-size-planning.md), which starts
+from the smallest effect that would matter, and
+[repeated and complex experimental designs](repeated-and-complex-designs.md).

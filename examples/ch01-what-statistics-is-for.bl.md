@@ -310,4 +310,6 @@ much more useful than it sounds.
   here.
 
 Next: [kinds of data](ch02-kinds-of-data.md) — because what you are allowed to
-do with a number depends on what kind of number it is.
+do with a number depends on what kind of number it is. On the way, the
+[visual guide to how samples are selected](sampling-visual-guide.md) is a
+reference page: read its first section now and keep the rest for later.

@@ -1,0 +1,18 @@
+# Estimation, power and many questions
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/estimation-power-multiplicity.bl
+
+let raw = [0.0004, 0.003, 0.008, 0.012, 0.021, 0.034, 0.048, 0.19, 0.44, 0.81]
+let bonferroni = p_adjust(raw, "bonferroni")
+let bh = p_adjust(raw, "bh")
+fn below(values) { len(filter(values, |p| p < 0.05)) }
+println("raw        " + str(raw))
+println("Bonferroni " + str(map(bonferroni, |p| round(p, 3))))
+println("BH         " + str(map(bh, |p| round(p, 3))))
+println("below 0.05: raw " + str(below(raw)) +
+        ", Bonferroni " + str(below(bonferroni)) +
+        ", BH " + str(below(bh)))

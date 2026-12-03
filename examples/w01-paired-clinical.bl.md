@@ -3,6 +3,10 @@
 **Problem.** Ten patients received both sleeping drugs. Which comparison keeps
 the information created by that design?
 
+**Read first:** [chapter 11](../ch11-confidence-intervals.md) for intervals,
+[chapter 12](../ch12-tests-and-p-values.md) for the paired test and
+[chapter 13](../ch13-comparing-groups.md) for choosing a comparison.
+
 ## 1. Briefing
 
 The outcome is extra hours of sleep. The practical target is the average
@@ -17,14 +21,9 @@ replicates.
 
 ## 3. Look first
 
-Before calculating, join each patient’s two values mentally: nine improve and
-one is unchanged. A paired-line plot should retain those connections; two
-separate histograms would hide them.
-
-## 4. Analyse
-
-The data come from the sleep-drug experiment used by Student and are documented
-on the [`sleep` dataset page](../data/sleep.md).
+Before calculating, put each patient’s two values side by side. The data come
+from the sleep-drug experiment used by Student and are documented on the
+[`sleep` dataset page](../data/sleep.md).
 
 ```bio
 import "statdata" as data
@@ -35,6 +34,22 @@ let extra = col(data.load("sleep"), "extra")
 let drug1 = slice(extra, 0, 10)
 let drug2 = slice(extra, 10, 20)
 let gains = map(range(0, 10), |i| float(drug2[i]) - float(drug1[i]))
+
+for i in range(0, 10) {
+    println("patient " + str(i + 1) + ": drug 1 " + str(round(float(drug1[i]), 1)) +
+            ", drug 2 " + str(round(float(drug2[i]), 1)) +
+            ", gain " + str(round(gains[i], 1)))
+}
+```
+
+Nine patients improve and one is unchanged. Patients differ a great deal from
+each other: drug 1 alone runs from −1.6 to 3.7 hours. The gain column sets that
+aside by comparing each patient only with themselves. A paired-line plot should
+retain those connections; two separate histograms would hide them.
+
+## 4. Analyse
+
+```bio
 let paired = ttest_paired(drug1, drug2)
 
 println("patients       " + str(len(gains)))

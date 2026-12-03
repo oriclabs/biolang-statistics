@@ -36,7 +36,10 @@ data.catalogue()
 
 These pages are generated from the CSVs by
 `node scripts/build-data-pages.mjs`, so the row counts, column types and
-ranges are read from the files rather than described from memory.
+ranges are read from the files rather than described from memory. What each
+column means, and its unit, cannot be read from a file: those are written by
+hand from each dataset's published documentation, and the generator refuses
+to run if a column has no description.
 
 Full citations, including any reshaping applied on export, are on each
 dataset's page and in `packages/statdata/PROVENANCE.md`.

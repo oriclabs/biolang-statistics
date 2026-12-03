@@ -91,8 +91,8 @@ const workshops = readChapters(srcDir)
   .filter((chapter) => /^workshops\/w\d/.test(chapter.file))
   .sort((left, right) => left.slug.localeCompare(right.slug, undefined, { numeric: true }));
 
-if (workshops.length !== 16) {
-  console.error(`expected 16 workshop chapters, found ${workshops.length}`);
+if (workshops.length !== 19) {
+  console.error(`expected 19 workshop chapters, found ${workshops.length}`);
   process.exit(1);
 }
 
@@ -104,7 +104,7 @@ wanted.set(
   [
     "# Statistics workshop workbooks",
     "",
-    "These sixteen `.bln` files are executable companions to the practical",
+    "These nineteen `.bln` files are executable companions to the practical",
     "workshops in *Statistics, Plainly*. The book explains the ideas; a workbook",
     "lets you change the data or assumptions and immediately see what changes.",
     "",

@@ -74,9 +74,9 @@ Now they are comparable. That flower is 0.90 standard deviations below average
 on sepal length and 1.31 below on petal width — unremarkable on one, more
 unusual on the other.
 
-Standardising is required whenever a method measures distances between
-observations across variables: PCA, clustering, k-nearest-neighbours,
-regularised regression. Without it, whichever variable happens to be measured in
+Standardising is required by methods that measure distances between
+observations across several variables (such as the clustering and PCA of the
+advanced routes). Without it, whichever variable happens to be measured in
 larger units dominates, purely because of the units.
 
 <div class="not-true">
@@ -96,6 +96,32 @@ if the shape was normal to begin with.
 
 A transformation applies a non-linear function, and non-linear is the point:
 it stretches part of the scale and compresses another.
+
+<div class="plainly">
+
+**What a logarithm is.** A logarithm answers "how many times do I multiply to
+get here?" Each doubling adds the same amount to the log:
+
+```bio
+println("log(2) " + str(round(log(2.0), 4)))
+println("log(4) " + str(round(log(4.0), 4)))
+println("log(8) " + str(round(log(8.0), 4)))
+println("exp(log(8)) " + str(round(exp(log(8.0)), 4)))
+```
+
+```text
+log(2) 0.6931
+log(4) 1.3863
+log(8) 2.0794
+exp(log(8)) 8.0
+```
+
+Every doubling added 0.69. So on a log scale, equal steps mean equal
+multiplications. `log` here is the **natural log**, the one most statistics
+software means by `log`, and `exp` undoes it. Other bases, such as 10 or 2,
+change the numbers on the axis, never the shape.
+
+</div>
 
 Ozone was strongly right-skewed. Take logs:
 
@@ -127,11 +153,13 @@ on both sides. Nothing was removed to produce the right-hand panel — only the
 scale changed.</figcaption>
 </figure>
 
-Notice it slightly overshot, into mild left skew. Transformation is a blunt
+Notice it overshot, into moderate left skew: −0.56 is just past the 0.5 mark
+from [chapter 6](ch06-shape-and-outliers.md). Transformation is a blunt
 instrument, and "roughly symmetric" is the realistic goal.
 
 **Why a log works.** It compresses large values much more than small ones: the
-gap from 1 to 10 becomes the same size as the gap from 10 to 100. A long right
+gap from 1 to 10 becomes the same size as the gap from 10 to 100, whichever
+base you use. A long right
 tail is exactly a few values many times larger than the rest, so a log is
 precisely the right medicine — and it is the natural scale for anything that
 grows by multiplication rather than addition.
@@ -139,7 +167,7 @@ grows by multiplication rather than addition.
 Which is most things that are skewed: concentrations, incomes, populations,
 gene expression, reaction rates.
 
-## Poisson-like counts often want a square root
+## Counts often want a square root
 
 Chapter 13 will need groups with comparable spread. The insect sprays do not
 have it:
@@ -166,7 +194,8 @@ F  raw sd 6.213   sqrt sd 0.751
 Raw, the spreads differ by a factor of three. On the square-root scale they are
 nearly identical.
 
-That is not luck. For Poisson-like counts, variance grows with the mean — a
+That is not luck. For counts of events (chapter 9 calls them Poisson-like),
+variance grows with the mean — a
 plot averaging 16 insects varies more than one averaging 2 — and the square
 root approximately stabilises that relationship. It can make an equal-variance
 method more reasonable when it was not reasonable on the original scale.
@@ -203,8 +232,8 @@ Transform for the analysis, then decide deliberately how to report:
 - **Back-transform and name what you get** — "geometric mean 30.5 ppb", never
   "mean 30.5 ppb".
 - For a ratio-like question, back-transformed differences become *ratios*,
-  which is often exactly what you wanted: a difference of 0.7 in logs is a
-  factor of two.
+  which is often exactly what you wanted: a difference of 0.69 in natural logs
+  is a factor of two.
 
 </div>
 
@@ -213,7 +242,7 @@ Transform for the analysis, then decide deliberately how to report:
 | Data | Try | Because |
 |---|---|---|
 | Right-skewed, all positive | log | Compresses the tail; suits multiplicative quantities |
-| Poisson-like counts | square root | Often stabilises variance growing with the mean |
+| Counts of events | square root | Often stabilises variance growing with the mean |
 | Proportions | logit | Unbounds a 0–1 scale |
 | Right-skewed with zeros | `log(x + 1)`, or square root | log(0) is undefined |
 | Left-skewed | square or cube | Stretches the upper end |
@@ -221,7 +250,8 @@ Transform for the analysis, then decide deliberately how to report:
 Two hard limits.
 
 **A transformation cannot fix a bimodal distribution.** Old Faithful's two humps
-stay two humps under any monotonic function — you can stretch the axis, but you
+stay two humps under any transformation that keeps the order of the values —
+you can stretch the axis, but you
 cannot merge the peaks. Two humps is a signal that two things were mixed, and
 the answer is to separate them, not to rescale them.
 
@@ -234,7 +264,8 @@ scale you view it on is equally wrong.
 
 Choose the transformation from what the quantity *is* — multiplicative, a count,
 a proportion — before looking at the result. Searching a menu of transformations
-for the one that gives the nicest p-value is p-hacking, and it is harder to spot
+for the one that gives the nicest p-value is p-hacking (choosing the analysis
+after seeing which gives the answer you want), and it is harder to spot
 than most because each individual step looks like diligence.
 
 </div>

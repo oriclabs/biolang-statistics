@@ -28,3 +28,11 @@ println("negative predictive value " +
         str(round(100.0 * true_negative / all_negative, 1)) + "%")
 println("LR+ " + str(round(lr_positive, 1)) +
         ", LR- " + str(round(lr_negative, 3)))
+
+let pre_test_odds = 0.01 / (1 - 0.01)
+let post_test_odds = pre_test_odds * lr_positive
+
+println("pre-test odds   " + str(round(pre_test_odds, 4)))
+println("post-test odds  " + str(round(post_test_odds, 4)))
+println("post-test probability " +
+        str(round(100.0 * post_test_odds / (1 + post_test_odds), 1)) + "%")

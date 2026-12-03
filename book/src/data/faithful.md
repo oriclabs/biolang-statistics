@@ -10,12 +10,14 @@ import "statdata" as data
 let faithful = data.load("faithful")
 ```
 
+**Used in:** [Chapter 3. Looking at data](../ch03-looking-at-data.md), [Chapter 5. Spread and position](../ch05-spread.md), [Chapter 10. Samples, and how much they wobble](../ch10-sampling.md), [Chapter 11. Confidence intervals](../ch11-confidence-intervals.md), [Chapter 12. Tests and p-values](../ch12-tests-and-p-values.md), [Chapter 15. Correlation and regression](../ch15-correlation-and-regression.md), [Workshop 17: predicting the next eruption](../workshops/w17-real-regression.md), [Lesson 1: Load something and look at it](../tutorial/t01-look.md), [Lesson 4: Your answer would have wobbled](../tutorial/t04-uncertainty.md), [Lesson 5: Ask for a p-value](../tutorial/t05-pvalues.md), [Setup, and running the code](../appendix-setup.md), [How to read this book](../how-to-read.md), [Introduction](../introduction.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `eruptions` | number | 1.6 to 5.1, mean 3.488 | 0 |
-| `waiting` | number | 43 to 96, mean 70.897 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `eruptions` | How long one eruption lasted | minutes | number | 1.6 to 5.1, mean 3.488 | 0 |
+| `waiting` | Wait from that eruption until the next one | minutes | number | 43 to 96, mean 70.897 | 0 |
 
 ## First rows
 

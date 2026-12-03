@@ -20,17 +20,11 @@ guessing:
 - what a p-value does and does not tell you
 - when two groups differ by more than the noise, and how much more
 - when a relationship between two things is worth taking seriously
-- how to make a first analysis plan before choosing a statistical test
-- why descriptive and inferential statistics are different jobs
-- how sampling, outcome type and study design lead to an appropriate method
-- how SRS, systematic, stratified, cluster, multistage and convenience samples
-  physically select different units
-- how to choose a plot and recognise curvature, clusters, fans, boundaries,
-  mixtures, missingness and model failure by sight
-- how PMF, PDF, CDF and quantiles connect to the mechanism, support and
-  parameters of common discrete and continuous distributions
-- how to inspect duplicates, units, ranges, batches, detection limits and
-  missing-data patterns before analysis
+- how the way a sample was chosen limits what it can tell you
+- which picture to draw first, and what a curve, a fan or two clumps in it
+  means
+- how to check a table for duplicates, wrong units and missing values before
+  trusting it
 
 That is the foundation of a first course, and it is enough to read many papers
 and reports critically. The book ends with a complete first-analysis workflow;

@@ -21,6 +21,9 @@ fn mad(x) {
 println("ozone  sd " + str(stdev(ozone)) + "  iqr " + str(iqr(ozone)) + "  mad " + str(mad(ozone)))
 println("speed  sd " + str(stdev(speed)) + "  iqr " + str(iqr(speed)) + "  mad " + str(mad(speed)))
 
+let five = [2.0, 3.0, 4.0, 5.0, 6.0]
+println("variance " + str(variance(five)) + "   sd " + str(round(stdev(five), 2)))
+
 let typo = concat(slice(speed, 0, 99), [8700.0])
 println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo)))
 
@@ -32,6 +35,17 @@ println("25th " + str(quantile(ozone, 0.25)))
 println("50th " + str(quantile(ozone, 0.50)))
 println("75th " + str(quantile(ozone, 0.75)))
 println("90th " + str(quantile(ozone, 0.90)))
+
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+
+for g in unique(group) {
+    let x = pick(g)
+    println(g + "  n " + str(len(x)) + "  mean " + str(round(mean(x), 3)) +
+            "  sd " + str(round(stdev(x), 3)))
+}
 
 let w = col(data.load("faithful"), "waiting")
 let mu = mean(w)

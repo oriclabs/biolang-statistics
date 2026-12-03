@@ -284,6 +284,36 @@ treatment may be very costly. A missed signal in screening for a dangerous
 condition may be worse. Statistics supplies the trade-off; scientific, ethical
 and practical consequences decide how to set it.
 
+Power can be watched in the same way as false alarms. This time put a real
+effect in. Draw two groups from the Old Faithful waiting times as before, add
+8 minutes to every value in the second group, and test. The null is now false
+by construction, so every p-value above 0.05 is a missed signal.
+
+```bio
+fn shifted_p(n) {
+    let draw = sample(w, 2 * n)
+    let later = map(slice(draw, n, 2 * n), |v| v + 8.0)
+    ttest(slice(draw, 0, n), later).p_value
+}
+
+for n in [10, 40] {
+    set_seed(20260821)
+    let found = filter(map(range(0, 1000), |i| shifted_p(n)), |p| p < 0.05)
+    println(str(n) + " per group: p below 0.05 in " + str(len(found)) + " of 1000")
+}
+```
+
+```text
+10 per group: p below 0.05 in 241 of 1000
+40 per group: p below 0.05 in 746 of 1000
+```
+
+With 10 per group the test notices a real 8-minute difference about one time in
+four. With 40 per group it notices three times in four. **That fraction is the
+power**: the share of studies of this size that detect
+an effect of this size. Same effect, same test, same α; only the amount of
+data changed.
+
 At a fixed sample size, demanding a smaller α reduces false alarms but usually
 increases missed signals. Collecting more independent information can improve
 power without relaxing α. That is why sample-size planning needs a smallest

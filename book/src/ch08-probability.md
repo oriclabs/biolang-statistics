@@ -68,7 +68,22 @@ P(female and survived) 0.1563
 Every one of those is a count divided by a count. There is nothing else going
 on.
 
-## Two rules
+## Two rules, and one that comes free
+
+**Complement, for "not".** P(not A) = 1 − P(A). An event either happens or it
+does not, so the two probabilities add to 1. P(survived) was 0.323, so:
+
+```bio
+println("P(did not survive) = " + str(round(1.0 - float(lived) / everyone, 4)))
+```
+
+```text
+P(did not survive) = 0.677
+```
+
+It looks too simple to need stating, but it is the quickest route to any "at
+least one" question — find the chance of *none* and subtract it from 1 — and
+[chapter 12](ch12-tests-and-p-values.md) relies on it.
 
 **Addition, for "or".** P(A or B) = P(A) + P(B) − P(A and B). Subtract the
 overlap, or you count it twice. If the events cannot both happen — *mutually
@@ -177,6 +192,43 @@ positive results.</figcaption>
 
 P(positive | condition) = 99%. P(condition | positive) = 1%. Same test, same two
 events, reversed condition, and the answers differ by a factor of a hundred.
+
+Four words describe this calculation, and each is one of the counts above
+divided by another:
+
+```bio
+let people = 1000000
+let sick = people / 10000
+let healthy = people - sick
+let true_positives = sick * 99 / 100
+let false_positives = healthy / 100
+
+println("prevalence                " + str(float(sick) / people))
+println("sensitivity               " + str(float(true_positives) / sick))
+println("specificity               " + str(float(healthy - false_positives) / healthy))
+println("positive predictive value " + str(round(float(true_positives) / (true_positives + false_positives), 4)))
+```
+
+```text
+prevalence                0.0001
+sensitivity               0.99
+specificity               0.99
+positive predictive value 0.0098
+```
+
+- **Prevalence** is the share of the whole group that has the condition: 100
+  of 1,000,000. It is the base rate.
+- **Sensitivity** is the share of people *with* the condition whom the test
+  flags: 99 of 100.
+- **Specificity** is the share of people *without* the condition whom the test
+  clears: 989,901 of 999,900.
+- **Positive predictive value** is the share of positive results that are
+  genuine: 99 of 10,098. (The negative predictive value is the same idea for
+  negative results.)
+
+Sensitivity and specificity describe the test. The predictive value describes
+the test *and* the group it was used on, which is why it is the one that
+changes with the base rate.
 
 Nothing is wrong with the test. The rarity of the condition — the **base
 rate** — dominates, and it is the piece the intuition leaves out. This is why

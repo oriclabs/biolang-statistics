@@ -1,0 +1,33 @@
+# Missing data and measurement quality
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/missingness-and-measurement.bl
+
+set_seed(20260821)
+let n = 2000
+let noise = rnorm(n, 0.0, 10.0)
+let people = map(range(0, n), |i| {
+    let old = random() < 0.5
+    {old: old, pain: (if old { 60.0 } else { 50.0 }) + noise[i], u: random()}
+})
+fn seen(label, keep) {
+    let rows = filter(people, keep)
+    println(label + ": " + str(len(rows)) + " seen, mean " +
+            str(round(mean(map(rows, |p| p.pain)), 1)))
+    rows
+}
+let everyone = seen("truth, nobody missing", |p| true)
+let mcar = seen("MCAR, missing by chance", |p| p.u > 0.35)
+let mar = seen("MAR, older people miss more", |p| p.u > (if p.old { 0.6 } else { 0.1 }))
+let mnar = seen("MNAR, bad pain misses more", |p| p.u > (if p.pain > 60.0 { 0.75 } else { 0.1 }))
+
+fn group_mean(rows, old) { mean(map(filter(rows, |p| p.old == old), |p| p.pain)) }
+fn reweighted(rows) {
+    let share_old = len(filter(people, |p| p.old)) / (1.0 * n)
+    share_old * group_mean(rows, true) + (1.0 - share_old) * group_mean(rows, false)
+}
+println("MAR, reweighted by age group: mean " + str(round(reweighted(mar), 1)))
+println("MNAR, reweighted by age group: mean " + str(round(reweighted(mnar), 1)))

@@ -10,18 +10,20 @@ import "statdata" as data
 let anscombe = data.load("anscombe")
 ```
 
+**Used in:** [Chapter 15. Correlation and regression](../ch15-correlation-and-regression.md), [Workshop 8: a model that passes numerically and fails visually](../workshops/w08-misleading-model.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `x1` | number | 4 to 14, mean 9 | 0 |
-| `x2` | number | 4 to 14, mean 9 | 0 |
-| `x3` | number | 4 to 14, mean 9 | 0 |
-| `x4` | number | 8 to 19, mean 9 | 0 |
-| `y1` | number | 4.26 to 10.84, mean 7.501 | 0 |
-| `y2` | number | 3.1 to 9.26, mean 7.501 | 0 |
-| `y3` | number | 5.39 to 12.74, mean 7.5 | 0 |
-| `y4` | number | 5.25 to 12.5, mean 7.501 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `x1` | x values of the first constructed set | — | number | 4 to 14, mean 9 | 0 |
+| `x2` | x values of the second set (the same as `x1`) | — | number | 4 to 14, mean 9 | 0 |
+| `x3` | x values of the third set (the same as `x1`) | — | number | 4 to 14, mean 9 | 0 |
+| `x4` | x values of the fourth set: ten equal values and one far from them | — | number | 8 to 19, mean 9 | 0 |
+| `y1` | y values of the first set | — | number | 4.26 to 10.84, mean 7.501 | 0 |
+| `y2` | y values of the second set | — | number | 3.1 to 9.26, mean 7.501 | 0 |
+| `y3` | y values of the third set | — | number | 5.39 to 12.74, mean 7.5 | 0 |
+| `y4` | y values of the fourth set | — | number | 5.25 to 12.5, mean 7.501 | 0 |
 
 ## First rows
 

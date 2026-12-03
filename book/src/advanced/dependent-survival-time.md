@@ -1,9 +1,9 @@
-# Repeated, clustered, survival and time-series data
+# Time series, spatial and other dependence
 
 <div class="plainly">
 
-**Question solved.** What changes when neighbouring rows share a person,
-cluster, event process or time history?
+**Question solved.** What changes when neighbouring rows share a time history,
+a location, a network or a fixed total?
 
 </div>
 
@@ -14,44 +14,20 @@ between-person variation as one measurement from ten people. Ordinary methods
 often produce plausible coefficients but uncertainty that is too small when
 dependence is ignored.
 
-## Mixed-effects models and GEE
+## Repeated, clustered and survival data live on other pages
 
-- A **mixed-effects model** represents cluster-specific variation through
-  random effects and can estimate subject/cluster-specific relationships.
-- **Generalised estimating equations (GEE)** target population-average effects
-  with dependence represented in the uncertainty calculation.
-- **Cluster-robust standard errors** can protect uncertainty with enough
-  independent clusters, but do not automatically model cluster-specific change.
+Two kinds of dependence have their own pages, so they are only named here.
 
-Random intercepts allow baseline levels to vary. Random slopes allow change to
-vary. With very few clusters, asymptotic uncertainty can remain unreliable.
+- **Repeated and clustered measurements** — several visits per person, or
+  patients within clinics. Mixed-effects models and generalised estimating
+  equations are explained in
+  [repeated and complex experimental designs](repeated-and-complex-designs.md).
+- **Time until an event** — follow-up that ends before the event for some
+  people (censoring). Kaplan-Meier curves, the log-rank test and Cox regression
+  are explained in [survival analysis in practice](survival-analysis-in-practice.md).
 
-Repeated-measures ANOVA is useful for balanced, regular designs but has strong
-covariance assumptions and handles missing visits awkwardly. Mixed models are
-usually more flexible; neither makes informative dropout disappear.
-
-## Survival data
-
-Time-to-event data combines whether the event occurred with observed follow-up
-time. **Censoring** means the exact event time is unknown beyond a limit; it is
-not ordinary missingness.
-
-- Kaplan-Meier estimates the survival curve.
-- The log-rank test compares curves under a particular weighting of event times.
-- Cox regression models hazard ratios without specifying a baseline hazard.
-- Parametric survival models describe both baseline timing and covariate effects.
-
-The hazard is the instantaneous event rate among those still event-free. A
-hazard ratio is not a risk ratio and does not directly say how many more people
-experience the event by a stated time.
-
-Check proportional hazards: a single Cox hazard ratio is hard to interpret when
-the relative hazard changes over time. Report survival probability or restricted
-mean survival time at meaningful horizons where useful.
-
-Competing risks, recurrent events and informative censoring require extensions;
-treating competing events as ordinary independent censoring can misstate event
-probabilities.
+The rest of this page covers dependence that comes from time order, from
+location, from network links and from parts that must sum to a whole.
 
 ## Time series
 
@@ -106,6 +82,7 @@ percentage independently creates redundant tests and misleading correlations.
 
 ## What to report
 
-Name every dependence level, number of independent clusters, follow-up and
-censoring definition, time ordering, covariance/random-effect structure,
-validation scheme and sensitivity to alternative dependence assumptions.
+Name every dependence level, the number of independent units, the time
+ordering, how trend and seasonality were handled, the spatial or network
+structure assumed, the validation scheme and how the answer changes under other
+reasonable dependence assumptions.

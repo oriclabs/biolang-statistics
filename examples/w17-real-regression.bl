@@ -1,0 +1,54 @@
+# Workshop 17: predicting the next eruption
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w17-real-regression.bl
+
+import "statdata" as data
+
+let f = data.load("faithful")
+let e = col(f, "eruptions")
+let w = col(f, "waiting")
+let n = len(e)
+let fit = lm(e, w)
+
+println("eruptions " + str(n) + ", lasting " + str(min(e)) + " to " +
+        str(max(e)) + " minutes")
+println("intercept " + str(round(fit.intercept, 2)) + " minutes")
+println("slope     " + str(round(fit.slope, 2)) +
+        " minutes of waiting per minute of eruption")
+println("95% CI    " + str(round(fit.slope - 1.96 * fit.std_error, 2)) +
+        " to " + str(round(fit.slope + 1.96 * fit.std_error, 2)))
+println("R2        " + str(round(fit.r_squared, 3)))
+
+let res = map(range(0, n), |i| w[i] - (fit.intercept + fit.slope * e[i]))
+let s = sqrt(sum(map(res, |r| r * r)) / (n - 2))
+
+println("residual SD " + str(round(s, 2)) + " minutes")
+for band in [[1.5, 2.5], [2.5, 3.5], [3.5, 4.5], [4.5, 5.5]] {
+    let r = map(filter(range(0, n), |i| e[i] >= band[0] and e[i] < band[1]),
+                |i| res[i])
+    println("eruptions " + str(band[0]) + " to " + str(band[1]) + " min: " +
+            str(len(r)) + " rows, mean residual " + str(round(mean(r), 2)) +
+            ", SD " + str(round(stdev(r), 2)))
+}
+println("correlation of each residual with the next one " +
+        str(round(cor(slice(res, 0, n - 1), slice(res, 1, n)), 2)))
+
+let x0 = 4.0
+let predicted = fit.intercept + fit.slope * x0
+let xbar = mean(e)
+let sxx = sum(map(e, |x| (x - xbar) * (x - xbar)))
+let se_line = s * sqrt(1.0 / n + (x0 - xbar) * (x0 - xbar) / sxx)
+let se_new = s * sqrt(1 + 1.0 / n + (x0 - xbar) * (x0 - xbar) / sxx)
+
+println("predicted wait after a 4-minute eruption " +
+        str(round(predicted, 1)) + " minutes")
+println("95% interval for the average wait " +
+        str(round(predicted - 1.96 * se_line, 1)) + " to " +
+        str(round(predicted + 1.96 * se_line, 1)))
+println("95% interval for one new wait     " +
+        str(round(predicted - 1.96 * se_new, 1)) + " to " +
+        str(round(predicted + 1.96 * se_new, 1)))

@@ -64,6 +64,11 @@ Ask these questions in order:
 4. **What are the units and what does zero mean?** This decides whether ratios,
    logs and coefficients of variation will make sense later.
 
+Some measurements have a true zero, where 0 means none of the thing: weight,
+concentration. For those, "twice as much" makes sense. Others do not —
+temperature in °C, calendar year — and for those differences make sense (20 °C
+is ten degrees warmer than 10 °C) but ratios do not (it is not twice as hot).
+
 Do not begin by asking which data type the software reports. Begin by completing
 the sentence “one row records ___, and this column records ___ in ___ units.”
 If that sentence is unclear, the analysis is not ready.
@@ -136,6 +141,12 @@ no.
 Ordered categories are the genuinely contested case, and you should know that
 the argument exists rather than being told a rule.
 
+Take a questionnaire scored 1 to 5, or a tumour staged I to IV. The order is
+real: a 4 is better than a 3, and stage III is worse than stage II. What nobody
+can say is that a 4 is exactly one unit better than a 3, or that each stage is
+worse than the last by the same amount.
+
+Compare that with a column that looks similar in a file but is not ordinal.
 Guinea pigs in the tooth-growth experiment were given vitamin C at three doses:
 
 ```bio
@@ -156,16 +167,16 @@ real and treating it as a number is right. Note that the spacing is *not* even:
 that dose should be analysed on a log scale, as [chapter 7](ch07-transformations.md)
 would suggest.
 
-Compare that with a questionnaire scored 1 to 5. The codes look identical in the
-file. The difference is that nobody can say a 4 is exactly one unit better than
-a 3 in the way that 1 mg is exactly 0.5 mg more than 0.5 mg.
+That is the difference from the questionnaire. Both columns hold a few small
+numbers, but 1 mg is exactly 0.5 mg more than 0.5 mg, and no such statement can
+be made about a 4 and a 3.
 
 The usual advice: average an ordinal variable only if you are prepared to defend
 the claim that its steps are equal. The safer alternatives are the median and
 the rank-based methods in [chapter 13](ch13-comparing-groups.md), which use only
 the order and are not troubled by the spacing at all.
 
-And sometimes the order is not even a total one:
+And sometimes only part of a column is ordered:
 
 ```bio
 println("classes " + str(unique(col(data.load("titanic"), "Class"))))
@@ -205,7 +216,9 @@ because most are not.
 ## Contingency tables
 
 Two categorical variables together give a table of counts, one cell per
-combination. This is the hair and eye colour of 592 statistics students:
+combination. This is the hair and eye colour of 592 statistics students. The
+code below only counts each hair–eye combination and lines the numbers up; you
+can skip to the output.
 
 ```bio
 let hair = data.load("haireye")

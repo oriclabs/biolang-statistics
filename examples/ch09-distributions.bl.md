@@ -47,6 +47,19 @@ recovering or not. One parameter: p.
 successes. Twenty patients, each recovering with probability 0.3; how many
 recover? The mean is np and the variance np(1 − p).
 
+Put the numbers in. The SD is the square root of the variance, and
+`pbinom(k, n, p)` is the probability of k or fewer successes in n tries:
+
+```bio
+println("expected recoveries " + str(20 * 0.3))
+println("sd                  " + str(round(sqrt(20 * 0.3 * (1.0 - 0.3)), 2)))
+println("P(4 to 8 recover)   " + str(round(pbinom(8, 20, 0.3) - pbinom(3, 20, 0.3), 4)))
+```
+
+Expect 6 recoveries, give or take about 2. A ward that sees 4 or 8 has not
+seen anything unusual: results in that range turn up more than three times in
+four.
+
 The word doing the work is **independent**. If patients are in the same ward, or
 plots share a water supply, the binomial is the wrong model and it will
 understate your variability.
@@ -75,9 +88,9 @@ Every group has variance well above its mean — spray F by more than a factor o
 two. This is **overdispersion**, and it is common in real count data.
 Insects cluster; plots differ in ways nobody recorded; the rate is not constant.
 
-Assuming Poisson anyway gives standard errors that are too small, confidence
-intervals too narrow and p-values too small — all in the direction of
-overconfidence. The **negative binomial** is the usual repair: a Poisson whose
+Assuming Poisson anyway makes you more confident than the data justify: every
+statement of uncertainty built on it comes out too small. Chapters 10 to 12
+show how. The **negative binomial** is the usual repair: a Poisson whose
 rate itself varies, with a second parameter for the excess.
 
 Comparing the mean and the variance of a count is a free diagnostic, exactly
@@ -87,8 +100,9 @@ do not use a Poisson.
 ## The ones that measure things
 
 **Uniform** — every value in a range equally likely. Rare in nature; common as a
-building block, and the shape a p-value takes when the null is true, as
-[chapter 12](ch12-tests-and-p-values.md) showed.
+building block, and it returns in
+[chapter 12](ch12-tests-and-p-values.md), where it describes what a test
+reports when there is nothing to find.
 
 **Exponential** — waiting time until the next event, when events arrive at a
 constant rate. The Poisson's continuous partner. Memoryless: having waited an
@@ -96,16 +110,23 @@ hour tells you nothing about how much longer you will wait.
 
 **Normal** — the bell curve. It arises when many small independent effects add
 up, which is why it describes measurement error so well and why
-[chapter 10](ch10-sampling.md) keeps producing it from data that is nothing like
-it.
+[chapter 10](ch10-sampling.md) will keep producing it from data that is nothing
+like it.
 
 The normal's useful property is that everything about it follows from the mean
-and the SD:
+and the SD. `pnorm(z)` is the share of a normal distribution lying below the
+point z standard deviations from the mean, so the share between −1 and +1 is
+`pnorm(1.0) - pnorm(-1.0)`:
 
 ```bio
 println("within 1 sd " + str(round(pnorm(1.0) - pnorm(-1.0), 4)))
 println("within 2 sd " + str(round(pnorm(2.0) - pnorm(-2.0), 4)))
 ```
+
+numbers as areas. The horizontal axis counts standard deviations from the mean,
+so the picture fits any normal distribution: about two thirds of values fall in
+the dark band, and all but about one in twenty fall in the two bands
+together.</figcaption>
 
 **Optional software detail: where these numbers come from.** `pnorm` has no closed form — there is no
 formula for the area under a bell curve — so every implementation computes it,
@@ -114,7 +135,7 @@ and how well it does so is a real property of the software.
 BioLang's agrees with R to about 4 x 10^-14 here, and stays accurate a long way
 into the tail: `pnorm(-10)` is 7.6199 x 10^-24 rather than the zero that a
 seven-figure approximation would round it to. That matters more than it sounds,
-because [chapter 14](ch14-counts-and-tables.md) needs p-values below 10^-20 and
+because [chapter 14](ch14-counts-and-tables.md) needs probabilities below 10^-20 and
 anything taking a logarithm of one needs it not to be zero.
 
 Every figure in this chapter is [checked against R](appendix-validation.md) to
@@ -126,9 +147,9 @@ the special case with mean 0 and SD 1 — which is what a z-score from
 and this table go together.
 
 The [visual distribution guide](distribution-gallery.md#regions-z-scores-significance-and-confidence-intervals)
-shows what the central region and tails mean, why a z-score is a location rather
-than a probability, and how the tail area used for a p-value differs from a
-confidence interval drawn on an effect scale.
+shows what the central region and tails mean and why a z-score is a location
+rather than a probability. The rest of that section connects the regions to
+tests and intervals, which need chapters 10 to 12 first.
 
 ## Testing the claim against real data
 
@@ -167,26 +188,12 @@ badly, because its excess is all on one side.
 
 Counting how many fall inside a band cannot detect which side they fell out of.
 
-## The three that come from tests
+## Three you will meet later
 
-These describe statistics rather than data, and you will meet them as reference
-distributions rather than as models of anything.
-
-**t** — like a normal but with heavier tails, controlled by degrees of freedom.
-It is what you use in place of a normal when the standard deviation was
-estimated from the same small sample; the heavier tails are the price of not
-knowing the spread. As df grows it becomes the normal.
-
-**Chi-square** — the sum of squared standard normals. Turns up wherever squared
-deviations are added: variances, and the count tables of
-[chapter 14](ch14-counts-and-tables.md).
-
-**F** — a ratio of two variances, which is why it is the ANOVA statistic in
-[chapter 13](ch13-comparing-groups.md).
-
-You do not need their formulas. You need to know that a test statistic is
-compared against one of these, and that *which* one, and with how many degrees
-of freedom, is determined by the design.
+**t**, **chi-square** and **F** are not models of data. They are the yardsticks
+that tests hold a result against, to judge whether it is bigger than chance
+alone would produce. You do not need their formulas, and you will meet each
+where it is used, in chapters 11 to 14.
 
 ## Choosing
 
@@ -215,15 +222,16 @@ histogram is usually a small sample.
 
 **Not true.** My data is not normal, so I cannot use these methods.
 
-Very little in this book requires your data to be normal. The t-test, ANOVA and
-regression make assumptions about *residuals* and about the sampling
-distribution of an estimate — and [chapter 10](ch10-sampling.md) showed the
-sampling distribution of a mean becoming normal from a distribution with two
-humps and no bell shape anywhere in it.
+Very little in this book requires your raw data to be normal. The methods in
+the later chapters lean on something weaker: that an *average* of many values
+behaves normally, even when the values themselves do not.
+[Chapter 10](ch10-sampling.md) will show exactly that, starting from a
+distribution with two humps and no bell shape anywhere in it.
 
 Real data is usually not normal. Incomes, waiting times, concentrations and
-counts are all skewed by nature. That is a reason to check residuals and think
-about the mechanism, not a reason to abandon the method.
+counts are all skewed by nature. That is a reason to think about the mechanism
+and to check each method's own assumptions when you reach it, not a reason to
+abandon the method.
 
 ## What to remember
 
@@ -234,7 +242,10 @@ about the mechanism, not a reason to abandon the method.
   check, and consider the negative binomial when the process supports it.
 - The normal gives 68% within 1 SD and 95% within 2, and those counts are a
   weak test of normality.
-- t, chi-square and F describe test statistics, not data.
+- A binomial count has mean np and SD √(np(1 − p)): 20 tries at p = 0.3 give 6,
+  give or take about 2.
+- t, chi-square and F are yardsticks for tests, not models of data. They come
+  later.
 - Your raw data does not have to be normal for the standard methods to work.
 
 Next: [samples, and how much they wobble](ch10-sampling.md) — where these

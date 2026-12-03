@@ -26,6 +26,11 @@ println("standardised: mean " + str(round(mean(zs), 10)) + "  sd " + str(round(s
 println("first flower: sepal " + str(sepal[0]) + " -> z " + str(round(zs[0], 4)))
 println("              petal " + str(petal[0]) + " -> z " + str(round(z(petal)[0], 4)))
 
+println("log(2) " + str(round(log(2.0), 4)))
+println("log(4) " + str(round(log(4.0), 4)))
+println("log(8) " + str(round(log(8.0), 4)))
+println("exp(log(8)) " + str(round(exp(log(8.0)), 4)))
+
 let ozone = filter(col(data.load("airquality"), "Ozone"), |v| v != nil and v != "")
 let logged = map(ozone, |v| log(v))
 let after = stats_shape(logged).summary

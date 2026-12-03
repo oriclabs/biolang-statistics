@@ -27,7 +27,7 @@ packages/
     PROVENANCE.md   where each one came from
 examples/           runnable foundation, tutorial and workshop code, generated
                     (also the workbench workspace)
-workbooks/          sixteen executable .bln workshop companions, generated
+workbooks/          nineteen executable .bln workshop companions, generated
 figures/
   generated/        scripts that draw the data figures
   out/              their output, committed
@@ -77,7 +77,7 @@ repository only when a workbook imports it.
 
 Or execute it from beginning to end with
 `bl notebook workbooks/w01-paired-clinical.bln`. See
-[`workbooks/README.md`](workbooks/README.md) for all sixteen.
+[`workbooks/README.md`](workbooks/README.md) for all nineteen.
 
 Installable, registry-discovered teaching collections are maintained in
 [`biolang-lessons`](https://github.com/oriclabs/biolang-lessons), grouped by
@@ -149,10 +149,10 @@ appear as claims to be corrected rather than as text to be quoted.
 ## Status
 
 Complete and checked: the introduction, all sixteen foundation chapters, four
-visual guides, all six tutorial lessons, sixteen practical workshops, twenty-one
-optional advanced routes and the reference appendices. All sixteen workshops
-also have generated `.bln` companions. The executable examples run, 122 printed output blocks
-match what BioLang produces, all 50 figures match their BioLang scripts, and
+visual guides, all six tutorial lessons, nineteen practical workshops, twenty
+optional advanced routes and the reference appendices. All nineteen workshops
+also have generated `.bln` companions. The executable examples run, 169 printed output blocks
+match what BioLang produces, all 55 figures match their BioLang scripts, and
 295 quantities are cross-checked independently in R — see
 [how the numbers were checked](book/src/appendix-validation.md).
 

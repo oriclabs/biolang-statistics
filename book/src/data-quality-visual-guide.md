@@ -19,6 +19,15 @@ you intended to measure.
 
 </div>
 
+<div class="plainly">
+
+**First time through.** Read down to the heading *MCAR, MAR and MNAR in plain
+language* and move on to chapter 4. Everything after it is reference, for when
+you meet a data-cleaning word you have not been taught yet — imputation, batch
+effect, censoring, winsorisation.
+
+</div>
+
 ## Start with what one row means
 
 Before inspecting values, identify:
@@ -269,5 +278,5 @@ dependence is part of the result.
 7. Were any values transformed, clipped, imputed or removed?
 8. Can another analyst reproduce every decision from the raw data?
 
-Continue with [a first analysis](ch16-first-analysis.md), using the original
-question and experimental unit to decide which of these clues matter.
+Next: [the centre](ch04-centre.md) — the mean, the median, and how to tell
+which one is lying to you.

@@ -14,6 +14,13 @@ let extra = col(data.load("sleep"), "extra")
 let drug1 = slice(extra, 0, 10)
 let drug2 = slice(extra, 10, 20)
 let gains = map(range(0, 10), |i| float(drug2[i]) - float(drug1[i]))
+
+for i in range(0, 10) {
+    println("patient " + str(i + 1) + ": drug 1 " + str(round(float(drug1[i]), 1)) +
+            ", drug 2 " + str(round(float(drug2[i]), 1)) +
+            ", gain " + str(round(gains[i], 1)))
+}
+
 let paired = ttest_paired(drug1, drug2)
 
 println("patients       " + str(len(gains)))

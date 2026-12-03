@@ -10,21 +10,26 @@ import "statdata" as data
 let biopsy = data.load("biopsy")
 ```
 
+**Used in:** [Workshop 14: choosing a diagnostic threshold](../workshops/w14-real-diagnostic.md), [Model diagnostics and comparison](../advanced/model-diagnostics-and-comparison.md), [Regression, interactions and generalised models](../advanced/regression-and-glms.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `id` | number | 61634 to 13454352, mean 1071704.099 | 0 |
-| `clump_thickness` | number | 1 to 10, mean 4.418 | 0 |
-| `cell_size_uniformity` | number | 1 to 10, mean 3.134 | 0 |
-| `cell_shape_uniformity` | number | 1 to 10, mean 3.207 | 0 |
-| `marginal_adhesion` | number | 1 to 10, mean 2.807 | 0 |
-| `single_epithelial_size` | number | 1 to 10, mean 3.216 | 0 |
-| `bare_nuclei` | number | 1 to 10, mean 3.545 | 16 |
-| `bland_chromatin` | number | 1 to 10, mean 3.438 | 0 |
-| `normal_nucleoli` | number | 1 to 10, mean 2.867 | 0 |
-| `mitoses` | number | 1 to 10, mean 1.589 | 0 |
-| `class` | category | `benign`, `malignant` | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `id` | Sample code number; a few numbers occur more than once | — | code | 61634 to 13454352 | 0 |
+| `clump_thickness` | Clump thickness | score, 1 to 10 | number | 1 to 10, mean 4.418 | 0 |
+| `cell_size_uniformity` | Uniformity of cell size | score, 1 to 10 | number | 1 to 10, mean 3.134 | 0 |
+| `cell_shape_uniformity` | Uniformity of cell shape | score, 1 to 10 | number | 1 to 10, mean 3.207 | 0 |
+| `marginal_adhesion` | Marginal adhesion | score, 1 to 10 | number | 1 to 10, mean 2.807 | 0 |
+| `single_epithelial_size` | Single epithelial cell size | score, 1 to 10 | number | 1 to 10, mean 3.216 | 0 |
+| `bare_nuclei` | Bare nuclei; the only column with missing values | score, 1 to 10 | number | 1 to 10, mean 3.545 | 16 |
+| `bland_chromatin` | Bland chromatin | score, 1 to 10 | number | 1 to 10, mean 3.438 | 0 |
+| `normal_nucleoli` | Normal nucleoli | score, 1 to 10 | number | 1 to 10, mean 2.867 | 0 |
+| `mitoses` | Mitoses | score, 1 to 10 | number | 1 to 10, mean 1.589 | 0 |
+| `class` | Reference diagnosis of the sample | — | category | `benign`, `malignant` | 0 |
+
+A *code* is a number used as a label, such as a patient number or a month, so
+no mean is given for it.
 
 ## First rows
 

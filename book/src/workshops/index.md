@@ -34,6 +34,10 @@ Every workshop uses the same seven headings:
 6. **Challenge**—a plausible alternative explanation or failure mode.
 7. **Report**—a short conclusion that includes uncertainty and limits.
 
+Workshop 10 holds two studies and runs through the headings once for each.
+Each page opens with a **Read first** line naming the chapters it relies on.
+Pages that go beyond the foundation chapters also list their **new words**.
+
 ## Published-data workshops
 
 These use the documented datasets shipped in `statdata`.
@@ -70,6 +74,16 @@ could only introduce:
 14. [Choosing a diagnostic threshold](w14-real-diagnostic.md)—Wisconsin cytology, sensitivity/specificity trade-offs and validation limits.
 15. [Agreement between laboratories](w15-real-agreement.md)—paired analytical-chemistry measurements, bias and limits of agreement.
 16. [Combining vaccine trials](w16-real-meta-analysis.md)—BCG risk ratios, a forest plot and heterogeneity.
+
+## Three more foundation workshops
+
+These need nothing beyond chapters 1 to 16 and fill three gaps in the first
+eight: a regression, a result that is not significant, and a table larger than
+2×2.
+
+17. [Predicting the next eruption](w17-real-regression.md)—Old Faithful, a slope with its interval, residuals and the limits of one prediction.
+18. [A result that is not significant](w18-not-significant.md)—plant weights, a wide interval that includes zero, and why that is not “no effect”.
+19. [A table with more than four cells](w19-larger-table.md)—hair and eye colour, expected counts and the cells that drive χ².
 
 ## How to use a workshop
 

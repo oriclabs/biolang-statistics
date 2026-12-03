@@ -92,10 +92,49 @@ for chance under a particular marginal model:
 \kappa=\frac{p_o-p_e}{1-p_e}.
 \]
 
-Kappa depends on prevalence and rater marginal frequencies. A low kappa can
-occur with high raw agreement when one category is rare. Show the full table,
-positive and negative agreement, and weighted kappa for genuinely ordered
-categories when appropriate.
+Here `p_o` is the observed proportion of agreement and `p_e` the proportion
+expected if the two raters judged independently, each at their own overall
+rate. Kappa is 1 for perfect agreement and 0 for agreement no better than
+chance.
+
+Two raters each read the same 100 slides as positive or negative. They agree
+that 2 are positive and that 90 are negative. Rater A alone calls 4 positive,
+and rater B alone calls another 4 positive.
+
+```bio
+let both_positive = 2
+let only_a = 4
+let only_b = 4
+let both_negative = 90
+let slides = 1.0 * (both_positive + only_a + only_b + both_negative)
+let observed = (both_positive + both_negative) / slides
+let a_positive = (both_positive + only_a) / slides
+let b_positive = (both_positive + only_b) / slides
+let by_chance = a_positive * b_positive + (1.0 - a_positive) * (1.0 - b_positive)
+let kappa = (observed - by_chance) / (1.0 - by_chance)
+println("observed agreement " + str(round(observed, 3)))
+println("agreement expected by chance " + str(round(by_chance, 3)))
+println("kappa " + str(round(kappa, 3)))
+```
+
+```text
+observed agreement 0.92
+agreement expected by chance 0.887
+kappa 0.291
+```
+
+**What to notice.** The raters agree on 92 slides in 100, yet kappa is only
+0.29. Each rater calls 6% of slides positive, so two raters who never looked at
+the slides and simply said "negative" 94% of the time would agree on
+0.06 × 0.06 + 0.94 × 0.94 = 0.887 of them. Almost all the observed agreement is
+of that cheap kind. Look at the positives: of the 10 slides that either rater
+called positive, they agree on 2.
+
+Kappa therefore depends on how common each category is, and on each rater's
+overall rates. The same raters, equally careful, would get a different kappa in
+a population where positives are common. Show the full table, report agreement
+on positives and on negatives separately, and use weighted kappa for genuinely
+ordered categories when appropriate.
 
 ## Internal consistency is not validity
 

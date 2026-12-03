@@ -3,13 +3,25 @@
 **Problem.** Thirteen trials estimate different effects of BCG vaccination.
 What does a pooled result mean when the studies disagree strongly?
 
+**Read first:** [chapter 11](../ch11-confidence-intervals.md) for standard
+errors and intervals, and [chapter 14](../ch14-counts-and-tables.md) for
+relative risk, which this page calls the risk ratio.
+
+**New words on this page:** log risk ratio, sampling variance, random-effects
+model, forest plot, heterogeneity, Q, I-squared, tau-squared, prediction
+interval, moderator, publication bias. Each is explained where it first
+appears, and the [glossary](../appendix-glossary.md) collects the definitions.
+
 ## 1. Briefing
 
 Each row supplies tuberculosis cases and non-cases in vaccinated and control
-groups. We compute each log risk ratio and sampling variance, then show a
-DerSimonian-Laird random-effects calculation because every step fits on the
-page. A modern analysis should compare estimators and investigate why studies
-differ.
+groups. We compute each trial’s log risk ratio (the logarithm of its relative
+risk, used because a halving and a doubling are the same distance from no
+effect on the log scale) and its sampling variance (the square of its standard
+error). We then show a DerSimonian-Laird random-effects calculation because
+every step fits on the page. A random-effects model lets each trial have its
+own true effect instead of assuming that all thirteen share one. A modern
+analysis should compare estimators and investigate why studies differ.
 
 ## 2. Units and design
 
@@ -19,7 +31,7 @@ Treating their participants as one giant 2x2 table would erase that structure.
 
 ## 3. Look first
 
-visible. Effects vary far beyond a common sampling wobble, so the pooled diamond
+with its interval, so every trial and its uncertainty stay visible. Effects vary far beyond a common sampling wobble, so the pooled diamond
 must not replace the study-level pattern.</figcaption>
 
 ## 4. Analyse
@@ -74,7 +86,9 @@ strong protection to none.
 
 The pooled estimate suggests lower tuberculosis risk with vaccination, but the
 large Q and between-study variance say that one common effect is not an adequate
-description. A prediction interval, prespecified moderators such as latitude,
+description. Disagreement between studies beyond sampling wobble is called
+heterogeneity. A prediction interval, prespecified moderators (study features
+that might explain why effects differ, such as latitude),
 and study-design appraisal are more informative than simply declaring the
 diamond statistically significant.
 
@@ -87,7 +101,8 @@ their uncertainty can differ materially.
 - Are effect definitions and follow-up comparable across trials?
 - Does allocation quality alter the estimate?
 - Were moderators chosen before seeing the forest plot?
-- Is publication bias plausible, and can it be distinguished from heterogeneity?
+- Is publication bias (unimpressive trials being less likely to be published)
+  plausible, and can it be distinguished from heterogeneity?
 - Does a pooled relative effect translate into a useful absolute effect in the
   target population?
 

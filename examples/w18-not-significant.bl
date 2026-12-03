@@ -1,0 +1,36 @@
+# Workshop 18: a result that is not significant
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/w18-not-significant.bl
+
+import "statdata" as data
+
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn plants(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+let ctrl = plants("ctrl")
+let trt1 = plants("trt1")
+let test = ttest(trt1, ctrl)
+
+println("control     mean " + str(round(mean(ctrl), 3)) +
+        ", SD " + str(round(stdev(ctrl), 3)) + ", n " + str(len(ctrl)))
+println("treatment 1 mean " + str(round(mean(trt1), 3)) +
+        ", SD " + str(round(stdev(trt1), 3)) + ", n " + str(len(trt1)))
+println("difference  " + str(round(test.mean_diff, 3)) +
+        " (treatment 1 minus control)")
+println("95% CI      " + str(round(test.confidence_lower, 3)) +
+        " to " + str(round(test.confidence_upper, 3)))
+println("p-value     " + str(round(test.p_value, 3)))
+
+println("as a share of the control mean: " +
+        str(round(100.0 * test.confidence_lower / mean(ctrl), 1)) + "% to " +
+        str(round(100.0 * test.confidence_upper / mean(ctrl), 1)) + "%")
+
+let welch = ttest(trt1, ctrl, {variance: "welch"})
+println("Welch 95% CI " + str(round(welch.confidence_lower, 3)) + " to " +
+        str(round(welch.confidence_upper, 3)) +
+        ", p " + str(round(welch.p_value, 3)))

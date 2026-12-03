@@ -33,6 +33,10 @@ println("std error   " + str(t.standard_error))
 println("95% CI      " + str(round(t.confidence_lower, 3)) + " to " + str(round(t.confidence_upper, 3)))
 ```
 
+(`ttest_one` is a test function, and tests do not arrive until
+[chapter 12](ch12-tests-and-p-values.md). We use it here only for the interval
+it returns. The `0.0` is a value to test against; ignore it until then.)
+
 The recipe is the obvious one: take the estimate and go out a couple of standard
 errors either side.
 
@@ -102,6 +106,43 @@ acceptable shorthand, as long as you know what it is shorthand *for*. The
 misreading becomes dangerous when people start treating the interval as a
 probability distribution over the parameter and reasoning about "the chance it's
 above 70".
+
+### The level is a choice
+
+Nothing forces 95%. It is a convention, and you can ask for another level. The
+same 30 eruptions:
+
+```bio
+for level in [["90%", 0.90], ["95%", 0.95], ["99%", 0.99]] {
+    let interval = ttest_one(s, 0.0, {confidence: level[1]})
+    println(level[0] + "  " + str(round(interval.confidence_lower, 2)) +
+            " to " + str(round(interval.confidence_upper, 2)) +
+            "   width " + str(round(interval.confidence_upper - interval.confidence_lower, 2)))
+}
+```
+
+Asking to be right more often costs width: the 99% interval is 14.2 minutes
+wide against 10.5 for the 95%, and the 90% is narrower at 8.7. The data did not change, and neither did the
+estimate in the middle. Whichever level you choose, say which, and choose it
+before looking at the result.
+
+**Not true.** A 95% confidence interval is the range that holds 95% of the
+values.
+
+It is a range for the *mean*, not for individual eruptions. Count how many of
+the 272 waiting times fall inside the interval we built for their mean:
+
+```bio
+let inside = filter(w, |v| t.confidence_lower <= v and v <= t.confidence_upper)
+println("waiting times inside the interval " + str(len(inside)) + " of " + str(len(w)))
+```
+
+Only 36 of 272, about one in eight. Most eruptions are outside the interval,
+and that is as it should be. How far individual
+values spread is the standard deviation's job, from
+[chapter 5](ch05-spread.md). The interval describes how well the mean has been
+pinned down, and it narrows as the sample grows; the spread of the eruptions
+themselves does not.
 
 ## Width is the useful part
 
@@ -173,9 +214,23 @@ with a non-significant difference — is much rarer but also possible.
 
 **If the question is about a difference, put the interval on the difference.**
 
-The correct interval to report for this comparison is on the difference in
-means, and the paired case in [chapter 12](ch12-tests-and-p-values.md) makes
-the same point from the other direction.
+So build that interval. The same function that gave the p-value returns it:
+
+```bio
+let gap = ttest(pick("trt2"), pick("trt1"))
+println("trt2 minus trt1 " + str(round(gap.mean_diff, 3)))
+println("95% CI          " + str(round(gap.confidence_lower, 3)) + " to " + str(round(gap.confidence_upper, 3)))
+```
+
+Plants under treatment 2 weighed 0.865 more on average, in the units the
+weights were recorded in, and the interval for that difference runs from 0.26
+to 1.47. It stays clear of zero, which is the
+same message as the small p-value, and it also says how big the difference
+might be. **This one interval, not the two separate ones, answers the
+question.**
+
+The paired case in [chapter 12](ch12-tests-and-p-values.md) makes the same
+point from the other direction.
 
 ## When there is no formula
 
@@ -214,8 +269,22 @@ For a proportion the same shape applies with a different standard error:
 
 > SE = √( p(1−p) / n )
 
-with two warnings. The approximation is poor when p is near 0 or 1, or when n is
-small — better intervals exist for that case. And an interval for a proportion
+Of the 470 women aboard the Titanic, 344 survived:
+
+```bio
+let p = float(344) / 470
+let se = sqrt(p * (1.0 - p) / 470)
+println("proportion " + str(round(p, 4)))
+println("std error  " + str(round(se, 4)))
+println("95% CI     " + str(round(p - 1.96 * se, 3)) + " to " + str(round(p + 1.96 * se, 3)))
+```
+
+73% survived, and the interval runs from 69% to 77%: about four points either
+way.
+
+That comes with two warnings. The approximation is poor when p is near 0 or 1,
+or when n is small. The **Wilson interval**, a corrected version of the same
+idea that most statistical software offers, is the better choice there. And an interval for a proportion
 can extend below 0 or above 1, which is a signal you are using the wrong method,
 not a discovery about the world.
 

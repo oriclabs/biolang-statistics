@@ -100,6 +100,43 @@ out of logistic regression. They are routinely reported as though they were
 risk ratios, which overstates the effect — sometimes by a factor of three, as
 here.
 
+### An interval for each measure
+
+Each of those is an estimate, so each needs an interval. The standard
+large-sample versions take a few lines. The two ratios are skewed, so their
+intervals are worked out on the log scale and converted back, which is why they
+are not symmetric around the estimate.
+
+```bio
+let n_women = fy + fn_
+let n_men = my + mn
+let risk_diff = risk_women - risk_men
+let rel_risk = risk_women / risk_men
+let odds_ratio = float(fy * mn) / (fn_ * my)
+
+let se_diff = sqrt(risk_women * (1.0 - risk_women) / n_women + risk_men * (1.0 - risk_men) / n_men)
+let se_log_rr = sqrt(1.0 / fy - 1.0 / n_women + 1.0 / my - 1.0 / n_men)
+let se_log_or = sqrt(1.0 / fy + 1.0 / fn_ + 1.0 / my + 1.0 / mn)
+
+println("risk difference " + str(round(risk_diff, 3)) + "   95% CI " +
+        str(round(risk_diff - 1.96 * se_diff, 3)) + " to " + str(round(risk_diff + 1.96 * se_diff, 3)))
+println("relative risk   " + str(round(rel_risk, 2)) + "   95% CI " +
+        str(round(exp(log(rel_risk) - 1.96 * se_log_rr), 2)) + " to " + str(round(exp(log(rel_risk) + 1.96 * se_log_rr), 2)))
+println("odds ratio      " + str(round(odds_ratio, 2)) + "   95% CI " +
+        str(round(exp(log(odds_ratio) - 1.96 * se_log_or), 2)) + " to " + str(round(exp(log(odds_ratio) + 1.96 * se_log_or), 2)))
+```
+
+- **Risk difference:** between 48 and 56 more survivors per hundred women than
+  per hundred men.
+- **Relative risk:** women were between 3.1 and 3.8 times as likely to survive.
+- **Odds ratio:** the odds of survival were between 8 and 13 times higher for
+  women.
+
+"No difference" is 0 for a difference and 1 for a ratio, and none of the three
+intervals comes anywhere near its own no-difference value. These are
+large-sample formulas: fine for counts in the hundreds, as here, and
+unreliable when any cell of the table is small.
+
 Whether the difference is more than chance:
 
 ```bio
@@ -148,50 +185,45 @@ let expected = [float(men * admitted) / grand, float(men * rejected) / grand,
 
 println("observed " + str(obs))
 println("expected " + str(map(expected, |e| round(e, 1))))
-println("chi2     " + str(round(chi_square(obs, expected).chi2, 4)))
 ```
 
 155 more men were admitted than independence predicts, and 155 fewer women. χ²
-adds up those gaps, scaled by how big each expected count was.
-
-The rule to remember is about **expected** counts, not observed ones: the
-approximation needs every expected count to be at least about 5. Cells that are
-observed as zero are fine; cells *expected* to be near zero are not. When the
-table is sparse, use Fisher's exact test, which needs no approximation.
-
-## Two chi-square tests, and which degrees of freedom
-
-That calculation used `chi_square(observed, expected)`, which is a **goodness of
-fit** test: it compares k counts against k proportions you fixed in advance, and
-it has k − 1 degrees of freedom. Four counts, three degrees of freedom.
-
-But the expected counts above were not fixed in advance. They were computed from
-the table's own margins, and estimating them costs degrees of freedom — one for
-each row total and one for each column total that had to be matched. What is
-left is (rows − 1)(columns − 1), which for a 2×2 table is **1**, not 3.
-
-The right entry point knows that:
+adds up those gaps, scaled by how big each expected count was. Hand the table
+to `chi_square_contingency`, one row per gender, and it does all of that:
 
 ```bio
-let table = [[1198.0, 1493.0], [557.0, 1278.0]]
+let table = [[obs[0], obs[1]], [obs[2], obs[3]]]
 let test = chi_square_contingency(table)
 
 println("chi2 " + str(round(test.chi2, 4)))
 println("df   " + str(test.df))
 println("p    " + str(test.p_value))
 println("yates correction " + str(test.yates_correction))
+println("chi2 without it  " + str(round(chi_square_contingency(table, {correct: false}).chi2, 4)))
 ```
 
-The statistic is slightly smaller than the 92.2053 above because a 2×2 table
-gets **Yates' continuity correction** by default, which shaves half a unit off
-each deviation before squaring it — the same idea as the continuity correction
-in [chapter 13](ch13-comparing-groups.md), and the same default R uses. Pass
-`{correct: false}` for the uncorrected 92.2053.
+**df** is the degrees of freedom: how many cells are free to vary once the row
+and column totals are fixed. For a table it is (rows − 1) × (columns − 1), so a
+2×2 table has 1.
 
-**The rule.** Counts against proportions you decided beforehand:
-`chi_square`. A table of counts cross-classified by two variables:
-`chi_square_contingency`. Reaching for the first when you mean the second gives
-a statistic that is right and a p-value that is not.
+A 2×2 table gets **Yates' continuity correction** by default, which shaves half
+a unit off each deviation before squaring it — the same idea as the continuity
+correction in [chapter 13](ch13-comparing-groups.md), and the same default R
+uses. Pass `{correct: false}` for the uncorrected statistic, which is the plain
+sum of scaled gaps described above.
+
+The rule to remember is about **expected** counts, not observed ones: the
+approximation needs every expected count to be at least about 5. Cells that are
+observed as zero are fine; cells *expected* to be near zero are not. When the
+table is sparse, use Fisher's exact test, which needs no approximation.
+
+**A different chi-square test.** `chi_square(observed, expected)` is the
+**goodness of fit** test. It compares counts against proportions you fixed in
+advance — is this die fair? — and has one degree of freedom fewer than the
+number of categories. Do not hand it a cross-classified table with expected
+counts worked out from that table's own margins: the statistic comes out right
+and the p-value does not, because the degrees of freedom are wrong. A table of
+counts classified by two variables wants `chi_square_contingency`.
 
 ## The trap: Berkeley, 1973
 

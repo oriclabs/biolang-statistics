@@ -13,3 +13,34 @@ let km = kaplan_meier(follow_up, event)
 println("event times " + str(km.times))
 println("survival    " + str(map(km.survival, |x| round(x, 3))))
 println("at risk     " + str(km.at_risk))
+
+import "statdata" as data
+import "statistics" as stat
+
+let lung = data.load("lung")
+let time = col(lung, "time")
+let died = col(lung, "event")
+let sex = col(lung, "sex")
+fn pick(values, group) {
+    map(filter(zip(values, sex), |r| r[1] == group), |r| r[0])
+}
+let test = log_rank_test(pick(time, "female"), pick(died, "female"),
+                         pick(time, "male"), pick(died, "male"))
+let expected = col(test.groups, "expected")
+println("women: " + str(len(pick(time, "female"))) + " patients, " +
+        str(sum(pick(died, "female"))) + " deaths, " +
+        str(round(expected[0], 1)) + " expected if the curves were equal")
+println("men:   " + str(len(pick(time, "male"))) + " patients, " +
+        str(sum(pick(died, "male"))) + " deaths, " +
+        str(round(expected[1], 1)) + " expected if the curves were equal")
+println("log-rank chi-square " + str(round(test.chi2, 2)) +
+        ", p " + str(round(test.p_value, 4)))
+
+let male = map(sex, |s| if s == "male" { 1.0 } else { 0.0 })
+let cox = stat.cox_diagnostics(time, died, table({male: male}))
+let row = cox.coefficients[0]
+println("log hazard ratio " + str(round(row.estimate, 3)) +
+        ", standard error " + str(round(row.standard_error, 3)))
+println("hazard ratio, men against women " + str(round(row.hazard_ratio, 2)) +
+        ", 95% interval " + str(round(row.hazard_ratio_lower, 2)) +
+        " to " + str(round(row.hazard_ratio_upper, 2)))

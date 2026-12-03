@@ -29,3 +29,9 @@ println("women " + str(fy) + "/" + str(fy + fn_) +
 println("risk difference " + str(round(rw - rm, 4)))
 println("relative risk   " + str(round(rw / rm, 4)))
 println("odds ratio      " + str(round(float(fy * mn) / (fn_ * my), 4)))
+
+let se = sqrt(rw * (1 - rw) / (fy + fn_) + rm * (1 - rm) / (my + mn))
+
+println("standard error " + str(round(se, 4)))
+println("95% interval   " + str(round(rw - rm - 1.96 * se, 3)) +
+        " to " + str(round(rw - rm + 1.96 * se, 3)))

@@ -99,7 +99,9 @@ which is not a thing.
 **Standard deviation** is the square root of the variance, which puts it back
 into the original units. This is a common default, and for roughly bell-shaped data
 it has a useful reading: about two-thirds of values within one SD of the mean,
-about 95% within two.
+about 95% within two. That symmetric bell is called the **normal
+distribution**; [chapter 9](ch09-distributions.md) treats it properly, and for
+now it is simply the reference shape.
 
 **IQR** is the width of the middle half: the 75th percentile minus the 25th.
 It ignores the outer quarters entirely.
@@ -116,6 +118,30 @@ are not two different widths. Variance is the average squared working distance;
 SD takes its square root so the result is readable in the original units. For
 these five values the sample SD is 1.58.</figcaption>
 </figure>
+
+The same five values as a table, one step per column:
+
+| Value | Value − mean (4) | Squared |
+|---:|---:|---:|
+| 2 | −2 | 4 |
+| 3 | −1 | 1 |
+| 4 | 0 | 0 |
+| 5 | +1 | 1 |
+| 6 | +2 | 4 |
+| **Sum** | 0 | 10 |
+
+Divide the sum of squares by n − 1: 10 ÷ 4 = 2.5, the variance. Take the square
+root: √2.5 = 1.58, the SD. (Why 4 and not 5 is the optional section at the end
+of this chapter.) The builtins do the same arithmetic:
+
+```bio
+let five = [2.0, 3.0, 4.0, 5.0, 6.0]
+println("variance " + str(variance(five)) + "   sd " + str(round(stdev(five), 2)))
+```
+
+```text
+variance 2.5   sd 1.58
+```
 
 Positive and negative deviations describe the two directions around the mean,
 but the SD is one non-negative number describing their typical size. “Mean ± 1
@@ -216,9 +242,47 @@ Read the gaps. From the 10th to the 50th percentile is 20 units; from the 50th
 to the 90th is 56. The upper half of this distribution is nearly three times as
 stretched out as the lower half — the skew from chapter 4, now as a number.
 
+Three of these have their own names. The 25th, 50th and 75th percentiles are
+the **quartiles**, written Q1, the median and Q3, because they cut the sorted
+data into four parts with a quarter of the values in each. The IQR is Q3 − Q1:
+here 63.25 − 18 = 45.25, the number the first code block printed.
+
 Percentiles are also how "normal ranges" are defined. A child on the 90th
 percentile for height is taller than 90% of children their age. Note that this
 is a statement about position in a population, not a diagnosis.
+
+## The same summaries, one group at a time
+
+Most real tables have groups in them, and the usual first job is a centre and a
+spread for each. Thirty plants were grown under a control and two treatments,
+ten in each, and their dried weight recorded:
+
+```bio
+let pg = data.load("PlantGrowth")
+let weight = col(pg, "weight")
+let group = col(pg, "group")
+fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
+
+for g in unique(group) {
+    let x = pick(g)
+    println(g + "  n " + str(len(x)) + "  mean " + str(round(mean(x), 3)) +
+            "  sd " + str(round(stdev(x), 3)))
+}
+```
+
+```text
+ctrl  n 10  mean 5.032  sd 0.583
+trt1  n 10  mean 4.661  sd 0.794
+trt2  n 10  mean 5.526  sd 0.443
+```
+
+`pick` keeps the weights whose group label matches; everything after that is
+the mean and SD you already know.
+
+Read the two columns together. The means differ, by 0.37 to 0.87, but the SDs
+inside each group are 0.44 to 0.79 — about as large as the gaps between the
+groups. Whether gaps of that size are more than plants simply differing from
+one another is the question [chapter 13](ch13-comparing-groups.md) answers.
 
 ## Optional: under the hood — why n − 1
 
@@ -297,6 +361,15 @@ Give a centre and its matching spread in the original units: mean (SD) for an
 approximately symmetric distribution, or median [Q1, Q3] for skewed data or
 important extremes. Add the sample size and show the distribution. Variance is
 usually a calculation to use, not the most understandable number to report.
+
+<div class="plainly">
+
+**The notation papers use.** *n* is the sample size. *x̄* ("x-bar") is the
+sample mean. *s*, or SD, is the sample standard deviation. The Greek letters μ
+(mu) and σ (sigma) are the mean and standard deviation of the whole population,
+which you never see.
+
+</div>
 
 Next: [shape, skew and outliers](ch06-shape-and-outliers.md) — what to do about
 the values that have been causing trouble in both of these chapters.

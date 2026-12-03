@@ -2,7 +2,8 @@
 
 These are checks for understanding, not an exam. Try to answer in words before
 looking at the answer. Most statistical mistakes are interpretation mistakes,
-so only a few questions require arithmetic.
+so only some questions require arithmetic. Where one does, the working is in
+the answer.
 
 ## Chapters 1–3: questions, data and pictures
 
@@ -50,6 +51,25 @@ so only a few questions require arithmetic.
    shown that there is no important effect?
 4. Twenty unrelated null tests are run at 0.05. Why is one small p-value not
    surprising?
+5. A study reports a mean of 12 with a 95% confidence interval from 8 to 16.
+   True or false?
+   - (a) 95% of the individual measurements lie between 8 and 16.
+   - (b) If the study were repeated many times, about 95% of the intervals
+     built this way would contain the true mean.
+   - (c) There is a 95% probability that the true mean lies between 8 and 16.
+   - (d) A different sample would have given a different interval.
+6. Measurements have SD 12 and the sample has n = 36. What is the standard
+   error of the mean? If the sample mean is 50, roughly what is the 95%
+   interval?
+7. A test is 95% accurate in both directions: it flags 95% of people who have
+   a condition and clears 95% of people who do not. One person in a hundred has
+   the condition. Among 10,000 people tested, how many test positive, and what
+   share of those positives really have it?
+8. Daily counts of an event have mean 4 and variance 4.3. Is a Poisson model
+   plausible?
+9. Group A has mean 4.66 (95% CI 4.09 to 5.23) and group B has mean 5.53
+   (95% CI 5.21 to 5.84). The intervals overlap. Does that show the groups do
+   not differ? What should be computed instead?
 
 <details><summary>Answers</summary>
 
@@ -62,6 +82,25 @@ so only a few questions require arithmetic.
 4. Each test has a false-positive opportunity. Across twenty tests, the chance
    of at least one p-value below 0.05 is about 64% when their assumptions and
    independence approximation hold.
+5. (a) False. The interval is about the mean, not about individual values;
+   their spread is described by the SD. (b) True. That is what the 95% refers
+   to. (c) False in the sense used in this book: the true mean is fixed, and
+   this one interval either contains it or does not. (d) True. The intervals
+   move from sample to sample; the truth does not.
+6. SE = SD ÷ √n = 12 ÷ √36 = 12 ÷ 6 = 2. The interval is roughly the mean ± 2
+   standard errors: 50 ± 4, so about 46 to 54.
+7. 100 people have the condition (1% of 10,000) and the test flags 95 of them.
+   9,900 do not, and it wrongly flags 5% of them: 495. That makes
+   95 + 495 = 590 positives, of whom 95 are genuine: 95 ÷ 590 = 16%. Five in
+   six positives are false alarms, from a test that is "95% accurate".
+8. Yes, plausible. A Poisson's variance equals its mean, and 4.3 against 4 is
+   close. That is a check passed, not a proof: the events still need to be
+   independent and to arrive at a steady rate. Compare the count with mean 4
+   and variance 31 in the stretch questions below.
+9. No. Overlap between two separate intervals is not a test of the difference.
+   Compute the interval for the difference itself. These are the plant weights
+   from chapter 11: the difference is 0.865 with a 95% interval from 0.26 to
+   1.47, which excludes zero.
 
 </details>
 
@@ -73,6 +112,15 @@ so only a few questions require arithmetic.
    consideration?
 3. A correlation is 0.90. Name three things this does not establish.
 4. What should a residual plot contain if a straight-line model is reasonable?
+5. In one group 40% of people have an outcome; in another, 20%. Work out the
+   risk difference, the relative risk and the odds ratio.
+6. A treatment is compared with a control in two kinds of patient. Mild cases:
+   9 of 10 treated patients recover, and 80 of 100 controls. Severe cases: 30
+   of 100 treated patients recover, and 2 of 10 controls. Work out the recovery
+   rate in each of the four cells, then the overall rate for treated and for
+   control. What happened?
+7. Two independent groups: one has 9 observations with SD 18, the other 26
+   observations with SD 40. Student's t-test or Welch's? Why?
 
 <details><summary>Answers</summary>
 
@@ -82,6 +130,22 @@ so only a few questions require arithmetic.
 3. Causation, agreement, and accurate prediction are three possible answers.
 4. Residuals should look like structureless variation around zero, without a
    curve, funnel, isolated influential point or ordered pattern.
+5. Risk difference: 0.40 − 0.20 = 0.20, or 20 more per hundred. Relative risk:
+   0.40 ÷ 0.20 = 2. Odds: 0.40 ÷ 0.60 = 0.667 and 0.20 ÷ 0.80 = 0.25, so the
+   odds ratio is 0.667 ÷ 0.25 = 2.67. Same two groups, three different numbers,
+   and the odds ratio is the one furthest from 1.
+6. Mild: 90% treated against 80% control. Severe: 30% treated against 20%
+   control. The treatment is ahead in both. Overall: treated 39 of 110 = 35%,
+   control 82 of 110 = 75%. The treatment is far behind. This is Simpson's
+   paradox. Almost all the treated patients were severe cases and almost all
+   the controls were mild ones, so the pooled comparison is mostly a comparison
+   of severe with mild. Severity affects both who was treated and who recovers,
+   so the comparison within each severity is the one to believe here. The
+   numbers alone cannot tell you that; knowing how patients were assigned does.
+7. Welch's. The groups differ in both size and spread, which is exactly the
+   combination where Student's pooled spread misleads. In BioLang that is
+   `ttest(a, b, {variance: "welch"})`. These are the June and August ozone
+   figures from chapter 13, where the two tests gave p = 0.034 and p = 0.004.
 
 </details>
 
@@ -93,9 +157,9 @@ so only a few questions require arithmetic.
 2. A national survey must include enough people from a small rural region to
    estimate that region separately. Why might stratified random sampling be
    better than one simple random sample?
-3. In a screening study, which error is a Type I error, and which is a Type II
-   error: falsely claiming that a test works, or missing a test that really
-   works?
+3. A trial compares a new treatment with a placebo. Which is the Type I error
+   and which is the Type II error: concluding that the treatment works when it
+   does not, or failing to detect a benefit that is really there?
 4. You want to know whether two measurements rise together, without assigning
    either one as the outcome. Start with correlation or regression?
 5. You want the expected change in blood pressure for a 10 mg increase in dose,
@@ -112,8 +176,8 @@ so only a few questions require arithmetic.
 2. Stratification deliberately samples within each region, so a small but
    important subgroup is not represented by too few people merely by chance.
    The analysis must retain the sampling design and any survey weights.
-3. Falsely claiming that an ineffective test works is Type I: a false alarm.
-   Missing a genuinely useful test is Type II: a missed signal. Their costs
+3. Concluding that an ineffective treatment works is Type I: a false alarm.
+   Failing to detect a real benefit is Type II: a missed signal. Their costs
    depend on the real decision, so neither should be discussed as a number
    alone.
 4. Correlation. The question is symmetric association. First inspect a scatter
@@ -151,7 +215,11 @@ potentially clustered, and missing week-8 values as a possible source of bias.
 It plots patient-level change or connected before/after values and reports a
 treatment contrast with an interval, not only a p-value.
 
-## Visual-guide practice: diagnose before calculating
+## Stretch questions: diagnose before calculating
+
+These are stretch questions. They draw on the visual guides and on ideas beyond
+chapters 1 to 16, such as censoring, calibration and missing-data mechanisms.
+Skip them on a first read.
 
 1. A national health study selects 20 clinics and recruits every eligible
    patient visiting those clinics. Is the design SRS, stratified or cluster

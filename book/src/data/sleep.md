@@ -10,13 +10,18 @@ import "statdata" as data
 let sleep = data.load("sleep")
 ```
 
+**Used in:** [Chapter 12. Tests and p-values](../ch12-tests-and-p-values.md), [Workshop 1: a paired clinical comparison](../workshops/w01-paired-clinical.md), [Lesson 6: Compare two groups properly](../tutorial/t06-compare.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `extra` | number | -1.6 to 5.5, mean 1.54 | 0 |
-| `group` | number | 1 to 2, mean 1.5 | 0 |
-| `ID` | number | 1 to 10, mean 5.5 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `extra` | Increase in sleep on the drug, compared with a night without it; negative means less sleep | hours | number | -1.6 to 5.5, mean 1.54 | 0 |
+| `group` | Which of the two drugs was given, 1 or 2 | — | code | `1`, `2` | 0 |
+| `ID` | Patient number; each patient has one row for each drug | — | code | 1 to 10 | 0 |
+
+A *code* is a number used as a label, such as a patient number or a month, so
+no mean is given for it.
 
 ## First rows
 

@@ -27,11 +27,24 @@ println("P(survived)            " + str(round(float(lived) / everyone, 4)))
 println("P(female)              " + str(round(float(women) / everyone, 4)))
 println("P(female and survived) " + str(round(float(women_who_lived) / everyone, 4)))
 
+println("P(did not survive) = " + str(round(1.0 - float(lived) / everyone, 4)))
+
 println("P(female) x P(survived) = " + str(round(float(women) / everyone * float(lived) / everyone, 4)))
 println("actual P(female and survived) = " + str(round(float(women_who_lived) / everyone, 4)))
 
 println("P(survived | female)   " + str(round(float(women_who_lived) / women, 4)))
 println("P(female | survived)   " + str(round(float(women_who_lived) / lived, 4)))
+
+let people = 1000000
+let sick = people / 10000
+let healthy = people - sick
+let true_positives = sick * 99 / 100
+let false_positives = healthy / 100
+
+println("prevalence                " + str(float(sick) / people))
+println("sensitivity               " + str(float(true_positives) / sick))
+println("specificity               " + str(float(healthy - false_positives) / healthy))
+println("positive predictive value " + str(round(float(true_positives) / (true_positives + false_positives), 4)))
 
 let p_survived = float(lived) / everyone
 let p_female = float(women) / everyone

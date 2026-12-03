@@ -19,6 +19,11 @@ let fit = lm(e, w)
 println("slope     " + str(round(fit.slope, 4)))
 println("intercept " + str(round(fit.intercept, 4)))
 println("r_squared " + str(round(fit.r_squared, 4)))
+println("slope std error " + str(round(fit.std_error, 4)))
+println("slope 95% CI    " + str(round(fit.slope - 1.96 * fit.std_error, 2)) +
+        " to " + str(round(fit.slope + 1.96 * fit.std_error, 2)))
+println("r times r       " + str(round(cor(e, w) * cor(e, w), 4)))
+println("eruptions from  " + str(min(e)) + " to " + str(max(e)) + " minutes")
 
 let a = data.load("anscombe")
 for i in ["1", "2", "3", "4"] {

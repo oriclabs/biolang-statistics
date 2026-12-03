@@ -4,6 +4,9 @@
 rate for women. Does the same pattern hold inside the departments where
 applications were actually decided?
 
+**Read first:** [chapter 8](../ch08-probability.md) for conditional probability
+and [chapter 14](../ch14-counts-and-tables.md) for tables and Simpson’s paradox.
+
 ## 1. Briefing
 
 This is a comparison problem with an aggregation decision hidden inside it.

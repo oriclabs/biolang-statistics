@@ -4,12 +4,27 @@
 describe time to death without treating their last visit as a death or deleting
 them?
 
+**Read first:** [chapter 11](../ch11-confidence-intervals.md) for intervals,
+[chapter 12](../ch12-tests-and-p-values.md) for p-values and
+[chapter 13](../ch13-comparing-groups.md) for comparing groups. The survival
+methods themselves are new here; [survival analysis in
+practice](../advanced/survival-analysis-in-practice.md) covers them in full.
+
+**New words on this page:** censored, risk set, Kaplan-Meier curve, log-rank
+test, hazard, hazard ratio, proportional hazards, Cox model, estimand. Each is
+explained where it first appears, and the [glossary](../appendix-glossary.md)
+collects the definitions.
+
 ## 1. Briefing
 
 The NCCTG dataset records 228 patients with advanced lung cancer. Follow-up
 time is in days; `event = 1` means death was observed and `event = 0` means the
-patient was alive at the last recorded contact. We will describe survival,
-compare women and men, and fit a deliberately small age-and-sex Cox model.
+patient was alive at the last recorded contact. Such a patient is **censored**:
+follow-up ended before the event, so we know the person was alive up to that
+day and nothing after. We will describe survival, compare women and men, and
+fit a deliberately small age-and-sex Cox model, a regression for time-to-event
+data. Each column is described on the
+[`lung` dataset page](../data/lung.md).
 
 This is a teaching reanalysis of historical observational data, not current
 clinical guidance.
@@ -23,8 +38,10 @@ future event time after the recorded information used in the analysis.
 
 ## 3. Look first
 
-observed. A censored patient contributes to earlier risk sets and is not turned
-into an event at the last contact.</figcaption>
+patients still alive at each day. It falls only when a death is observed. A
+censored patient contributes to earlier risk sets (a risk set is everyone still
+alive and still being followed just before a death) and is not turned into an
+event at the last contact.</figcaption>
 
 Also inspect the number still at risk below a grouped curve. The far-right tail
 is supported by few patients and should not be read with the same confidence as
@@ -70,15 +87,46 @@ println("Cox HR male vs female " + str(round(exp(cox.coefficients[1]), 3)))
 ```
 
 The median is the first event time at which estimated survival reaches 0.5.
-The hazard ratios compare instantaneous event rates under the proportional
-hazards model; they are not ratios of median survival times.
+The **log-rank test** compares two whole survival curves: its p-value answers
+whether curves this far apart would be surprising if women and men shared one
+curve.
+
+The **hazard** is the rate at which deaths occur among patients still alive at
+that moment. A **hazard ratio** divides one group’s hazard by another’s: 1 means
+deaths arrive at the same rate, 2 means twice as fast. The **Cox model**
+estimates hazard ratios for several variables at once, and assumes
+**proportional hazards**: each ratio stays the same throughout follow-up.
+Hazard ratios are not ratios of median survival times.
+
+`cox_ph` returns the ratios without their uncertainty. The statistics
+package fits the same model and adds a standard error and a 95% interval for
+each one.
+
+```bio
+import "statistics" as stat
+
+let detail = stat.cox_diagnostics(time, event, table({age10: age10, male: male}))
+for row in detail.coefficients {
+    println(row.name + ": HR " + str(round(row.hazard_ratio, 3)) +
+            ", 95% CI " + str(round(row.hazard_ratio_lower, 3)) +
+            " to " + str(round(row.hazard_ratio_upper, 3)))
+}
+```
+
+A hazard ratio of 1 means no difference, so the question to ask of each
+interval is whether it includes 1. The interval for men against women, 1.20 to
+2.32, does not. The interval for ten more years of age, 0.99 to 1.42, does.
 
 ## 5. Decision
 
 Women in this dataset had longer observed survival than men. The age-and-sex
-model estimates a 1.67-fold male hazard and a 1.185-fold hazard per ten years
-of age. Those numbers summarize a model, not a biological mechanism or an
-individual prognosis.
+model estimates that the male hazard was 1.67 times the female hazard (95% CI
+1.20 to 2.32). That interval excludes 1, so equal hazards are hard to reconcile
+with these data. For age the estimate is 1.185 times the hazard per ten years
+(95% CI 0.99 to 1.42). That interval includes 1: the data are compatible with
+no age effect and with a hazard up to 42% higher per decade, so they do not
+settle the question. Those numbers summarize a model, not a biological
+mechanism or an individual prognosis.
 
 ## 6. Challenge the conclusion
 
@@ -86,16 +134,20 @@ individual prognosis.
 - Check proportional hazards, functional form for age and influential patients.
 - Institution, performance status and other prognostic variables may confound
   a simple age-and-sex comparison.
-- A complete model needs a prespecified estimand and external validation.
+- A complete model needs a prespecified estimand (the exact quantity the study
+  sets out to estimate, written down before the analysis) and external
+  validation.
 - Do not choose subgroups because their curves looked most separated.
 
 ## 7. Report
 
 > Among 228 patients, 165 deaths were observed. Kaplan-Meier median survival
-> was 310 days overall, 426 days for women and 270 days for men. A two-variable
-> Cox model estimated a male-to-female hazard ratio of 1.67 and an age effect of
-> 1.185 per decade. These are observational associations; model assumptions and
-> important prognostic variables require further assessment.
+> was 310 days overall, 426 days for women and 270 days for men (log-rank
+> p = 0.0013). A two-variable Cox model estimated a male-to-female hazard ratio
+> of 1.67 (95% CI 1.20 to 2.32) and a hazard ratio of 1.185 per ten years of age
+> (95% CI 0.99 to 1.42, which includes 1). These are observational associations;
+> model assumptions and important prognostic variables require further
+> assessment.
 
 **Source:** Loprinzi et al. (1994), via the
 [official R survival documentation](https://stat.ethz.ch/R-manual/R-devel/library/survival/help/lung.html).

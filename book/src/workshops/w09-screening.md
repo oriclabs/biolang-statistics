@@ -8,6 +8,9 @@ decision problem.
 
 </div>
 
+**Read first:** [chapter 8](../ch08-probability.md) for conditional probability
+and base rates.
+
 ## 1. Briefing
 
 Suppose 1% of 10,000 screened people have a condition. A test detects 90% of
@@ -74,7 +77,30 @@ but the programme must account for 495 false-positive follow-ups, anxiety,
 cost, missed cases and possible treatment benefit.
 
 The positive likelihood ratio is 18 and the negative likelihood ratio is about
-0.105. They describe how a result updates pre-test odds. They do not remove the
+0.105. They describe how a result updates pre-test odds. **Odds** are the
+probability of having the condition divided by the probability of not having
+it. The update is one multiplication: odds before the test, times LR+, gives
+odds after a positive test, and odds convert back to a probability as
+odds / (1 + odds).
+
+```bio
+let pre_test_odds = 0.01 / (1 - 0.01)
+let post_test_odds = pre_test_odds * lr_positive
+
+println("pre-test odds   " + str(round(pre_test_odds, 4)))
+println("post-test odds  " + str(round(post_test_odds, 4)))
+println("post-test probability " +
+        str(round(100.0 * post_test_odds / (1 + post_test_odds), 1)) + "%")
+```
+
+```text
+pre-test odds   0.0101
+post-test odds  0.1818
+post-test probability 15.4%
+```
+
+That is the same 15.4% the count table gave as the positive predictive value,
+reached by a different route. The likelihood ratios do not remove the
 need for the starting prevalence: the same LR+ produces a very different
 post-test probability in a specialist clinic than in population screening.
 

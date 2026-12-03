@@ -7,6 +7,10 @@ starting from the software’s test menu.
 
 </div>
 
+**Read first:** [chapter 16](../ch16-first-analysis.md), which walks one
+analysis from question to report, and [chapter 2](../ch02-kinds-of-data.md) for
+kinds of variable.
+
 ## 1. Briefing
 
 Write one decision sentence before opening the file:

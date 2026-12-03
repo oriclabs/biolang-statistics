@@ -29,6 +29,7 @@ for s in unique(specimen) {
 }
 
 let difference = map(zip(l1, l2), |r| r[0] - r[1])
+# Bias here means the average difference between the two laboratories.
 let bias = mean(difference)
 let difference_sd = stdev(difference)
 println("paired specimen-batches " + str(len(difference)))

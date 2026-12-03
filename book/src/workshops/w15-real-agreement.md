@@ -7,6 +7,15 @@ concentration results be used interchangeably?
 
 </div>
 
+**Read first:** [chapter 5](../ch05-spread.md) for the standard deviation,
+[chapter 15](../ch15-correlation-and-regression.md) for what correlation does
+and does not measure, and [Workshop 1](w01-paired-clinical.md) for paired
+differences.
+
+**New words on this page:** bias, limits of agreement, repeatability,
+reproducibility, variance components. Each is explained where it first
+appears, and the [glossary](../appendix-glossary.md) collects the definitions.
+
 ## 1. Briefing
 
 In a cooperative analytical-chemistry trial, seven specimens were sent to six
@@ -58,6 +67,7 @@ for s in unique(specimen) {
 }
 
 let difference = map(zip(l1, l2), |r| r[0] - r[1])
+# Bias here means the average difference between the two laboratories.
 let bias = mean(difference)
 let difference_sd = stdev(difference)
 println("paired specimen-batches " + str(len(difference)))
@@ -99,9 +109,11 @@ which plot looks neater.
 - Were laboratory and batch effects stable over time?
 - Is bias constant or proportional to concentration?
 - What difference would alter a regulatory or laboratory decision?
-- Do we need repeatability within a lab, reproducibility across labs, or both?
-- A six-laboratory variance-components model uses more of the design than this
-  illustrative L1-versus-L2 comparison.
+- Do we need repeatability (one laboratory getting the same answer twice),
+  reproducibility (different laboratories getting the same answer), or both?
+- A six-laboratory variance-components model, which splits the total variation
+  into a share for each source such as laboratory, batch and repeat, uses more
+  of the design than this illustrative L1-versus-L2 comparison.
 
 ## 7. Report
 

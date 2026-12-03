@@ -10,12 +10,14 @@ import "statdata" as data
 let chickwts = data.load("chickwts")
 ```
 
+**Used in:** no page of the book yet. It is here for your own practice.
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `weight` | number | 108 to 423, mean 261.31 | 0 |
-| `feed` | category | `horsebean`, `linseed`, `soybean`, `sunflower`, `meatmeal`, `casein` | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `weight` | Weight of one chick after six weeks on its feed | grams | number | 108 to 423, mean 261.31 | 0 |
+| `feed` | Feed supplement the chick was given | — | category | `horsebean`, `linseed`, `soybean`, `sunflower`, `meatmeal`, `casein` | 0 |
 
 ## First rows
 

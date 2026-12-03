@@ -1,6 +1,6 @@
 # Statistics workshop workbooks
 
-These sixteen `.bln` files are executable companions to the practical
+These nineteen `.bln` files are executable companions to the practical
 workshops in *Statistics, Plainly*. The book explains the ideas; a workbook
 lets you change the data or assumptions and immediately see what changes.
 
@@ -51,3 +51,6 @@ directly; change `book/src/workshops/` and run
 | [w14-real-diagnostic.bln](w14-real-diagnostic.bln) | Workshop 14: choosing a diagnostic threshold |
 | [w15-real-agreement.bln](w15-real-agreement.bln) | Workshop 15: agreement between laboratories |
 | [w16-real-meta-analysis.bln](w16-real-meta-analysis.bln) | Workshop 16: combining vaccine trials |
+| [w17-real-regression.bln](w17-real-regression.bln) | Workshop 17: predicting the next eruption |
+| [w18-not-significant.bln](w18-not-significant.bln) | Workshop 18: a result that is not significant |
+| [w19-larger-table.bln](w19-larger-table.bln) | Workshop 19: a table with more than four cells |

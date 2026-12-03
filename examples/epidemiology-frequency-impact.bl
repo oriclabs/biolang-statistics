@@ -1,0 +1,13 @@
+# Epidemiological frequency and impact
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/epidemiology-frequency-impact.bl
+
+let years_at_risk = [5.0, 3.0, 2.0, 4.0, 1.0]
+let had_event =     [0,   0,   1,   0,   1]
+let rate = sum(had_event) / sum(years_at_risk)
+println(str(sum(had_event)) + " events in " + str(sum(years_at_risk)) + " person-years")
+println("incidence rate " + str(round(100 * rate, 1)) + " per 100 person-years")

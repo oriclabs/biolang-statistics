@@ -17,8 +17,12 @@ node scripts/check-examples.mjs
 This exists because the first draft of chapter 3 quoted a standard deviation of
 `13.594973954767963`. The real value is `13.594973789999393`. Nobody
 mistyped it — it was written out rather than run, and it looked entirely
-plausible. A reader has no way to catch that; this script catches it on the
-line it happens:
+plausible. A reader has no way to catch that; this script does.
+
+Every mismatch is reported in the same form, naming the file, the line of
+output, what the book prints and what the code produces. The report below is an
+example of that form. It happens to show a mean that differs in its last digit,
+not the standard deviation from the story above:
 
 ```text
 ch03-looking-at-data.md: the printed output is not what the code produces

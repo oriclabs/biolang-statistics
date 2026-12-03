@@ -10,17 +10,22 @@ import "statdata" as data
 let bcg = data.load("bcg")
 ```
 
+**Used in:** [Workshop 16: combining vaccine trials](../workshops/w16-real-meta-analysis.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `trial` | number | 1 to 13, mean 7 | 0 |
-| `author` | category | 11 distinct values | 0 |
-| `year` | number | 1948 to 1980, mean 1966.231 | 0 |
-| `treated_cases` | number | 3 to 505, mean 81.923 | 0 |
-| `treated_non_cases` | number | 119 to 87886, mean 14615.308 | 0 |
-| `control_cases` | number | 3 to 499, mean 116.154 | 0 |
-| `control_non_cases` | number | 128 to 87892, mean 12674.846 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `trial` | Trial number, 1 to 13 | — | code | 1 to 13 | 0 |
+| `author` | Authors of the trial report | — | category | 11 distinct values | 0 |
+| `year` | Year the trial report was published | — | code | 1948 to 1980 | 0 |
+| `treated_cases` | Vaccinated people who developed tuberculosis | people | number | 3 to 505, mean 81.923 | 0 |
+| `treated_non_cases` | Vaccinated people who did not develop tuberculosis | people | number | 119 to 87886, mean 14615.308 | 0 |
+| `control_cases` | Unvaccinated people who developed tuberculosis | people | number | 3 to 499, mean 116.154 | 0 |
+| `control_non_cases` | Unvaccinated people who did not develop tuberculosis | people | number | 128 to 87892, mean 12674.846 | 0 |
+
+A *code* is a number used as a label, such as a patient number or a month, so
+no mean is given for it.
 
 ## First rows
 

@@ -8,6 +8,33 @@ that difference explicit.
 
 </div>
 
+## What you need for chapters 1 to 16
+
+These are all the functions the sixteen foundation chapters call. Every one is
+built in, so nothing needs installing beyond `bl` and the `statdata` package
+that holds the datasets. Workshops 1 to 8 and 17 to 19 use only these as well.
+If you are reading the foundation chapters, this table is the whole of what you
+need; the longer tables below are for the advanced part of the book.
+
+| Job | Functions | First used in |
+|---|---|---|
+| Load a dataset and take a column | `data.load`, `col`, `nrow` | Chapter 1 |
+| Work through a list of values | `map`, `filter`, `zip`, `range`, `slice`, `sort`, `unique`, `concat`, `len`, `sum`, `min`, `max` | Chapters 1 to 6 |
+| Arithmetic and printing | `round`, `sqrt`, `abs`, `log`, `exp`, `float`, `str`, `println`, `join`, `pad_right` | Chapters 1 to 7 |
+| Tables and plots | `table`, `plot`, `summary`, `histogram`, `ecdf_plot`, `density_plot`, `normal_qq_plot` | Chapters 2, 3 and 6 |
+| Centre and spread | `mean`, `median`, `stats_means`, `stdev`, `variance`, `quantile` | Chapters 1, 3, 4 and 5 |
+| Shape and skew | `stats_shape` | Chapter 6 |
+| Random draws you can repeat | `set_seed`, `sample` | Chapter 5 |
+| Probabilities from a distribution | `pnorm`, `pbinom` | Chapter 9 |
+| An interval for one mean, or by bootstrap | `ttest_one`, `stats_uncertainty` | Chapter 11 |
+| Compare two groups | `ttest`, `ttest_paired`, `wilcoxon`, `permutation_test` | Chapters 11 to 13 |
+| Compare several groups, and adjust many p-values | `anova`, `tukey_hsd`, `p_adjust` | Chapters 12 and 13 |
+| Counts in a table | `chi_square_contingency`, `fisher_exact` | Chapter 14 |
+| Two measured variables | `cor`, `spearman`, `lm` | Chapter 15 |
+
+To see what a function returns, print its result once: `println(ttest(a, b))`
+lists every field, including the interval.
+
 ## What the labels mean
 
 | Label | Meaning |

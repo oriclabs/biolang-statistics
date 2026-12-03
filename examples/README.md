@@ -19,10 +19,17 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | Example | Chapter |
 |---|---|
 | `agreement-and-reliability.bl` | Agreement, reliability and measurement quality |
+| `computational-statistics.bl` | Likelihood and Bayesian reasoning |
 | `diagnostic-testing-and-screening.bl` | Diagnostic tests and screening decisions |
 | `effect-sizes-and-clinical-meaning.bl` | Effect size: how large is the difference? |
+| `epidemiology-frequency-impact.bl` | Epidemiological frequency and impact |
+| `estimation-power-multiplicity.bl` | Estimation, power and many questions |
 | `evidence-synthesis.bl` | Meta-analysis and evidence synthesis |
 | `executable-recipes.bl` | Executable advanced recipes |
+| `missingness-and-measurement.bl` | Missing data and measurement quality |
+| `model-diagnostics-and-comparison.bl` | Model diagnostics and comparison |
+| `multivariate-and-learning.bl` | Multivariate structure and statistical learning |
+| `regression-and-glms.bl` | Regression, interactions and generalised models |
 | `sample-size-planning.bl` | Planning sample size before collecting data |
 | `survival-analysis-in-practice.bl` | Survival analysis in practice |
 | `ch01-what-statistics-is-for.bl` | 1. What statistics is for |
@@ -62,3 +69,6 @@ package can find its CSVs. See [Setup](../book/src/appendix-setup.md).
 | `w14-real-diagnostic.bl` | Workshop 14: choosing a diagnostic threshold |
 | `w15-real-agreement.bl` | Workshop 15: agreement between laboratories |
 | `w16-real-meta-analysis.bl` | Workshop 16: combining vaccine trials |
+| `w17-real-regression.bl` | Workshop 17: predicting the next eruption |
+| `w18-not-significant.bl` | Workshop 18: a result that is not significant |
+| `w19-larger-table.bl` | Workshop 19: a table with more than four cells |

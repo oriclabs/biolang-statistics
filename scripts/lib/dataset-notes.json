@@ -1,0 +1,179 @@
+{
+  "_readme": "Hand-written notes for scripts/build-data-pages.mjs: what each column of each dataset means and its unit. Everything else on a data page is read from the CSV. Every dataset and every column must have an entry, or the generator stops. 'unit' is '' when a column has no unit (a label or a code). 'code': true marks a numeric column that is an identifier or a code, so that no mean is printed for it. Meanings follow the R documentation for each dataset (see packages/statdata/PROVENANCE.md) and scripts/export-datasets.R for renamed or recoded columns.",
+  "InsectSprays": {
+    "columns": {
+      "count": { "meaning": "Number of insects counted on one experimental plot after spraying", "unit": "insects" },
+      "spray": { "meaning": "Which of the six insecticide sprays the plot received", "unit": "" }
+    }
+  },
+  "PlantGrowth": {
+    "columns": {
+      "weight": { "meaning": "Dried weight of one plant, the yield of the experiment", "unit": "not stated in the R documentation" },
+      "group": { "meaning": "Growing condition: `ctrl` is the control, `trt1` and `trt2` are the two treatments", "unit": "" }
+    }
+  },
+  "ToothGrowth": {
+    "columns": {
+      "len": { "meaning": "Length of the odontoblasts (the cells responsible for tooth growth) in one guinea pig", "unit": "not stated in the R documentation" },
+      "supp": { "meaning": "How the vitamin C was given: `VC` is ascorbic acid, `OJ` is orange juice", "unit": "" },
+      "dose": { "meaning": "Daily dose of vitamin C; only three doses were used", "unit": "milligrams per day" }
+    }
+  },
+  "airquality": {
+    "columns": {
+      "Ozone": { "meaning": "Mean ozone from 13:00 to 15:00 at Roosevelt Island", "unit": "parts per billion (ppb)" },
+      "Solar.R": { "meaning": "Solar radiation from 08:00 to 12:00 at Central Park", "unit": "langleys" },
+      "Wind": { "meaning": "Average wind speed at 07:00 and 10:00 at LaGuardia Airport", "unit": "miles per hour" },
+      "Temp": { "meaning": "Maximum temperature of the day at LaGuardia Airport", "unit": "degrees Fahrenheit" },
+      "Month": { "meaning": "Month of 1973, as a number: 5 is May, 9 is September", "unit": "", "code": true },
+      "Day": { "meaning": "Day of the month", "unit": "", "code": true }
+    }
+  },
+  "anscombe": {
+    "columns": {
+      "x1": { "meaning": "x values of the first constructed set", "unit": "" },
+      "x2": { "meaning": "x values of the second set (the same as `x1`)", "unit": "" },
+      "x3": { "meaning": "x values of the third set (the same as `x1`)", "unit": "" },
+      "x4": { "meaning": "x values of the fourth set: ten equal values and one far from them", "unit": "" },
+      "y1": { "meaning": "y values of the first set", "unit": "" },
+      "y2": { "meaning": "y values of the second set", "unit": "" },
+      "y3": { "meaning": "y values of the third set", "unit": "" },
+      "y4": { "meaning": "y values of the fourth set", "unit": "" }
+    }
+  },
+  "bcg": {
+    "columns": {
+      "trial": { "meaning": "Trial number, 1 to 13", "unit": "", "code": true },
+      "author": { "meaning": "Authors of the trial report", "unit": "" },
+      "year": { "meaning": "Year the trial report was published", "unit": "", "code": true },
+      "treated_cases": { "meaning": "Vaccinated people who developed tuberculosis", "unit": "people" },
+      "treated_non_cases": { "meaning": "Vaccinated people who did not develop tuberculosis", "unit": "people" },
+      "control_cases": { "meaning": "Unvaccinated people who developed tuberculosis", "unit": "people" },
+      "control_non_cases": { "meaning": "Unvaccinated people who did not develop tuberculosis", "unit": "people" }
+    }
+  },
+  "berkeley": {
+    "columns": {
+      "Admit": { "meaning": "Decision on the application", "unit": "" },
+      "Gender": { "meaning": "Sex of the applicant, as recorded", "unit": "" },
+      "Dept": { "meaning": "Department applied to: the six largest, labelled A to F", "unit": "" },
+      "Freq": { "meaning": "Number of applicants with this combination of decision, sex and department", "unit": "applicants" }
+    }
+  },
+  "biopsy": {
+    "columns": {
+      "id": { "meaning": "Sample code number; a few numbers occur more than once", "unit": "", "code": true },
+      "clump_thickness": { "meaning": "Clump thickness", "unit": "score, 1 to 10" },
+      "cell_size_uniformity": { "meaning": "Uniformity of cell size", "unit": "score, 1 to 10" },
+      "cell_shape_uniformity": { "meaning": "Uniformity of cell shape", "unit": "score, 1 to 10" },
+      "marginal_adhesion": { "meaning": "Marginal adhesion", "unit": "score, 1 to 10" },
+      "single_epithelial_size": { "meaning": "Single epithelial cell size", "unit": "score, 1 to 10" },
+      "bare_nuclei": { "meaning": "Bare nuclei; the only column with missing values", "unit": "score, 1 to 10" },
+      "bland_chromatin": { "meaning": "Bland chromatin", "unit": "score, 1 to 10" },
+      "normal_nucleoli": { "meaning": "Normal nucleoli", "unit": "score, 1 to 10" },
+      "mitoses": { "meaning": "Mitoses", "unit": "score, 1 to 10" },
+      "class": { "meaning": "Reference diagnosis of the sample", "unit": "" }
+    }
+  },
+  "chickwts": {
+    "columns": {
+      "weight": { "meaning": "Weight of one chick after six weeks on its feed", "unit": "grams" },
+      "feed": { "meaning": "Feed supplement the chick was given", "unit": "" }
+    }
+  },
+  "coop": {
+    "columns": {
+      "laboratory": { "meaning": "Laboratory that made the analysis, `L1` to `L6`", "unit": "" },
+      "specimen": { "meaning": "Specimen analysed, `S1` to `S7`", "unit": "" },
+      "batch": { "meaning": "Batch, `B1` to `B3`, within each laboratory and specimen; each batch was analysed twice", "unit": "" },
+      "concentration": { "meaning": "Measured concentration of the analyte, which the source does not name", "unit": "grams per kilogram" }
+    }
+  },
+  "faithful": {
+    "columns": {
+      "eruptions": { "meaning": "How long one eruption lasted", "unit": "minutes" },
+      "waiting": { "meaning": "Wait from that eruption until the next one", "unit": "minutes" }
+    }
+  },
+  "haireye": {
+    "columns": {
+      "Hair": { "meaning": "Hair colour", "unit": "" },
+      "Eye": { "meaning": "Eye colour", "unit": "" },
+      "Sex": { "meaning": "Sex of the student. The original survey published only hair by eye colour; R's documentation says the split by sex was added later (Friendly, 1992) for teaching", "unit": "" },
+      "Freq": { "meaning": "Number of students with this combination of hair colour, eye colour and sex", "unit": "students" }
+    }
+  },
+  "iris": {
+    "columns": {
+      "Sepal.Length": { "meaning": "Length of the sepal, the outer part of the flower", "unit": "centimetres" },
+      "Sepal.Width": { "meaning": "Width of the sepal", "unit": "centimetres" },
+      "Petal.Length": { "meaning": "Length of the petal", "unit": "centimetres" },
+      "Petal.Width": { "meaning": "Width of the petal", "unit": "centimetres" },
+      "Species": { "meaning": "Species of iris the flower came from", "unit": "" }
+    }
+  },
+  "lung": {
+    "columns": {
+      "inst": { "meaning": "Code of the institution that enrolled the patient", "unit": "", "code": true },
+      "time": { "meaning": "Follow-up time: to death if `event` is 1, to the last contact if `event` is 0", "unit": "days" },
+      "age": { "meaning": "Age of the patient", "unit": "years" },
+      "sex": { "meaning": "Sex of the patient (coded 1 for male and 2 for female in the R original)", "unit": "" },
+      "ph.ecog": { "meaning": "ECOG performance score rated by the physician: 0 is no symptoms, higher is worse, 4 is confined to bed", "unit": "score, 0 to 4" },
+      "ph.karno": { "meaning": "Karnofsky performance score rated by the physician: 0 is worst, 100 is best", "unit": "score, 0 to 100" },
+      "pat.karno": { "meaning": "Karnofsky performance score rated by the patient", "unit": "score, 0 to 100" },
+      "meal.cal": { "meaning": "Calories consumed at meals", "unit": "calories" },
+      "wt.loss": { "meaning": "Weight lost in the last six months; a negative value is a gain", "unit": "pounds" },
+      "event": { "meaning": "1 if the death was observed, 0 if the patient was alive at the last contact (censored). The R original codes these 2 and 1 in a column called `status`", "unit": "", "code": true }
+    }
+  },
+  "morley": {
+    "columns": {
+      "Expt": { "meaning": "Experiment number, 1 to 5", "unit": "", "code": true },
+      "Run": { "meaning": "Run number within the experiment, 1 to 20, in the order the runs were made", "unit": "", "code": true },
+      "Speed": { "meaning": "Measured speed of light with 299,000 subtracted, so 850 means 299,850 km/s", "unit": "kilometres per second, less 299,000" }
+    }
+  },
+  "mtcars": {
+    "columns": {
+      "model": { "meaning": "Make and model of the car", "unit": "" },
+      "mpg": { "meaning": "Fuel economy", "unit": "miles per US gallon" },
+      "cyl": { "meaning": "Number of cylinders", "unit": "cylinders" },
+      "disp": { "meaning": "Engine displacement", "unit": "cubic inches" },
+      "hp": { "meaning": "Gross horsepower", "unit": "horsepower" },
+      "drat": { "meaning": "Rear axle ratio", "unit": "" },
+      "wt": { "meaning": "Weight of the car", "unit": "thousands of pounds" },
+      "qsec": { "meaning": "Time to cover a quarter of a mile from a standing start", "unit": "seconds" },
+      "vs": { "meaning": "Engine shape: 0 is V-shaped, 1 is straight", "unit": "", "code": true },
+      "am": { "meaning": "Transmission: 0 is automatic, 1 is manual", "unit": "", "code": true },
+      "gear": { "meaning": "Number of forward gears", "unit": "gears" },
+      "carb": { "meaning": "Number of carburettors", "unit": "carburettors" }
+    }
+  },
+  "sleep": {
+    "columns": {
+      "extra": { "meaning": "Increase in sleep on the drug, compared with a night without it; negative means less sleep", "unit": "hours" },
+      "group": { "meaning": "Which of the two drugs was given, 1 or 2", "unit": "", "code": true },
+      "ID": { "meaning": "Patient number; each patient has one row for each drug", "unit": "", "code": true }
+    }
+  },
+  "swiss": {
+    "columns": {
+      "province": { "meaning": "Name of the French-speaking Swiss province", "unit": "" },
+      "Fertility": { "meaning": "A standardised fertility measure (called Ig in the source), scaled to run from 0 to 100", "unit": "index, 0 to 100" },
+      "Agriculture": { "meaning": "Men whose occupation was agriculture", "unit": "per cent of men" },
+      "Examination": { "meaning": "Army draftees given the highest mark in the army examination", "unit": "per cent of draftees" },
+      "Education": { "meaning": "Army draftees educated beyond primary school", "unit": "per cent of draftees" },
+      "Catholic": { "meaning": "Catholics, as opposed to Protestants", "unit": "per cent" },
+      "Infant.Mortality": { "meaning": "Live births who lived less than one year", "unit": "per cent of live births" }
+    }
+  },
+  "titanic": {
+    "columns": {
+      "Class": { "meaning": "Passenger class, or crew", "unit": "" },
+      "Sex": { "meaning": "Sex of the person, as recorded", "unit": "" },
+      "Age": { "meaning": "Child or adult", "unit": "" },
+      "Survived": { "meaning": "Whether the person survived the sinking", "unit": "" },
+      "Freq": { "meaning": "Number of people with this combination of class, sex, age and survival", "unit": "people" }
+    }
+  }
+}

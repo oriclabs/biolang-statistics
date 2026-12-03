@@ -22,6 +22,27 @@ followed for one year and one person followed for ten years both contribute ten
 person-years, but substituting one pattern for the other assumes the rate is
 meaningful across that time and risk history.
 
+Five people are followed for different lengths of time, and two of them have
+the event:
+
+```bio
+let years_at_risk = [5.0, 3.0, 2.0, 4.0, 1.0]
+let had_event =     [0,   0,   1,   0,   1]
+let rate = sum(had_event) / sum(years_at_risk)
+println(str(sum(had_event)) + " events in " + str(sum(years_at_risk)) + " person-years")
+println("incidence rate " + str(round(100 * rate, 1)) + " per 100 person-years")
+```
+
+```text
+2 events in 15.0 person-years
+incidence rate 13.3 per 100 person-years
+```
+
+**What to notice.** The denominator is time, not people. A person stops
+contributing time when the event happens or when follow-up ends. Saying "2 of 5
+people, 40%" would not be a risk over any stated period, because the five were
+watched for between one and five years.
+
 <figure class="bl-figure">
 
 {{#include ../../../figures/out/advanced-epidemiology-frequency.svg}}
@@ -118,5 +139,5 @@ standardised measures, effect scale, uncertainty, missing follow-up and the
 causal assumptions behind any preventable-burden claim.
 
 Continue with [effect sizes and clinical meaning](effect-sizes-and-clinical-meaning.md),
-[diagnostic testing](diagnostic-testing-and-screening.md) and [study design](study-design-and-biostatistics.md).
+[diagnostic testing](diagnostic-testing-and-screening.md) and [study designs and causal questions](designs-and-causality.md).
 

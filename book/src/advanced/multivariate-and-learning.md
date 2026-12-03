@@ -7,122 +7,228 @@ prediction without mistaking noise for structure?
 
 </div>
 
-## Several outcomes versus many predictors
+## Three different jobs
 
-- MANOVA asks whether groups differ in a joint profile of several outcomes.
-- PCA finds directions of large predictor variation without using an outcome.
-- Factor analysis proposes latent variables that explain covariance.
-- Clustering groups observations by a declared distance and algorithm.
-- Supervised learning predicts a known outcome.
+- **Summarising** many variables in a few: principal component analysis (PCA)
+  finds the directions along which the observations vary most. It does not use
+  an outcome.
+- **Grouping** observations: clustering puts similar observations together,
+  for a stated meaning of "similar". It does not use an outcome either.
+- **Predicting** a known outcome from the variables: supervised learning.
 
-These methods answer different questions even when their plots look similar.
+These jobs answer different questions even when their plots look similar.
 
-## PCA
+## PCA and clustering depend on the scale
 
-PCA depends on scale, centring, missing-data handling and influential points.
-Standardising gives every variable equal variance weight; leaving original units
-lets high-variance variables dominate. Neither is automatically correct.
+PCA and k-means both work with distances between observations. A variable
+measured in large numbers contributes large distances, so the unit of
+measurement can decide the answer. **Standardising** (subtracting each
+variable's mean and dividing by its standard deviation) gives every variable
+the same weight.
 
-Loadings describe directions in variable space; scores locate observations.
-Component signs are arbitrary, and a two-dimensional plot may show only a
-fraction of the total variation. Colouring by an outcome after PCA can suggest
-hypotheses but does not validate prediction.
+The [iris data](../data/iris.md) hold four measurements, in centimetres, on 150
+flowers of three species. The example runs PCA and k-means three times: on the
+data as recorded, with sepal width rewritten in millimetres, and standardised.
+The flowers are the same each time.
 
-## Latent structure and multivariate maps
+```bio
+import "statdata" as data
 
-- **Factor analysis** posits latent variables that account for covariance among
-  observed measurements. Unlike PCA, it separates shared from item-specific
-  variance. The factor count, rotation and identification assumptions all
-  affect interpretation.
-- **Multidimensional scaling (MDS)** places observations so plotted distances
-  approximate declared dissimilarities. The result depends on the distance and
-  number of dimensions; the axes do not automatically have scientific meaning.
-- **Correspondence analysis** maps rows and columns of a contingency table
-  using chi-square distance. Apparent proximity must be read relative to the
-  table margins and retained inertia.
-- **Canonical correlation** finds paired linear combinations with high
-  cross-set correlation. It is unstable when variables are numerous relative
-  to independent samples and needs validation or regularisation.
+let iris = data.load("iris")
+let species = col(iris, "Species")
+let cm = map(["Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"],
+             |name| col(iris, name))
+fn standardise(v) { map(v, |x| (x - mean(v)) / stdev(v)) }
+fn rows(columns) { map(range(0, 150), |i| map(columns, |c| c[i])) }
+fn describe(label, columns) {
+    let fit = pca(rows(columns))
+    println(label + ": PC1 holds " + str(round(100 * fit.explained_variance_ratio[0], 1)) +
+            "% of the variance, weights " + str(map(fit.loadings, |w| round(abs(w[0]), 2))))
+    let found = kmeans(rows(columns), 3).clusters
+    for s in unique(species) {
+        println("  " + s + " " + str(map([0, 1, 2], |k|
+            len(filter(range(0, 150), |i| species[i] == s && found[i] == k)))))
+    }
+}
+describe("centimetres", cm)
+describe("sepal width in mm", [cm[0], map(cm[1], |x| x * 10), cm[2], cm[3]])
+describe("standardised", map(cm, standardise))
+```
 
-An attractive two-dimensional map is a compression. Always report how much
-structure was retained and which preprocessing created the geometry.
+```text
+centimetres: PC1 holds 92.5% of the variance, weights [0.36, 0.08, 0.86, 0.36]
+  setosa [0, 50, 0]
+  versicolor [2, 0, 48]
+  virginica [36, 0, 14]
+sepal width in mm: PC1 holds 84.6% of the variance, weights [0.04, 0.98, 0.2, 0.08]
+  setosa [33, 1, 16]
+  versicolor [0, 21, 29]
+  virginica [3, 11, 36]
+standardised: PC1 holds 73.0% of the variance, weights [0.52, 0.27, 0.58, 0.56]
+  setosa [0, 1, 49]
+  versicolor [13, 37, 0]
+  virginica [42, 8, 0]
+```
 
-## Clustering
+**What to notice.** The four weights say how much each measurement contributes
+to the first principal component (PC1), in the order sepal length, sepal width,
+petal length, petal width. In centimetres PC1 is mostly petal length (0.86),
+the measurement with the largest spread. Rewrite one column in millimetres and
+PC1 becomes almost entirely sepal width (0.98). Nothing about the flowers
+changed. The three numbers after each species count its flowers in each of the
+three clusters k-means found; the cluster numbers themselves are arbitrary
+labels. In centimetres all 50 setosa share a cluster. After the change of unit
+they are split 33, 1 and 16. Standardising removes the dependence on units, and
+here it spreads the weight across all four measurements. It is not
+automatically right: it also gives a noisy, unimportant variable the same
+weight as an informative one. State which you did and why.
 
-A clustering result depends on:
+Reading a PCA:
 
-- variables and preprocessing
-- distance metric
-- algorithm
-- number/resolution of clusters
-- random seed
-- density and sample composition
+- **Loadings** (the weights above) describe a component; **scores** place each
+  observation along it.
+- The sign of a component is arbitrary, which is why the example prints
+  absolute values.
+- A two-dimensional plot shows only part of the variation. Say how much.
+- Colouring the plot by an outcome afterwards can suggest a hypothesis. It does
+  not validate a prediction.
 
-Every algorithm can return clusters even when the data form a continuum.
-Inspect stability under resampling and reasonable preprocessing choices, and
-validate with external information not used to create the clusters.
+Reading a clustering:
 
-## Classification
+- k-means was told to find three clusters and would have found three in any
+  data, including data with no groups at all.
+- The result depends on the variables, their scale, the distance, the
+  algorithm, the number of clusters and sometimes a random start.
+- The species labels were used here only to judge the result. Check stability
+  under resampling and reasonable preprocessing choices, and validate against
+  information that was not used to form the clusters.
 
-Accuracy is misleading under class imbalance. Report a confusion matrix and
-metrics linked to costs:
+<div class="plainly">
 
-- sensitivity/recall
-- specificity
-- precision/positive predictive value
-- false-positive and false-negative rates
-- calibration
-- ROC and precision-recall curves
+**Names you will meet.**
+**Factor analysis**: proposes unobserved variables that explain why observed
+measurements move together.
+**Multidimensional scaling (MDS)**: places observations on a map so that plotted
+distances approximate stated dissimilarities.
+**Correspondence analysis**: a similar map for the rows and columns of a table
+of counts.
+**Canonical correlation**: finds a combination of one set of variables that
+correlates most strongly with a combination of another set.
+**MANOVA**: tests whether groups differ in several outcomes considered
+together; see [repeated and complex experimental designs](repeated-and-complex-designs.md).
 
-A threshold is a decision using costs and prevalence, not a property learned
-from AUC alone.
+</div>
 
-Classical linear or quadratic discriminant analysis models class-specific
-multivariate distributions. Support vector machines seek a separating margin.
-Decision trees split predictor space into rules; random forests average many
-decorrelated trees; boosting builds a sequence that concentrates on earlier
-errors. These methods can all solve classification, but they trade
-interpretability, smoothness, tuning and data requirements differently.
+A two-dimensional map made by any of these is a compression. Report how much
+structure was retained and which preprocessing created the picture.
 
-Do not call a forest automatically superior to logistic regression. Compare
-them on the same untouched cases, with all preprocessing and tuning inside the
+## Overfitting: a rule that memorises
+
+A flexible rule can fit the data it was built from very well by fitting their
+noise. The only honest test is data the rule has not seen.
+
+Take the 100 versicolor and virginica flowers and only their two sepal
+measurements, which separate the species poorly. Put every other flower in a
+training set and hold the rest out. The rule: find the `k` training flowers
+with the most similar measurements and let them vote. With `k = 1` the rule is
+as flexible as it can be: it copies the single nearest training flower. With
+`k = 15` it is smoother.
+
+```bio
+let flowers = map(range(50, 150), |i| {
+    length: cm[0][i], width: cm[1][i], species: species[i]})
+let train = map(filter(range(0, 100), |i| i % 2 == 0), |i| flowers[i])
+let held_out = map(filter(range(0, 100), |i| i % 2 == 1), |i| flowers[i])
+fn gap(a, b) { pow(a.length - b.length, 2) + pow(a.width - b.width, 2) }
+fn predict(flower, k) {
+    let near = slice(sort_by(train, |t| gap(flower, t)), 0, k)
+    let votes = len(filter(near, |t| t.species == "virginica"))
+    if 2 * votes > k { "virginica" } else { "versicolor" }
+}
+fn error(group, k) {
+    100.0 * len(filter(group, |f| predict(f, k) != f.species)) / len(group)
+}
+for k in [1, 15] {
+    println("k = " + str(k) + ": training error " + str(error(train, k)) +
+            "%, held-out error " + str(error(held_out, k)) + "%")
+}
+```
+
+```text
+k = 1: training error 8.0%, held-out error 46.0%
+k = 15: training error 28.0%, held-out error 32.0%
+```
+
+**What to notice.** Judged on its own training flowers, the flexible rule looks
+excellent: 8% wrong against 28% for the smooth rule. (Each training flower's
+nearest neighbour is itself; the four errors are flowers whose two measurements
+are identical to those of a training flower of the other species.) On the
+held-out flowers the order reverses. The flexible rule is wrong 46% of the
+time, close to a coin toss, and the smooth rule 32%. The smooth rule's two
+numbers are close together, so its training error was a fair preview. The gap
+between 8% and 46% is overfitting. With only 50 held-out flowers these
+percentages are rough, but the reversal is the point.
+
+## Honest validation
+
+Every choice learned from data must be learned inside the training data alone.
+That includes standardising, filling in missing values, selecting variables,
+reducing dimensions and choosing settings such as `k`. Selecting the most
+promising variables on all the data and then cross-validating gives an
+accuracy that is too good, because the held-out rows helped to choose the
+variables.
+
+Use grouped folds when rows share a person or batch, and time-ordered splits
+for forecasting. Compare against a simple baseline and report how much
+performance varies across folds. External validation asks whether performance
+carries over to a new site, time or population; another random split of the
+original data cannot answer that.
+
+## Classification results
+
+Accuracy is misleading when one class is rare. Report the full table of
+predicted against true classes, with sensitivity, specificity and positive
+predictive value, as in
+[diagnostic tests and screening decisions](diagnostic-testing-and-screening.md).
+Check calibration as well: whether events given a 20% probability happen about
+20% of the time. A threshold is a decision that uses costs and prevalence; it
+is not something a single score such as AUC can choose.
+
+<div class="plainly">
+
+**Names you will meet.**
+**Discriminant analysis (LDA, QDA)**: describes each class by a multivariate
+normal distribution and assigns a new case to the most plausible class.
+**Support vector machine**: looks for the boundary that separates the classes
+with the widest margin.
+**Decision tree**: splits the data by a sequence of yes/no rules.
+**Random forest**: averages many trees, each grown on a resampled version of
+the data.
+**Boosting**: builds trees in sequence, each concentrating on the cases the
+earlier ones got wrong.
+
+</div>
+
+None of these is automatically better than logistic regression. Compare them
+on the same untouched cases, with all preprocessing and tuning inside the
 training folds.
 
-## Explain a prediction carefully
+## Explaining a prediction
 
-Variable importance can mean split improvement, permutation performance loss or
-another algorithm-specific quantity. Partial-dependence plots average model
-predictions over a constructed predictor distribution and can be misleading
-when predictors are strongly correlated. Local explanation methods describe a
-model's behaviour near one case, not the biological cause of that outcome.
+"Variable importance" has several definitions that can disagree. Plots that
+show how the prediction changes with one variable can mislead when predictors
+are strongly correlated. An explanation of one prediction describes how the
+model behaves near that case, not the biological cause of the outcome. Check
+whether the explanation is stable across resamples and across equally accurate
+models.
 
-Check stability across resamples, calibration by relevant groups and whether
-the explanation changes under equally accurate models.
+## Many more variables than samples
 
-## Overfitting and validation
-
-All learned choices—including normalization, imputation, feature selection,
-dimensionality reduction and tuning—must be fitted inside training data. Use
-grouped or time-aware folds when rows are dependent.
-
-Compare against a simple baseline and report variability across folds or
-repeated splits. External validation asks whether performance transports to a
-new site, time or population; it cannot be replaced by another random split of
-the original source.
-
-## High-dimensional biology
-
-When features greatly outnumber independent samples:
-
-- regularisation or dimension reduction is essential
-- batch and biological group can become indistinguishable
-- feature-selection stability matters
-- multiple-testing control must match the discovery claim
-- validation must split biological units, not technical replicates
-
-Plots such as heatmaps and embeddings are exploratory projections. Their
-visible separation is not an unbiased estimate of classification accuracy when
-the same data chose features, tuning and colours.
+When variables greatly outnumber independent samples, as with gene expression,
+every problem on this page becomes sharper: batch and biology can become
+indistinguishable, selected variables are unstable, and a heatmap of variables
+chosen for their separation will show separation. This case has its own page,
+[high-dimensional biology](high-dimensional-biology.md).
 
 ## What to report
 

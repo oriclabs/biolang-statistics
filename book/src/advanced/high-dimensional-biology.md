@@ -100,6 +100,10 @@ measurements when the claim is absolute abundance.
 7. Validate clusters, markers or predictive signatures outside the data used
    to discover them.
 
+Scaling before PCA, the instability of clusters and the need to keep every
+data-dependent choice inside the training data are shown with worked examples
+in [multivariate structure and statistical learning](multivariate-and-learning.md).
+
 These ideas connect directly to BioLang's dedicated workflow libraries. This
 book supplies the statistical reasoning; workflow documentation should supply
 the assay-specific defaults and provenance.

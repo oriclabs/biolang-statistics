@@ -112,5 +112,5 @@ hard. Dependence must be represented explicitly. Bootstrap confidence intervals
 also inherit the estimator's target and bias; they do not decide what should
 have been estimated.
 
-Continue with [computational statistics](computational-statistics.md) and
-[estimation and power](estimation-power-multiplicity.md).
+Continue with [likelihood and Bayesian reasoning](computational-statistics.md) and
+[estimation, power and many questions](estimation-power-multiplicity.md).

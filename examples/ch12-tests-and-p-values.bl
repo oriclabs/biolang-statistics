@@ -40,6 +40,18 @@ println("p below 0.05 " + str(len(filter(p_values, |p| p < 0.05))))
 println("p below 0.01 " + str(len(filter(p_values, |p| p < 0.01))))
 println("p below 0.50 " + str(len(filter(p_values, |p| p < 0.50))))
 
+fn shifted_p(n) {
+    let draw = sample(w, 2 * n)
+    let later = map(slice(draw, n, 2 * n), |v| v + 8.0)
+    ttest(slice(draw, 0, n), later).p_value
+}
+
+for n in [10, 40] {
+    set_seed(20260821)
+    let found = filter(map(range(0, 1000), |i| shifted_p(n)), |p| p < 0.05)
+    println(str(n) + " per group: p below 0.05 in " + str(len(found)) + " of 1000")
+}
+
 set_seed(20260821)
 fn study() { len(filter(map(range(0, 20), |i| null_p()), |p| p < 0.05)) > 0 }
 let studies = map(range(0, 1000), |i| study())

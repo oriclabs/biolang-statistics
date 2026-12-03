@@ -1,0 +1,47 @@
+# Multivariate structure and statistical learning
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/multivariate-and-learning.bl
+
+import "statdata" as data
+
+let iris = data.load("iris")
+let species = col(iris, "Species")
+let cm = map(["Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"],
+             |name| col(iris, name))
+fn standardise(v) { map(v, |x| (x - mean(v)) / stdev(v)) }
+fn rows(columns) { map(range(0, 150), |i| map(columns, |c| c[i])) }
+fn describe(label, columns) {
+    let fit = pca(rows(columns))
+    println(label + ": PC1 holds " + str(round(100 * fit.explained_variance_ratio[0], 1)) +
+            "% of the variance, weights " + str(map(fit.loadings, |w| round(abs(w[0]), 2))))
+    let found = kmeans(rows(columns), 3).clusters
+    for s in unique(species) {
+        println("  " + s + " " + str(map([0, 1, 2], |k|
+            len(filter(range(0, 150), |i| species[i] == s && found[i] == k)))))
+    }
+}
+describe("centimetres", cm)
+describe("sepal width in mm", [cm[0], map(cm[1], |x| x * 10), cm[2], cm[3]])
+describe("standardised", map(cm, standardise))
+
+let flowers = map(range(50, 150), |i| {
+    length: cm[0][i], width: cm[1][i], species: species[i]})
+let train = map(filter(range(0, 100), |i| i % 2 == 0), |i| flowers[i])
+let held_out = map(filter(range(0, 100), |i| i % 2 == 1), |i| flowers[i])
+fn gap(a, b) { pow(a.length - b.length, 2) + pow(a.width - b.width, 2) }
+fn predict(flower, k) {
+    let near = slice(sort_by(train, |t| gap(flower, t)), 0, k)
+    let votes = len(filter(near, |t| t.species == "virginica"))
+    if 2 * votes > k { "virginica" } else { "versicolor" }
+}
+fn error(group, k) {
+    100.0 * len(filter(group, |f| predict(f, k) != f.species)) / len(group)
+}
+for k in [1, 15] {
+    println("k = " + str(k) + ": training error " + str(error(train, k)) +
+            "%, held-out error " + str(error(held_out, k)) + "%")
+}

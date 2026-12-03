@@ -10,7 +10,18 @@ import "statdata" as data
 
 let air = data.load("airquality")
 let ozone_all = col(air, "Ozone")
-let ozone = filter(ozone_all, |v| v != nil and v != "")
+let month = col(air, "Month")
+fn recorded(v) { v != nil and v != "" }
+
+for m in [5, 6, 7, 8, 9] {
+    let days = filter(zip(ozone_all, month), |r| r[1] == m)
+    let seen = map(filter(days, |r| recorded(r[0])), |r| r[0])
+    println("month " + str(m) + ": " + str(len(days)) + " days, " +
+            str(len(days) - len(seen)) + " missing, median of the rest " +
+            str(median(seen)))
+}
+
+let ozone = filter(ozone_all, |v| recorded(v))
 fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
 
 println("days " + str(nrow(air)) + ", observed " + str(len(ozone)) +

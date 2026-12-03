@@ -1,0 +1,71 @@
+# Figure: a normal curve with the 68% and 95% bands.
+#
+# The curve is dnorm and the two percentages are pnorm differences, the same
+# calculation chapter 9 prints beside it, so the picture and the numbers cannot
+# disagree. The horizontal axis is in standard deviations from the mean, which
+# is what makes the picture apply to every normal distribution at once.
+
+let width = 860.0
+let height = 430.0
+let left = 40.0
+let right = width - 40.0
+let top = 60.0
+let base = height - 100.0
+
+let lo = -4.0
+let hi = 4.0
+let peak = dnorm(0.0)
+
+fn x_of(z) { left + (right - left) * (z - lo) / (hi - lo) }
+fn y_of(d) { base - (base - top) * d / peak }
+fn pt(z) { str(round(x_of(z), 1)) + "," + str(round(y_of(dnorm(z)), 1)) }
+
+# The area under the curve between two z values, as a closed polygon.
+fn band(a, b, fill) {
+    let steps = 80
+    let zs = map(range(0, steps + 1), |i| a + (b - a) * float(i) / float(steps))
+    "<polygon points=\"" + str(round(x_of(a), 1)) + "," + str(base) + " " +
+        join(map(zs, |z| pt(z)), " ") + " " +
+        str(round(x_of(b), 1)) + "," + str(base) + "\" fill=\"" + fill + "\" />"
+}
+
+let curve = join(map(range(0, 161), |i| pt(lo + (hi - lo) * float(i) / 160.0)), " ")
+
+let share_1 = round(100.0 * (pnorm(1.0) - pnorm(-1.0)), 1)
+let share_2 = round(100.0 * (pnorm(2.0) - pnorm(-2.0)), 1)
+
+let tick_labels = ["−3 SD", "−2 SD", "−1 SD", "mean", "+1 SD", "+2 SD", "+3 SD"]
+let ticks = map(enumerate(tick_labels), |item| {
+    let x = round(x_of(float(item[0]) - 3.0), 1)
+    "<line x1=\"" + str(x) + "\" y1=\"" + str(base) + "\" x2=\"" + str(x) + "\" y2=\"" + str(base + 6.0) +
+      "\" stroke=\"#172033\" stroke-width=\"1.2\" />" +
+    "<text x=\"" + str(x) + "\" y=\"" + str(base + 22.0) + "\" text-anchor=\"middle\" class=\"s\">" + item[1] + "</text>"
+})
+
+# A bracket under the axis spanning a band, with its share written beneath.
+fn bracket(k, y, label) {
+    let x1 = round(x_of(0.0 - k), 1)
+    let x2 = round(x_of(k), 1)
+    "<path d=\"M" + str(x1) + " " + str(y - 6.0) + " V" + str(y) + " H" + str(x2) + " V" + str(y - 6.0) +
+      "\" fill=\"none\" stroke=\"#172033\" stroke-width=\"1.2\" />" +
+    "<text x=\"" + str(round(x_of(0.0), 1)) + "\" y=\"" + str(y + 16.0) +
+      "\" text-anchor=\"middle\" class=\"t\">" + label + "</text>"
+}
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"A normal curve with the central band within one standard deviation of the mean holding " +
+  str(share_1) + " percent of values and the band within two standard deviations holding " + str(share_2) + " percent\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<style>text{font-family:system-ui,sans-serif;fill:#172033}.h{font-size:17px;font-weight:700}.t{font-size:14px}.s{font-size:12px;fill:#51606f}</style>" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"28\" text-anchor=\"middle\" class=\"h\">A normal distribution, measured in standard deviations from its mean</text>" +
+  band(-2.0, 2.0, "#cfdcea") +
+  band(-1.0, 1.0, "#8fa8c4") +
+  "<polyline points=\"" + curve + "\" fill=\"none\" stroke=\"#172033\" stroke-width=\"2\" />" +
+  "<line x1=\"" + str(left) + "\" y1=\"" + str(base) + "\" x2=\"" + str(right) + "\" y2=\"" + str(base) +
+    "\" stroke=\"#172033\" stroke-width=\"1.5\" />" +
+  join(ticks, "") +
+  bracket(1.0, base + 38.0, str(share_1) + "% of values within 1 SD of the mean") +
+  bracket(2.0, base + 68.0, str(share_2) + "% of values within 2 SD of the mean") +
+  "</svg>")

@@ -1,0 +1,76 @@
+# Figure: residuals against fitted values for three of Anscombe's datasets.
+#
+# The four datasets share one fitted line, so their fitted values cover the
+# same range and the panels can share both axes. What differs is what the line
+# missed, which is the whole point of plotting residuals: set 1 leaves no pattern,
+# set 2 leaves an arc, set 3 leaves one point far from the rest.
+#
+# Each residual is computed here as observed minus fitted, from that panel's
+# own lm() fit. Constructed data, as in Figure 15.2.
+
+import "statdata" as data
+
+let a = data.load("anscombe")
+
+let panel_w = 290.0
+let width = panel_w * 3.0 + 20.0
+let height = 330.0
+let pad_l = 46.0
+let top = 70.0
+let bottom = height - 52.0
+
+# One common scale for all three panels.
+let lo_x = 4.5
+let hi_x = 10.5
+let lo_y = -2.5
+let hi_y = 3.75
+
+let titles = ["set 1: no pattern", "set 2: a curve", "set 3: one point far out"]
+
+let panels = map(enumerate(["1", "2", "3"]), |item| {
+    let index = item[0]
+    let key = item[1]
+    let x = col(a, "x" + key)
+    let y = col(a, "y" + key)
+    let fit = lm(x, y)
+
+    let px = 10.0 + panel_w * float(index) + pad_l
+    let pw = panel_w - pad_l - 14.0
+    let ph = bottom - top
+
+    let sx = |v| px + pw * (v - lo_x) / (hi_x - lo_x)
+    let sy = |v| bottom - ph * (v - lo_y) / (hi_y - lo_y)
+
+    let points = map(zip(x, y), |p| {
+        let fitted = fit.intercept + fit.slope * p[0]
+        "<circle cx=\"" + str(round(sx(fitted), 1)) + "\" cy=\"" + str(round(sy(p[1] - fitted), 1)) +
+        "\" r=\"4\" fill=\"#4e79a7\" />"
+    })
+
+    let y_ticks = map([-2.0, 0.0, 2.0], |v|
+        "<text x=\"" + str(px - 7.0) + "\" y=\"" + str(round(sy(v) + 4.0, 1)) +
+        "\" text-anchor=\"end\" class=\"s\">" + str(round(v, 0)) + "</text>")
+    let x_ticks = map([5.0, 7.5, 10.0], |v|
+        "<text x=\"" + str(round(sx(v), 1)) + "\" y=\"" + str(bottom + 16.0) +
+        "\" text-anchor=\"middle\" class=\"s\">" + str(v) + "</text>")
+
+    "<rect x=\"" + str(px) + "\" y=\"" + str(top) + "\" width=\"" + str(pw) +
+      "\" height=\"" + str(ph) + "\" fill=\"none\" stroke=\"#d5dae0\" />" +
+    "<line x1=\"" + str(px) + "\" y1=\"" + str(round(sy(0.0), 1)) + "\" x2=\"" + str(px + pw) +
+      "\" y2=\"" + str(round(sy(0.0), 1)) + "\" stroke=\"#d1495b\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\" />" +
+    join(points, "") + join(y_ticks, "") + join(x_ticks, "") +
+    "<text x=\"" + str(px) + "\" y=\"" + str(top - 10.0) + "\" class=\"t\">" + titles[index] + "</text>" +
+    "<text x=\"" + str(round(px + pw / 2.0, 1)) + "\" y=\"" + str(bottom + 36.0) +
+      "\" text-anchor=\"middle\" class=\"s\">fitted value</text>"
+})
+
+println(
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + str(width) + "\" height=\"" + str(height) +
+  "\" viewBox=\"0 0 " + str(width) + " " + str(height) +
+  "\" role=\"img\" aria-label=\"Residuals plotted against fitted values for three of Anscombe's datasets: a shapeless scatter around zero, a clear arc, and a flat row with one point far above it\">" +
+  "<rect width=\"" + str(width) + "\" height=\"" + str(height) + "\" fill=\"white\" />" +
+  "<style>text{font-family:system-ui,sans-serif;fill:#172033}.h{font-size:17px;font-weight:700}.t{font-size:14px}.s{font-size:12px;fill:#51606f}</style>" +
+  "<text x=\"" + str(width / 2.0) + "\" y=\"28\" text-anchor=\"middle\" class=\"h\">Residuals against fitted values: the same line, three different leftovers</text>" +
+  "<text x=\"16\" y=\"" + str((top + bottom) / 2.0) + "\" text-anchor=\"middle\" transform=\"rotate(-90 16 " + str((top + bottom) / 2.0) + ")\" class=\"s\">residual (observed − fitted)</text>" +
+  join(panels, "") +
+  "</svg>")

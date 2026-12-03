@@ -21,3 +21,19 @@ println("mean   " + str(mean(ozone)))
 println("median " + str(median(ozone)))
 println("sd     " + str(stdev(ozone)))
 println("iqr    " + str(iqr(ozone)))
+
+let month = col(air, "Month")
+let recorded = |m| map(filter(zip(ozone_all, month), |r|
+        r[1] == m and r[0] != nil and r[0] != ""), |r| float(r[0]))
+let june = recorded(6)
+let august = recorded(8)
+
+println("June    days recorded " + str(len(june)) + " of " + str(len(filter(month, |m| m == 6))) +
+        "   mean " + str(round(mean(june), 1)) + "  sd " + str(round(stdev(june), 1)))
+println("August  days recorded " + str(len(august)) + " of " + str(len(filter(month, |m| m == 8))) +
+        "   mean " + str(round(mean(august), 1)) + "  sd " + str(round(stdev(august), 1)))
+
+let gap = ttest(august, june, {variance: "welch"})
+println("August minus June " + str(round(gap.mean_diff, 1)))
+println("95% CI            " + str(round(gap.confidence_lower, 1)) + " to " + str(round(gap.confidence_upper, 1)))
+println("Welch p           " + str(round(gap.p_value, 4)))

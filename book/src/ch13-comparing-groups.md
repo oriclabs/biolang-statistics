@@ -74,16 +74,32 @@ let weight = col(pg, "weight")
 let group = col(pg, "group")
 fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
 
-println("ctrl vs trt1 p " + str(round(ttest(pick("ctrl"), pick("trt1")).p_value, 5)))
-println("ctrl vs trt2 p " + str(round(ttest(pick("ctrl"), pick("trt2")).p_value, 5)))
-println("trt1 vs trt2 p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5)))
+fn compare(a, b) {
+    let r = ttest(pick(b), pick(a))
+    println(b + " minus " + a + "  " + str(round(r.mean_diff, 3)) +
+            "   95% CI " + str(round(r.confidence_lower, 3)) + " to " + str(round(r.confidence_upper, 3)) +
+            "   p " + str(round(r.p_value, 5)))
+}
+compare("ctrl", "trt1")
+compare("ctrl", "trt2")
+compare("trt1", "trt2")
 ```
 
 ```text
-ctrl vs trt1 p 0.24902
-ctrl vs trt2 p 0.04685
-trt1 vs trt2 p 0.00752
+trt1 minus ctrl  -0.371   95% CI -1.025 to 0.283   p 0.24902
+trt2 minus ctrl  0.494   95% CI 0.008 to 0.98   p 0.04685
+trt2 minus trt1  0.865   95% CI 0.261 to 1.469   p 0.00752
 ```
+
+Read each line from the left: the difference in mean weight, the 95% interval
+for that difference, and only then the p-value.
+
+Treatment 2 plants weighed 0.494 more than the controls, and the interval for
+that difference runs from 0.008 to 0.98. It only just clears zero, which is
+p = 0.047 seen on the weight scale. Against treatment 1 the gap is 0.865, with
+an interval from 0.26 to 1.47. Treatment 1 against the control is −0.371 with
+an interval from −1.03 to 0.28, which includes zero: these data cannot say
+which of those two groups is heavier.
 
 Treatment 2 beats the control at p = 0.047, and beats treatment 1 at p = 0.0075.
 Hold on to that 0.047; we come back to it.
@@ -187,7 +203,14 @@ pile of tests and keep the smallest.
 ANOVA asks one question first: *is there any difference among these groups at
 all?*
 
+It assumes that the observations are independent, that the groups have similar
+spread, and that the residuals — each value minus its own group's mean — are
+roughly normal. Check the group plot and the group SDs before you run it; a
+largest SD under about twice the smallest is a common rule of thumb for
+"similar", and these three pass.
+
 ```bio
+println("sds   " + str(map(["ctrl", "trt1", "trt2"], |g| round(stdev(pick(g)), 3))))
 let a = anova([pick("ctrl"), pick("trt1"), pick("trt2")])
 println("F     " + str(round(a.f_statistic, 4)))
 println("df    " + str(a.df_between) + ", " + str(a.df_within))
@@ -196,6 +219,7 @@ println("eta2  " + str(round(a.eta_squared, 4)))
 ```
 
 ```text
+sds   [0.583, 0.794, 0.443]
 F     4.8461
 df    2.0, 27.0
 p     0.01591
@@ -243,6 +267,23 @@ Control versus treatment 2 was p = 0.047 — significant, just. Adjusted for the
 three comparisons it becomes p = 0.070, and it is not.
 
 Treatment 1 versus treatment 2 survives at p = 0.023.
+
+That adjustment works for any pile of p-values. For the specific job of
+comparing every pair of groups after an ANOVA, the usual tool is **Tukey's
+HSD** ("honestly significant difference"), which builds the correction for all
+the pairs into the test itself. It shares ANOVA's assumptions.
+
+```bio
+let tukey = tukey_hsd([pick("ctrl"), pick("trt1"), pick("trt2")]).comparisons
+println("tukey    " + str(map(tukey, |pair| round(pair.p_adjusted, 5))))
+```
+
+```text
+tukey    [0.39087, 0.198, 0.01201]
+```
+
+The pairs are in the same order as above, and the verdict is the same: only
+treatment 1 versus treatment 2 survives.
 
 Nothing was done wrong to the 0.047; it simply was never a single test. It was
 the second-best of three, and reporting it alone would have been reporting the
@@ -332,42 +373,23 @@ test still has an assumption: under its null, the labels must be exchangeable.
 Raw label shuffling can be wrong for strongly unequal spreads or clustered
 observations, so use a permutation scheme that matches the design.
 
-## Why z, t and the other tests differ
-
-They all compare signal with expected noise. What differs is how the noise is
-known or estimated, what kind of outcome was recorded, and which observations
-belong together.
-
-| Question and design | Starting method | What the algorithm compares |
-|---|---|---|
-| One numeric mean; population SD genuinely known | One-sample z-test | Difference ÷ known standard error, compared with a standard normal curve |
-| One numeric mean; SD estimated from the sample | One-sample t-test | Difference ÷ estimated standard error, compared with a heavier-tailed t curve |
-| Two independent numeric groups | Welch's t-test | Difference in means ÷ its estimated standard error, allowing different spreads |
-| Same subjects measured twice | Paired t-test | Mean of the within-subject differences ÷ its standard error |
-| More than two numeric groups | ANOVA | Between-group variation ÷ within-group variation, compared with an F curve |
-| Ordinal or highly irregular numeric outcomes | Rank or permutation method | Rank separation, or observed separation against shuffled labels |
-| Two categorical variables, adequate expected counts | Chi-square test | Observed table counts versus counts expected under independence |
-| Small or sparse 2 × 2 table | Fisher's exact test | Enumerates possible tables with the same margins |
-| Count outcome with predictors | Poisson or negative-binomial model | Observed counts against a count-generating model |
-
-The z-test is uncommon for ordinary means because the true population SD is
-rarely known. Replacing an estimated SD with a known one is the main distinction
-between z and t; “large sample” is not the underlying definition. As sample size
-grows, the t curve approaches the normal curve and their answers become close.
-
-The named statistic tells the software which null reference to use. The
-p-value is then a tail area from that reference, or the fraction of exact or
-permuted results at least as extreme as the observed one.
-
 ## A practical test chooser
 
 | Situation | Test |
 |---|---|
 | Two independent groups, numeric outcome | Welch's t-test (or a design-appropriate permutation test) |
 | Same subjects measured twice | Paired t-test — see [chapter 12](ch12-tests-and-p-values.md) |
-| Several independent groups | ANOVA, then adjusted follow-ups |
-| Small samples, odd shapes, no assumption to spare | Permutation or rank test |
-| Ordinal outcomes | Rank test |
+| Several independent groups | ANOVA, then adjusted follow-ups such as Tukey's HSD |
+| Two independent groups; ordinal outcome, or small samples with odd shapes | Mann-Whitney (Wilcoxon rank-sum) test, or a permutation test |
+| Same subjects measured twice; differences too irregular for a paired t-test | Wilcoxon signed-rank test — the paired rank test |
+| Several independent groups; ordinal outcome or odd shapes | Kruskal-Wallis test — the rank counterpart of ANOVA |
+
+The last two are not demonstrated in this chapter. They apply the rank idea
+from the section above to paired differences and to several groups, and
+BioLang has them as `wilcoxon_paired` and `kruskal_wallis`.
+
+Why there are so many named tests, and what each one actually compares, is laid
+out in the [method map](method-map.md#why-z-t-and-the-other-tests-differ).
 
 The decision is made by **the design**, not by the data. Choosing the test after
 looking at which gives the smaller p-value is p-hacking, even when each

@@ -1,0 +1,27 @@
+# Model diagnostics and comparison
+#
+# Generated from the book chapter of the same name. Every line below is
+# code the book shows, in the order it shows it; the output it produces is
+# printed in the chapter and checked by scripts/check-examples.mjs.
+#
+# Run from the repository root:  bl run examples/model-diagnostics-and-comparison.bl
+
+import "statdata" as data
+import "statistics" as stat
+
+let biopsy = data.load("biopsy")
+let malignant = map(col(biopsy, "class"), |c| if c == "malignant" { 1 } else { 0 })
+let thickness = col(biopsy, "clump_thickness")
+set_seed(20260821)
+let noise = rnorm(len(thickness))
+fn show(label, predictors) {
+    let fit = stat.glm_diagnostics(predictors, malignant, {family: "binomial"})
+    let k = fit.parameters
+    println(label + ": k " + str(k) +
+            ", log-likelihood " + str(round(fit.log_likelihood, 2)) +
+            ", 2k - 2 log-likelihood " + str(round(2 * k - 2.0 * fit.log_likelihood, 2)) +
+            ", AIC " + str(round(fit.aic, 2)))
+}
+show("thickness", table({thickness: thickness}))
+show("thickness + mitoses", table({thickness: thickness, mitoses: col(biopsy, "mitoses")}))
+show("thickness + noise", table({thickness: thickness, noise: noise}))

@@ -7,11 +7,26 @@ check details, not material reproduced into the book.
 ## Statistical thinking and modelling
 
 - Altman, D. G. (1991). *Practical Statistics for Medical Research*. Chapman & Hall.
+- Anscombe, F. J. (1973). Graphs in statistical analysis. *The American
+  Statistician*, 27, 17–21.
+- Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate:
+  a practical and powerful approach to multiple testing. *Journal of the Royal
+  Statistical Society B*, 57, 289–300.
+- Bickel, P. J., Hammel, E. A. and O'Connell, J. W. (1975). Sex bias in
+  graduate admissions: data from Berkeley. *Science*, 187, 398–404.
 - Bland, J. M. and Altman, D. G. (1986). Statistical methods for assessing
   agreement between two methods of clinical measurement. *The Lancet*, 327,
   307–310.
+- Borenstein, M., Hedges, L. V., Higgins, J. P. T. and Rothstein, H. R. (2009).
+  *Introduction to Meta-Analysis*. Wiley.
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational
+  and Psychological Measurement*, 20, 37–46.
+- Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences*,
+  2nd ed. Lawrence Erlbaum Associates.
 - Cox, D. R. (1972). Regression models and life-tables. *Journal of the Royal
   Statistical Society B*, 34, 187–220.
+- DerSimonian, R. and Laird, N. (1986). Meta-analysis in clinical trials.
+  *Controlled Clinical Trials*, 7, 177–188.
 - Efron, B. and Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*.
   Chapman & Hall/CRC.
 - Gelman, A., Hill, J. and Vehtari, A. (2020). *Regression and Other Stories*.
@@ -19,6 +34,12 @@ check details, not material reproduced into the book.
 - Harrell, F. E. (2015). *Regression Modeling Strategies*, 2nd ed. Springer.
 - Hernán, M. A. and Robins, J. M. (2020). *Causal Inference: What If*.
   Chapman & Hall/CRC.
+- James, G., Witten, D., Hastie, T. and Tibshirani, R. (2021). *An Introduction
+  to Statistical Learning*, 2nd ed. Springer.
+- Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete
+  observations. *Journal of the American Statistical Association*, 53, 457–481.
+- Little, R. J. A. and Rubin, D. B. (2019). *Statistical Analysis with Missing
+  Data*, 3rd ed. Wiley.
 - McElreath, R. (2020). *Statistical Rethinking*, 2nd ed. CRC Press.
 - Stewart, A. (2016). *Basic Statistics and Epidemiology: A Practical Guide*,
   4th ed. CRC Press.

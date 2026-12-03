@@ -13,9 +13,15 @@ let weight = col(pg, "weight")
 let group = col(pg, "group")
 fn pick(g) { map(filter(zip(weight, group), |r| r[1] == g), |r| r[0]) }
 
-println("ctrl vs trt1 p " + str(round(ttest(pick("ctrl"), pick("trt1")).p_value, 5)))
-println("ctrl vs trt2 p " + str(round(ttest(pick("ctrl"), pick("trt2")).p_value, 5)))
-println("trt1 vs trt2 p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5)))
+fn compare(a, b) {
+    let r = ttest(pick(b), pick(a))
+    println(b + " minus " + a + "  " + str(round(r.mean_diff, 3)) +
+            "   95% CI " + str(round(r.confidence_lower, 3)) + " to " + str(round(r.confidence_upper, 3)) +
+            "   p " + str(round(r.p_value, 5)))
+}
+compare("ctrl", "trt1")
+compare("ctrl", "trt2")
+compare("trt1", "trt2")
 
 let sprays = data.load("InsectSprays")
 let count = col(sprays, "count")
@@ -39,6 +45,7 @@ println("sd      " + str(round(stdev(june), 3)) + " and " + str(round(stdev(augu
 println("student p " + str(round(ttest(june, august).p_value, 6)))
 println("welch   p " + str(round(ttest(june, august, {variance: "welch"}).p_value, 6)))
 
+println("sds   " + str(map(["ctrl", "trt1", "trt2"], |g| round(stdev(pick(g)), 3))))
 let a = anova([pick("ctrl"), pick("trt1"), pick("trt2")])
 println("F     " + str(round(a.f_statistic, 4)))
 println("df    " + str(a.df_between) + ", " + str(a.df_within))
@@ -50,6 +57,9 @@ let raw = [ttest(pick("ctrl"), pick("trt1")).p_value,
            ttest(pick("trt1"), pick("trt2")).p_value]
 println("raw      " + str(map(raw, |p| round(p, 5))))
 println("after bh " + str(map(p_adjust(raw, "bh"), |p| round(p, 5))))
+
+let tukey = tukey_hsd([pick("ctrl"), pick("trt1"), pick("trt2")]).comparisons
+println("tukey    " + str(map(tukey, |pair| round(pair.p_adjusted, 5))))
 
 let ctrl = pick("ctrl")
 let trt2 = pick("trt2")

@@ -15,3 +15,17 @@ let diff_sd = stdev(differences)
 println("mean bias " + str(round(bias, 3)))
 println("lower limit " + str(round(bias - 1.96 * diff_sd, 3)))
 println("upper limit " + str(round(bias + 1.96 * diff_sd, 3)))
+
+let both_positive = 2
+let only_a = 4
+let only_b = 4
+let both_negative = 90
+let slides = 1.0 * (both_positive + only_a + only_b + both_negative)
+let observed = (both_positive + both_negative) / slides
+let a_positive = (both_positive + only_a) / slides
+let b_positive = (both_positive + only_b) / slides
+let by_chance = a_positive * b_positive + (1.0 - a_positive) * (1.0 - b_positive)
+let kappa = (observed - by_chance) / (1.0 - by_chance)
+println("observed agreement " + str(round(observed, 3)))
+println("agreement expected by chance " + str(round(by_chance, 3)))
+println("kappa " + str(round(kappa, 3)))

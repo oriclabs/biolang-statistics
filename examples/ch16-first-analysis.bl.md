@@ -135,6 +135,48 @@ If the question changes to comparing two months, first decide:
 
 The method comes last in that list on purpose.
 
+### One comparison, carried through to a sentence
+
+Suppose the question becomes: *was ozone higher in August than in June?* Work
+down the list. Different days in each month, so the groups are independent,
+not paired. The outcome is numeric. The target is the difference in mean
+ozone. So: a two-sample t-test, and Welch's version from
+[chapter 13](ch13-comparing-groups.md), because nothing says the two months
+have the same spread.
+
+```bio
+let month = col(air, "Month")
+let recorded = |m| map(filter(zip(ozone_all, month), |r|
+        r[1] == m and r[0] != nil and r[0] != ""), |r| float(r[0]))
+let june = recorded(6)
+let august = recorded(8)
+
+println("June    days recorded " + str(len(june)) + " of " + str(len(filter(month, |m| m == 6))) +
+        "   mean " + str(round(mean(june), 1)) + "  sd " + str(round(stdev(june), 1)))
+println("August  days recorded " + str(len(august)) + " of " + str(len(filter(month, |m| m == 8))) +
+        "   mean " + str(round(mean(august), 1)) + "  sd " + str(round(stdev(august), 1)))
+
+let gap = ttest(august, june, {variance: "welch"})
+println("August minus June " + str(round(gap.mean_diff, 1)))
+println("95% CI            " + str(round(gap.confidence_lower, 1)) + " to " + str(round(gap.confidence_upper, 1)))
+println("Welch p           " + str(round(gap.p_value, 4)))
+```
+
+The report sentence carries all of it:
+
+> Mean ozone was higher in August (60.0 ppb, 26 recorded days) than in June
+> (29.4 ppb, 9 recorded days): a difference of 30.5 ppb (95% CI 10.4 to 50.7;
+> Welch's t-test, p = 0.004). Only 9 of June's 30 days have a reading, and
+> neighbouring days share weather, so the real uncertainty is probably larger
+> than this interval shows.
+
+The difference comes first, in real units, with its interval: August was higher
+by somewhere between about 10 and 51 ppb, which is a wide range. The test is
+named, so a reader can check that it suits the design. The limits are part of
+the sentence rather than a footnote: one summer, one month mostly missing, and
+days that are not independent draws. And nothing in it says *why* August was
+higher.
+
 ## Step 8: make the analysis reproducible
 
 Keep together:
@@ -159,6 +201,8 @@ you did, reproduce it, and locate a disagreement.
 - Report missingness rather than silently filtering it away.
 - Pair mean with SD and median with IQR or MAD for clear reasons.
 - Distinguish variation among observations from uncertainty in an estimate.
+- A comparison is reported as a difference with its interval, the named test
+  and the p-value, in that order.
 - A limitation stated clearly is part of the result, not an apology.
 
 Next: [practice questions and answers](practice.md), or choose an

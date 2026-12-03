@@ -48,6 +48,11 @@ let fit = lm(e, w)
 println("slope     " + str(round(fit.slope, 4)))
 println("intercept " + str(round(fit.intercept, 4)))
 println("r_squared " + str(round(fit.r_squared, 4)))
+println("slope std error " + str(round(fit.std_error, 4)))
+println("slope 95% CI    " + str(round(fit.slope - 1.96 * fit.std_error, 2)) +
+        " to " + str(round(fit.slope + 1.96 * fit.std_error, 2)))
+println("r times r       " + str(round(cor(e, w) * cor(e, w), 4)))
+println("eruptions from  " + str(min(e)) + " to " + str(max(e)) + " minutes")
 ```
 
 **Slope** is the whole content of a regression: each extra minute of eruption is
@@ -55,11 +60,23 @@ followed by about 10.7 more minutes of waiting. Always read the slope with its
 units — "10.7" means nothing, "10.7 minutes of waiting per minute of eruption"
 means something.
 
+The slope is an estimate, so it has a standard error and an interval like any
+other. The recipe is [chapter 11's](ch11-confidence-intervals.md): slope ± about
+two standard errors. The standard error is 0.31, so the interval is 10.11 to
+11.35 minutes of waiting per minute of eruption. (The multiplier used is the
+normal 1.96; with 272 points the t multiplier is practically the same.)
+
 **Intercept** is the predicted wait after an eruption lasting zero minutes,
 which is not a thing that happens. Intercepts are frequently meaningless on
 their own; they position the line, they are not a finding.
 
 **R²** = 0.81 means the line accounts for 81% of the variation in waiting time.
+(In a one-predictor regression R² is just r squared: 0.9008 × 0.9008 = 0.8115.)
+
+The line was fitted to eruptions lasting between 1.6 and 5.1 minutes. Inside
+that range it summarises data. Outside it — a seven-minute eruption, say — it
+is **extrapolation**: a guess that the same straight line carries on, with no
+observations to support it.
 
 behind r = 0.90. It is real — but it is two clusters, not one cloud, and the
 line passes through the gap between them.</figcaption>
@@ -174,6 +191,12 @@ shapeless band around zero. What you may find instead:
 - **Structure over time or by group** — the observations are not independent,
   and the standard errors are too small.
 
+against fitted values for three of Anscombe's sets, which share one fitted
+line. Set 1 is the shapeless band you hope for. Set 2 leaves an arc. Set 3
+leaves one point far above the rest, and the other ten slope downwards because
+that point tilted the line. A widening fan is not shown; none of these sets has
+one.</figcaption>
+
 Two more ideas worth naming. **Leverage** is how unusual a point's *x* is:
 Anscombe's set 4 has one point with enormous leverage. **Influence** combines
 leverage with a large residual — a point that both sits far out and pulls the
@@ -211,6 +234,8 @@ reason "explaining" and "predicting" are different jobs.
 ## What to remember
 
 - The slope, with its units, is the finding. The intercept usually is not.
+- Give the slope its interval, and do not trust the line outside the range of x
+  it was fitted on.
 - Pearson measures straightness; Spearman measures monotonicity. Disagreement
   between them is information.
 - r and R² cannot tell a curve, an outlier, or a single leverage point from a

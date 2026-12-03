@@ -73,18 +73,28 @@ Here is the part that looks like a trick. Any *one* of those researchers, with
 only their own 30 eruptions, can work out how much their answer would have
 wobbled — without repeating the study.
 
+Here is one of them — the first of the five thousand, drawn again with the same
+seed — using nothing but its own 30 waits:
+
 ```bio
-println("from one study alone: sd / sqrt(30) = " +
-        str(round(stdev(waiting) / sqrt(30.0), 2)))
+set_seed(20260821)
+let one = sample(waiting, 30)
+
+println("one study of 30: mean " + str(round(mean(one), 2)) +
+        ", sd " + str(round(stdev(one), 2)))
+println("from that study alone: sd / sqrt(30) = " +
+        str(round(stdev(one) / sqrt(30.0), 2)))
 ```
 
 ```text
-from one study alone: sd / sqrt(30) = 2.48
+one study of 30: mean 69.13, sd 14.08
+from that study alone: sd / sqrt(30) = 2.57
 ```
 
-2.48 predicted against 2.35 observed. Close, and the small shortfall has a
-reason: our five thousand studies drew from a fixed pool of 272, so they overlap
-each other more than five thousand genuinely new visits to the geyser would.
+2.57 predicted against 2.35 observed. Close, from 30 numbers. The gap has two
+ordinary causes: this study's own SD happened to come out a little high, and
+our five thousand studies drew from a fixed pool of 272, so they overlap each
+other more than five thousand genuinely new visits to the geyser would.
 
 That number — the standard deviation divided by the square root of the sample
 size — is the **standard error of the mean**. It is the single most useful
@@ -96,8 +106,10 @@ answer would have wobbled is recoverable from the answer you have.*
 Take the study mean, go about two standard errors either side, and you have a
 **95% confidence interval**:
 
-70.9 ± 2 × 2.48, which is 65.9 to 75.9 — and the middle 95% of the five thousand
-studies really did run from 66.2 to 75.4.
+69.13 ± 2 × 2.57, which is 64.0 to 74.3. This researcher never saw the other
+242 eruptions, and the interval still contains the truth, 70.9. It is also about
+as wide as the middle 95% of the five thousand studies, which ran from 66.2 to
+75.4.
 
 <div class="not-true">
 
@@ -120,11 +132,11 @@ draws a hundred of them so you can see the five that miss.
 The standard error divides by √n, not by n. To halve your uncertainty you need
 **four times** as much data:
 
-| Sample size | Standard error |
+| Sample size | Standard error, for the same SD of 14.08 |
 |---:|---:|
-| 30 | 2.48 |
-| 120 | 1.24 |
-| 480 | 0.62 |
+| 30 | 2.57 |
+| 120 | 1.29 |
+| 480 | 0.64 |
 
 This is why studies are expensive, why a pilot with n = 6 tells you very little,
 and why doubling a sample is often not worth the money.

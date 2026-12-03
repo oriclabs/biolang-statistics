@@ -10,15 +10,17 @@ import "statdata" as data
 let titanic = data.load("titanic")
 ```
 
+**Used in:** [Chapter 2. Kinds of data](../ch02-kinds-of-data.md), [Chapter 8. Probability, the parts you need](../ch08-probability.md), [Chapter 14. Counts and tables](../ch14-counts-and-tables.md), [Workshop 5: communicating risk from a table](../workshops/w05-risk.md).
+
 ## Columns
 
-| Column | Type | Range or values | Missing |
-|---|---|---|---:|
-| `Class` | category | `1st`, `2nd`, `3rd`, `Crew` | 0 |
-| `Sex` | category | `Male`, `Female` | 0 |
-| `Age` | category | `Child`, `Adult` | 0 |
-| `Survived` | category | `No`, `Yes` | 0 |
-| `Freq` | number | 0 to 670, mean 68.781 | 0 |
+| Column | What it records | Unit | Type | Range or values | Missing |
+|---|---|---|---|---|---:|
+| `Class` | Passenger class, or crew | — | category | `1st`, `2nd`, `3rd`, `Crew` | 0 |
+| `Sex` | Sex of the person, as recorded | — | category | `Male`, `Female` | 0 |
+| `Age` | Child or adult | — | category | `Child`, `Adult` | 0 |
+| `Survived` | Whether the person survived the sinking | — | category | `No`, `Yes` | 0 |
+| `Freq` | Number of people with this combination of class, sex, age and survival | people | number | 0 to 670, mean 68.781 | 0 |
 
 ## First rows
 

@@ -19,6 +19,20 @@ not merely from the outline of one sample.
 
 </div>
 
+<div class="plainly">
+
+**On a first read.** This is a reference page, not a chapter. The first time
+through, look at Figures D.1, D.2 and D.3 — how a distribution is drawn, how to
+choose one, and how its parameters change its shape — then go on to
+[chapter 10](ch10-sampling.md). The tables are for looking things up, and many
+of their rows name methods this book does not teach.
+
+Three later sections lean on ideas from chapters 10 to 12: the one on regions,
+significance and confidence intervals, and the two on zero-inflated models and
+on censoring. Each is marked **After chapter 12**. Come back to them then.
+
+</div>
+
 ## Four distributions people call “the distribution”
 
 The word is used for related but different objects:
@@ -181,6 +195,15 @@ together cannot reveal skew, tail weight, boundaries or several populations.
 
 <figcaption><span class="bl-figure-number">Figure D.4.</span> The top region is probability under a standard normal model. The lower-left tails are a p-value under a no-effect model. The lower-right line is a confidence interval on an effect scale—not an area containing 95% of individual observations. The example uses z = 2.20, two-sided p about 0.0278, and an estimate of 1.10 with 95% interval 0.12 to 2.08.</figcaption>
 </figure>
+
+<div class="plainly">
+
+**After chapter 12.** This section uses standard errors (chapter 10),
+confidence intervals (chapter 11), and p-values and significance levels
+(chapter 12). On a first read, take only the table under “Central regions and
+tails” and skip the rest.
+
+</div>
 
 These pictures are often drawn with the same bell shape and then described as
 if they were interchangeable. They are not. Before interpreting any shaded
@@ -350,6 +373,13 @@ groups before reporting an elaborate one-distribution fit.
 
 ## Zero-inflated and hurdle models
 
+<div class="plainly">
+
+**After chapter 12.** These are names you will meet in later work on count
+data, not methods taught in this book. Skip this section on a first read.
+
+</div>
+
 Both combine processes, but they ask different questions:
 
 - A **hurdle model** first models whether the value is zero, then models positive
@@ -363,6 +393,13 @@ the same picture.
 
 ## Truncation and censoring
 
+<div class="plainly">
+
+**After chapter 12.** Censoring matters for time-to-event data, which the
+[advanced routes](advanced/index.md) cover. Skip this section on a first read.
+
+</div>
+
 - **Truncation:** some values cannot enter the dataset at all, such as a registry
   containing only tumours above a detection threshold.
 - **Censoring:** the unit is observed but its exact value is known only to lie
@@ -373,6 +410,11 @@ changes the scientific outcome. Survival methods preserve that partial
 information.
 
 ## Useful BioLang views
+
+Everything down to the two `central_` lines is usable now. The lines from
+`observed_z` onwards
+reproduce a p-value and a confidence interval, and belong with the section
+on regions marked **After chapter 12**.
 
 ```bio,norun
 histogram(values, {bins: 20, title: "Observed distribution"})
@@ -415,5 +457,6 @@ println({
 7. What do histogram, ECDF and residual diagnostics contradict?
 8. Would another plausible model change the conclusion?
 
-Next use [spotting data problems](data-quality-visual-guide.md) before fitting
-any of these models.
+Next: [samples, and how much they wobble](ch10-sampling.md). Before fitting any
+of these models to your own data, use the guide to
+[spotting data problems](data-quality-visual-guide.md).

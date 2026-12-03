@@ -18,6 +18,15 @@ your data; that path decides who your answer can represent.
 
 </div>
 
+<div class="plainly">
+
+**First time through.** Read down to the heading *Probability and
+non-probability samples* and move on to chapter 2. Everything after it is
+reference, for when you meet a sampling word you have not been taught yet —
+quota sample, sampling weight, design effect.
+
+</div>
+
 ## Four groups that are easy to confuse
 
 Suppose the question concerns blood pressure among all adults in a city.
@@ -51,6 +60,10 @@ reconstruct the target population with design-aware analysis.
 In a **non-probability sample**, selection chances are unknown. Such data can be
 valuable for description, discovery, qualitative work and pilot studies, but a
 large convenience sample is not automatically a population sample.
+
+[Chapter 1](ch01-what-statistics-is-for.md#why-there-are-different-ways-to-sample)
+gave the five methods you will meet most often. This is the full list, to look
+things up in:
 
 | Family | Method | How selection happens | Best reason to use it | Main danger |
 |---|---|---|---|---|
@@ -190,5 +203,5 @@ Before using a test, write down:
 7. weights required
 8. population to which the conclusion will be limited
 
-Next use the [plot atlas](plot-atlas.md) to decide how the observations should
-first be drawn.
+Next: [kinds of data](ch02-kinds-of-data.md) — because what you are allowed to
+do with a number depends on what kind of number it is.
