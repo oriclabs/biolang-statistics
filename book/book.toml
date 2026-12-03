@@ -15,7 +15,7 @@ build-dir = "../site"
 default-theme = "light"
 preferred-dark-theme = "ayu"
 git-repository-url = "https://github.com/oriclabs/biolang-statistics"
-additional-css = ["theme/book.css"]
+additional-css = ["theme/book.css", "theme/biolang/book.css"]
 additional-js = ["theme/widgets.js"]
 mathjax-support = true
 
