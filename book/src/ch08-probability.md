@@ -104,10 +104,12 @@ safe enough.
 Independence is a precise and strong condition, and assuming it when it is
 false is the most common way probability calculations go wrong. It is why "the
 chance of two engines failing" is not the square of one engine failing if they
-share a fuel supply, and why treating repeated measurements on the same subject
-as independent observations overstates your evidence — see
-[chapter 12](ch12-tests-and-p-values.md), where exactly that turned p = 0.0028
-into p = 0.079.
+share a fuel supply, and why treating measurements on the same subject as
+independent gives the wrong answer in either direction. Counting repeated rows
+as extra subjects overstates your evidence; ignoring that two measurements
+belong to the same person can hide it — in
+[chapter 12](ch12-tests-and-p-values.md) that mistake turns p = 0.0028 into
+p = 0.079.
 
 </div>
 

@@ -114,5 +114,7 @@ heterogeneity, sensitivity analyses, prediction interval where meaningful,
 publication-bias limitations and the setting to which the pooled result is
 intended to apply.
 
+Then practise on real data in
+[Workshop 16, combining vaccine trials](../workshops/w16-real-meta-analysis.md).
 Continue with [effect sizes](effect-sizes-and-clinical-meaning.md) and
 [estimation and multiplicity](estimation-power-multiplicity.md).

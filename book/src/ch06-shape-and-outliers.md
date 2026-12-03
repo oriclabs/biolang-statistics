@@ -209,8 +209,8 @@ badly.
 One more case, which the geyser has been making all along: sometimes shape
 questions do not apply.
 
-Old Faithful's waiting times have two humps. Their skewness is near zero, which
-would ordinarily suggest a nice symmetric distribution. It is not one — it is
+Old Faithful's waiting times have two humps. Their skewness is only about −0.4, which
+would ordinarily suggest a nearly symmetric distribution. It is not one — it is
 two distributions added together, and *every* summary of shape is misleading
 about it in the same way every summary of centre was.
 

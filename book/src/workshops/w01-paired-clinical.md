@@ -33,6 +33,8 @@ on the [`sleep` dataset page](../data/sleep.md).
 ```bio
 import "statdata" as data
 
+# The file lists drug 1 for patients 1 to 10, then drug 2 for the same patients
+# in the same order, so position i in each half is the same person.
 let extra = col(data.load("sleep"), "extra")
 let drug1 = slice(extra, 0, 10)
 let drug2 = slice(extra, 10, 20)
@@ -65,13 +67,17 @@ zero difference, not clinical importance or safety.
 - Do ten historical patients represent the intended clinical population?
 - Are adverse effects acceptable relative to 1.58 additional hours?
 
-An unpaired t-test discards the ID connection and gives a much weaker result.
+An unpaired t-test discards the ID connection and gives a much weaker result
+(p = 0.079 instead of 0.003). In your own data, match the two measurements by
+patient ID before testing: a paired test on rows that are out of step is wrong,
+and nothing warns you.
 The design—not the appearance of the values—chooses the paired analysis.
 
 ## 7. Report
 
 > In ten paired patients, drug 2 produced an average 1.58 additional hours of
-> sleep relative to drug 1; the paired test gave p = 0.0028. The small historical
+> sleep relative to drug 1 (95% CI 0.70 to 2.46 hours); the paired test gave
+> p = 0.0028. The small historical
 > sample supports a within-patient difference but is insufficient by itself for
 > a modern treatment recommendation, safety assessment or broad generalisation.
 

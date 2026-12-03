@@ -19,8 +19,8 @@ println("median        " + str(median(ozone)))
 ```
 
 42 and 31.5. The mean is a third larger than the median, from the same 116
-numbers. In [lesson 1](t01-look.md) the two agreed closely; here they do not,
-and the gap is the whole lesson.
+numbers. In [lesson 1](t01-look.md) the two were five minutes apart on a scale of
+seventy; here the gap is a third, and the gap is the whole lesson.
 
 ## Now look at it
 
@@ -59,8 +59,8 @@ which you used, is one of the easiest ways to mislead honestly.
 
 The median throws away information — it uses only the order of the values,
 never how far apart they are. When the data is roughly symmetric the mean is
-more efficient: it makes better use of the same sample, and its uncertainty
-shrinks faster.
+the more precise of the two: from the same sample, the median moves about a
+quarter more from one study to the next.
 
 The rule is not "prefer one". It is **report both when they disagree, and say
 why they do.**
@@ -83,8 +83,8 @@ under multiplication.
 
 ## What you learned
 
-- Mean and median disagree exactly when the data is skewed, and the size of the
-  gap measures the skew.
+- A large gap between mean and median is a sign of skew or extreme values. A
+  small gap is reassuring but proves nothing: the picture decides.
 - Most values can be below average. This is normal, not a trick.
 - Mean for totals, median for typical cases. Say which you used.
 - For data that spans orders of magnitude, average the logarithms.

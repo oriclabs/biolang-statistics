@@ -44,9 +44,15 @@ println("BH-adjusted pairwise p " + str(map(p_adjust(raw, "bh"), |p| round(p, 5)
 ## 5. Decision
 
 There is an overall difference, and group membership accounts for about 26%
-of observed weight variation. After correcting the three pairwise searches,
-treatment 1 and treatment 2 differ; control versus treatment 2 does not cross
-the conventional 0.05 threshold.
+of observed weight variation. Treatment 2 plants were 0.49 heavier than control
+and 0.87 heavier than treatment 1; treatment 1 plants were 0.37 lighter than
+control. After correcting the three pairwise comparisons, only treatment 1 and
+treatment 2 differ; control versus treatment 2 does not cross the conventional
+0.05 threshold.
+
+For the grower: neither treatment is shown to beat the control, so on this
+evidence there is no reason to pay for either. Treatment 2 is the only candidate
+worth a larger trial.
 
 ## 6. Challenge the conclusion
 

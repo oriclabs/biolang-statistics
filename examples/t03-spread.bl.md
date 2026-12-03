@@ -22,8 +22,8 @@ println("sd     " + str(round(stdev(speed), 1)))
 println("iqr    " + str(iqr(speed)))
 ```
 
-Mean and median agree, which [lesson 2](t02-centre.md) tells you means the data
-is roughly symmetric. The **standard deviation** is 79: a typical measurement
+Mean and median agree, so [lesson 2](t02-centre.md)'s warning sign is absent
+— and the picture confirms these values are roughly symmetric. The **standard deviation** is 79: a typical measurement
 sits about 79 units from the average. The **IQR** is 85: the middle half of the
 measurements spans 85 units.
 

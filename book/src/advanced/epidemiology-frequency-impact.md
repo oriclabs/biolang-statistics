@@ -57,7 +57,16 @@ with exposure under those assumptions.
 
 **Population-attributable risk** also depends on how common exposure is. A
 large relative risk for a rare exposure can create less total burden than a
-small relative risk for a common exposure. Population impact requires causal,
+small relative risk for a common exposure.
+
+The share of all cases that would not have happened without the exposure, the
+population-attributable fraction, is p(RR − 1) ÷ [1 + p(RR − 1)], where p is the
+proportion of people exposed and RR the relative risk. With RR = 10 and 1%
+exposed it is 0.09 ÷ 1.09 = 8%. With RR = 1.5 and 40% exposed it is
+0.20 ÷ 1.20 = 17%. The weaker but commoner exposure accounts for twice as many
+cases.
+
+Population impact requires causal,
 transport and intervention assumptions; it is not read mechanically from an
 observational table.
 

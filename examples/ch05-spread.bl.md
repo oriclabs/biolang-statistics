@@ -27,11 +27,11 @@ measurements of a quantity that was not changing. The width of this
 distribution is not variation in the speed of light — it is the precision of
 the experiment.</figcaption>
 
-The measurements range across about 400 km/s. That width *is* the result: it is
+The measurements range across about 450 km/s. That width *is* the result: it is
 how well 1879 apparatus could pin the number down. A physicist reading this
 study cares about the spread at least as much as the centre.
 
-## The four you will meet
+## The five you will meet
 
 There are several spreads because “how wide?” also has several useful meanings.
 Match the spread to the centre and to the shape:
@@ -117,7 +117,8 @@ The standard deviation went from 79 to 789 — **ten times bigger, to the digit,
 from one wrong keystroke in a hundred values.**
 
 The IQR moved from 85 to 92.5 and the MAD from 45 to 50 — barely, and only
-because adding a value shifts which observations sit at the quartiles.
+because changing one value shifts which observations sit a quarter and three
+quarters of the way through the sorted data.
 
 Spread is even more fragile than centre. The mean uses distances; the variance
 uses *squared* distances, so a value ten times too large contributes a hundred
@@ -148,8 +149,8 @@ comparison means something: the ozone data is enormously more variable
 relative to its own size, which is what you would expect of weather compared
 with a careful physics experiment.
 
-The CV only makes sense for quantities on a ratio scale with a meaningful zero
-and no negative values. The CV of a temperature in Celsius is nonsense, because
+The CV only makes sense for quantities with a true zero and no negative values
+(weight, concentration, counts). The CV of a temperature in Celsius is nonsense, because
 moving to Fahrenheit changes it.
 
 ## Percentiles

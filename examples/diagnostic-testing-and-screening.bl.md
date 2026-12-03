@@ -105,9 +105,9 @@ A screening programme also needs:
 Longer survival measured from diagnosis can arise from earlier detection even
 when time of death is unchanged (**lead-time bias**). Screening can also find
 slow disease preferentially (**length bias**) and label disease that would
-never cause harm (**overdiagnosis**). Therefore use outcomes such as
-disease-specific or all-cause harm, not merely earlier diagnosis or five-year
-survival after diagnosis.
+never cause harm (**overdiagnosis**). Therefore judge a programme by
+disease-specific and all-cause mortality, and by the harms along the pathway,
+not by earlier diagnosis or five-year survival after diagnosis.
 
 ## Report the decision, not only accuracy
 
@@ -116,5 +116,7 @@ sensitivity, specificity, predictive values, likelihood ratios, uncertainty,
 reference standard, missing verification and downstream action. If evaluating
 a programme, report benefits and harms through the whole pathway.
 
-Work through [the screening workshop](../workshops/w09-screening.md), then see
+Work through [the screening workshop](../workshops/w09-screening.md) and, for
+choosing a threshold on real data,
+[Workshop 14](../workshops/w14-real-diagnostic.md), then see
 [epidemiological frequency and impact](epidemiology-frequency-impact.md).

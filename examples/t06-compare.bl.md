@@ -108,7 +108,8 @@ with a correction.
 
 **Not true.** p = 0.0028 means the drug effect is large.
 
-It means the effect is clearly not zero. How large it is, is the 1.58 hours —
+It means a gap this size would be very rare if the two drugs were the same.
+How large the effect is, is the 1.58 hours —
 and that number, with an interval around it, is what a doctor needs. A tiny
 effect measured in ten thousand patients gets a spectacular p-value and may be
 worth nothing.

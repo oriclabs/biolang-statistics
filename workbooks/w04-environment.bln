@@ -57,7 +57,10 @@ scientific target. State the 37 missing values before either summary.
 - Does serial dependence make an independent-days interval too narrow?
 - Would a log scale clarify multiplicative variation without hiding units?
 
-No missingness label—MCAR, MAR or MNAR—is proved by a test. It is an assumption
+Statisticians name three possibilities: missing for reasons unrelated to
+anything (MCAR), missing for reasons we recorded, such as the month (MAR), or
+missing because of the unseen value itself, such as a monitor failing on
+high-ozone days (MNAR). No test proves which one holds. It is an assumption
 about why the measurement is absent.
 
 ## 7. Report

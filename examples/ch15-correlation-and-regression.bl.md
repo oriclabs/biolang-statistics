@@ -12,7 +12,7 @@ things that would have told you not to trust them.
 - **It cannot do:** Establish causation, agreement between instruments or performance on new data.
 
 Two measurements on the same subject. Does one tell you anything about the
-other? This is the last chapter, and it closes the loop with the first thing
+other? This is the last chapter of new methods, and it closes the loop with the first thing
 the book asked you to do: look at the data.
 
 ## Two clouds and a line
@@ -228,7 +228,8 @@ performance on observations not used to fit or choose the model.
 
 ---
 
-That is the end of the course. If one habit survives it, make it this one:
+That is the end of the methods; [chapter 16](ch16-first-analysis.md) puts them
+together in one analysis. If one habit survives the course, make it this one:
 **compute the summary, then look at the data, and find out whether the summary
 was entitled to exist.** Every misconception in
 [the reference list](appendix-misconceptions.md) is a version of skipping the

@@ -62,6 +62,11 @@ println("trt1 vs trt2 p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value,
 Treatment 2 beats the control at p = 0.047, and beats treatment 1 at p = 0.0075.
 Hold on to that 0.047; we come back to it.
 
+These calls use `ttest`'s default, which assumes the groups have equal spread.
+The three groups here are the same size and similarly spread, so the Welch
+version recommended below gives almost the same p-values. The next sections
+explain the choice.
+
 The t-test asks whether two means differ by more than their noise. It assumes
 the observations are independent, and that the sampling distribution of the
 difference is roughly normal — which, by [chapter 10](ch10-sampling.md), is

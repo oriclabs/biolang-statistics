@@ -74,12 +74,20 @@ bias L1-L2 -0.3736
 95% limits -1.2868 to 0.5397
 ```
 
+These are **limits of agreement**: the average difference plus and minus 1.96
+standard deviations of the differences. About 95% of the time, the two
+laboratories measuring the same specimen should differ by an amount inside this
+range — here from 1.29 g/kg lower to 0.54 g/kg higher.
+
 ## 5. Decision
 
 Correlation is 0.996 because high-concentration specimens are high in both
 laboratories. Yet L1 reads lower on average, and individual differences span a
 wide range. Interchangeability depends on a prespecified acceptable difference
-in g/kg; the correlation cannot answer it.
+in g/kg; the correlation cannot answer it. Had the laboratories agreed
+beforehand that differences up to 0.5 g/kg do not matter, these limits fail
+that test and the results are not interchangeable; with a tolerance of 1.5 g/kg
+they would pass.
 
 The difference spread also grows with concentration. A log-ratio analysis or a
 model allowing proportional error may be more meaningful than constant limits

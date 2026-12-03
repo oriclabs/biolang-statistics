@@ -216,8 +216,8 @@ specified in advance, the result is a hypothesis, not a finding.
 
 It need not, and can reverse. Simpson's paradox is not a curiosity; the
 Berkeley admissions data in [Chapter 14](ch14-counts-and-tables.md) is a real
-case where every department admitted women at a higher rate than men while the
-university total showed the opposite.
+case where four of the six departments admitted women at a higher rate than
+men, while the university total favoured men.
 
 </div>
 

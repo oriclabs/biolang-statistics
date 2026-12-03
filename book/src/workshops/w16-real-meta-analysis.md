@@ -73,6 +73,18 @@ trials 13, Q 152.233, tau-squared 0.3088
 random-effects RR 0.49 (95% CI 0.345 to 0.695)
 ```
 
+How large is Q = 152? If the thirteen trials shared one true effect, Q would be
+close to its degrees of freedom, 12. The excess as a share of Q, called
+I-squared, is (152 − 12) ÷ 152 = 92%: about nine tenths of the spread between
+trials is real disagreement, not sampling wobble. Tau-squared is the variance of
+the trials' true effects on the log scale.
+
+That disagreement widens what a new setting can expect. A 95% prediction
+interval for the true risk ratio in one new trial runs from about 0.14 to 1.77
+(exp of −0.713 ± 2.20 × √(0.3088 + 0.179²), using the numbers above). The
+average effect is protective, but a single new setting could see anything from
+strong protection to none.
+
 ## 5. Decision
 
 The pooled estimate suggests lower tuberculosis risk with vaccination, but the

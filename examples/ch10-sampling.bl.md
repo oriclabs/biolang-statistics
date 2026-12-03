@@ -154,7 +154,8 @@ lopsided.
 Two things break it outright:
 
 - **Dependent observations.** The theorem assumes independent draws. Measure
-  the same 5 patients 6 times each and you have 6 real observations, not 30;
+  the same 5 patients 6 times each and you have something much closer to 5
+  independent observations than to 30;
   the effective sample size is what counts.
 - **Very heavy tails.** Distributions where extreme values dominate the average
   can converge extraordinarily slowly, or not at all.

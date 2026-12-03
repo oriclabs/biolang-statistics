@@ -8,6 +8,8 @@
 
 import "statdata" as data
 
+# The file lists drug 1 for patients 1 to 10, then drug 2 for the same patients
+# in the same order, so position i in each half is the same person.
 let extra = col(data.load("sleep"), "extra")
 let drug1 = slice(extra, 0, 10)
 let drug2 = slice(extra, 10, 20)

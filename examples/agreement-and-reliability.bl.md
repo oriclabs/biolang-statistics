@@ -112,5 +112,7 @@ Report the units, subjects and raters, replicate count, measurement range,
 missing results, mean bias, limits of agreement with uncertainty, ICC/kappa
 definition and the practical acceptance boundary.
 
+Then practise on real data in
+[Workshop 15, agreement between laboratories](../workshops/w15-real-agreement.md).
 Continue with [the measurement workshop](../workshops/w06-measurement.md) and
 [missingness and measurement quality](missingness-and-measurement.md).

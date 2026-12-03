@@ -213,10 +213,17 @@ answers span 88 units. If experiments 1 and 4 had been published by two
 different laboratories, they would have looked like a serious disagreement about
 the speed of light.
 
-They are not a disagreement. They are what twenty measurements of anything look
-like. This is **sampling variation**, and it is the single most useful idea in
-the subject: *different samples from the same world give different answers, and
+Mostly, they are not a disagreement. They are what twenty measurements of
+anything look like: with single measurements this scattered, the average of
+twenty moves by twenty or thirty units from one run to the next, so gaps of 30
+or 40 between runs are routine. This is **sampling variation**, and it is the
+single most useful idea in the subject: *different samples from the same world give different answers, and
 the differences have a size you can calculate.*
+
+Experiment 1 sits further from the others than that routine movement alone
+explains. Conditions drifted between days — a small cousin of the bias described
+above. Telling a routine gap from a real one is exactly the calculation the
+later chapters build.
 
 Almost everything ahead — standard errors, confidence intervals, p-values — is
 machinery for one question: **is this difference bigger than the difference I

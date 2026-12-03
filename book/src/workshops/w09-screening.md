@@ -16,8 +16,10 @@ does a positive result mean?
 
 ## 2. Units and design
 
-The unit is one screened person. Sensitivity conditions on truly having the
-condition; specificity conditions on not having it. A patient asking “given my
+The unit is one screened person. **Sensitivity** is the share of people *with*
+the condition who test positive (here 90%). **Specificity** is the share of
+people *without* it who test negative (here 95%, because 5% are falsely
+positive). Both start from the truth and ask about the test. A patient asking “given my
 positive test, how likely is disease?” asks the reverse conditional probability.
 
 ## 3. Look first

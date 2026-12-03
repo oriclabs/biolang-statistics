@@ -78,7 +78,13 @@ out.
 **Relative risk** (3.45): women were 3.45 times as likely to survive. Intuitive,
 and the usual choice when you can measure risk directly.
 
-**Odds ratio** (10.15): the odds of survival were 10 times higher for women.
+**Odds** divide survivors by non-survivors, not by everyone. Women: 344
+survived and 126 did not, so their odds were 344 ÷ 126 = 2.73. Men: 367 ÷ 1364
+= 0.27. A risk of 0.73 and odds of 2.73 describe the same women; they are two
+ways of writing one fact.
+
+**Odds ratio** (10.15): the odds of survival were 10 times higher for women
+(2.73 ÷ 0.27).
 The largest number of the three, and the one most likely to be misread.
 
 **Not true.** An odds ratio of 10 means women were ten times as likely to
@@ -232,7 +238,7 @@ Nothing is wrong with either calculation. Both are the same data, correctly
 summarised.
 
 The resolution is in the figure's small print. Departments A and B admitted
-around 60% of applicants — and 933 of A's applicants were men, against 108
+around 60% of applicants — and 825 of A's 933 applicants were men, against 108
 women. Departments C, E and F admitted between 6% and 37% — and those are where
 women applied in numbers. Women applied disproportionately to the competitive
 departments, so the *university average* for women is an average over harder

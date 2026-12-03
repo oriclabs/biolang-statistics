@@ -7,7 +7,7 @@ thing you notice. No formulas you have to take on faith.
 
 </div>
 
-The [book](../ch01-what-statistics-is-for.md) is the long path — fifteen
+The [book](../ch01-what-statistics-is-for.md) is the long path — sixteen
 chapters, thorough, with the reasoning worked out. This is the other one: the
 smallest set of ideas that stops you being fooled by a number, learned by
 running things.

@@ -73,7 +73,8 @@ could only introduce:
 
 ## How to use a workshop
 
-Pause at each **Your decision** box before reading on. Write one sentence. A
+Pause before each section headed **Decision** and write one sentence of your
+own first. A
 statistical workflow is learned by making choices and then seeing what those
 choices imply, not by copying the final test call.
 

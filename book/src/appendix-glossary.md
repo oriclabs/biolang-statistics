@@ -23,10 +23,6 @@ condition is mostly wrong when it fires. See [chapter 8](ch08-probability.md).
 new fact about the world; bookkeeping that lets you turn the conditional you can
 measure into the one you want.
 
-**Being written alongside the chapters.** Terms are added here as the chapter
-that introduces them is written, so that every entry is one the book actually
-uses and defines. The entries below cover the chapters that are finished.
-
 </div>
 
 **Bimodal** — having two humps. A bimodal distribution usually means two
@@ -216,11 +212,7 @@ direct practical meaning, and the one most often left out.
 cannot move far. The median and IQR are robust; the mean and standard deviation
 are not.
 
-**Sample** — the part of it you actually measured.
-
-**Simple random sample** — a sample selected so that each eligible unit has a
-known, usually equal, chance of selection. It requires a usable list of the
-target population.
+**Sample** — the part of the population you actually measured.
 
 **Stratified sample** — separate sampling within declared subgroups, often used
 to ensure that a small but important subgroup is represented. Analysis may need
@@ -238,8 +230,8 @@ See [chapter 10](ch10-sampling.md).
 observation, instead of deciding whether to delete it. Impossible to do
 dishonestly, which is the point.
 
-**Simpson's paradox** — an association present in every subgroup reversing when
-the subgroups are pooled. Real, and not rare: Berkeley's 1973 admissions favour
+**Simpson's paradox** — an association seen within subgroups weakening or
+reversing when the subgroups are pooled. Real, and not rare: Berkeley's 1973 admissions favour
 men overall and women in four of six departments.
 
 **Skewness** — a single number for asymmetry; positive means a tail to the
@@ -298,8 +290,12 @@ selected. A random sample from an incomplete frame remains incomplete. See the
 [visual sampling guide](sampling-visual-guide.md).
 
 **Simple random sample (SRS)** — a fixed-size probability sample in which every
-possible sample of that size has the same chance of selection. Equal individual
-selection probabilities alone do not describe every complex design.
+possible sample of that size has the same chance of selection. It requires a
+usable list of the target population. Equal individual selection probabilities
+alone do not describe every complex design.
+
+**Probability sample** — any sample in which every unit has a known, non-zero
+chance of selection. A simple random sample is one kind.
 
 **Systematic sample** — a probability sample using a random start followed by
 every kth unit in an ordered frame. Efficient, but vulnerable when ordering has

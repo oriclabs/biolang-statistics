@@ -195,6 +195,10 @@ println("upper    " + str(round(boot.upper, 4)))
 println("std err  " + str(round(boot.standard_error, 4)))
 ```
 
+This interval is narrower than the 63.9 to 74.4 above for one reason only: it
+uses all 272 eruptions rather than a sample of 30. More data, narrower interval;
+the bootstrap itself did not buy the precision.
+
 The bootstrap requires no formula for the standard error of a mean, and would
 have worked identically had we asked for a median.
 

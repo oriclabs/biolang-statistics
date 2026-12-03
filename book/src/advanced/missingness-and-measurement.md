@@ -9,7 +9,20 @@ absent, coarsened or measured imperfectly?
 
 ## Missingness is part of the data-generating process
 
-The MCAR/MAR/MNAR labels describe conditional relationships, not the amount
+Three labels describe *why* values are missing:
+
+- **MCAR**, missing completely at random: the gap is unrelated to anything. A
+  tube was dropped.
+- **MAR**, missing at random: the gap depends only on things you recorded.
+  Older patients skip more visits, and age is in the data.
+- **MNAR**, missing not at random: the gap depends on the unseen value itself.
+  Patients skip the visit *because* their pain is bad that day.
+
+The names are unhelpful (MAR is not what "at random" suggests), so hold on to
+the examples. [Spotting data problems](../data-quality-visual-guide.md) shows
+what each looks like.
+
+The labels describe conditional relationships, not the amount
 missing. Ten percent MNAR missingness can be more damaging than fifty percent
 MCAR missingness.
 

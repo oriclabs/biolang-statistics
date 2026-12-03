@@ -62,13 +62,15 @@ risk in its tail is highly uncertain.</figcaption>
 </figure>
 
 Show censoring marks, confidence bands and numbers at risk below the curve.
-Median survival is the first time the curve reaches 0.5; it may be undefined if
-fewer than half experience the event.
+Median survival is the first time the curve falls to 0.5 or below; it is
+undefined if the curve never falls that far.
 
 ## Comparing curves
 
-The log-rank test compares observed with expected event counts across event
-times, giving roughly equal weight to each event under proportional hazards.
+The log-rank test compares observed with expected event counts at every event
+time, weighting all event times equally. It is most sensitive when one group's
+hazard is a constant multiple of the other's (proportional hazards) and can miss
+a difference when the curves cross.
 It tests equality of curves; it does not estimate a clinically interpretable
 size by itself.
 
@@ -123,5 +125,7 @@ participant flow, events, censoring reasons, numbers at risk, survival estimates
 with intervals, effect measure, model checks, missingness and whether the time
 origin and estimand match the clinical question.
 
+Then practise on real data in
+[Workshop 13, survival with real patient follow-up](../workshops/w13-real-survival.md).
 Continue with [dependent data](dependent-survival-time.md) or the [survey and
 survival workshop](../workshops/w10-survey-survival.md).

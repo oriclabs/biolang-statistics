@@ -90,7 +90,8 @@ distribution too.
 <div class="plainly">
 
 Comparing the mean and the median is a free skewness check. If they are close,
-the distribution is roughly symmetric. If the mean is well above the median,
+nothing is flagged — which is not the same as symmetric: Old Faithful's two
+humps pass this check. If the mean is well above the median,
 there is a right tail — and you should go and look at it.
 
 </div>
@@ -205,7 +206,7 @@ arithmetic mean quietly gives a wrong answer that nothing will flag.
 
 ## The mode, and when there isn't a centre at all
 
-The **mode** is the most frequent value. For categorical data it is the only
+The **mode** is the most frequent value. For unordered categories it is the only
 one of the three that means anything: there is no arithmetic mean of *red,
 blue, red, green*.
 

@@ -62,7 +62,8 @@ A p-value is: **if there were really no effect, how often would I see a
 difference at least this big?**
 
 That is all it is. It is a statement about what the data would do if the null
-hypothesis were true — not about whether the null hypothesis *is* true.
+hypothesis (the assumption that there is no effect) were true — not about
+whether the null hypothesis *is* true.
 
 Read that definition against what you just ran. Nothing was going on, and 59
 splits produced a difference big enough to be surprising. The p-value did not
@@ -99,7 +100,8 @@ or trying several analyses and reporting the one that worked, needs a correction
 for it.
 
 The other half of the answer is to stop treating 0.05 as a verdict. Report the
-effect size and the confidence interval alongside it: **how big** is a different
+effect size (how big the difference is, in real units) and the confidence
+interval alongside it: **how big** is a different
 question from **could it be nothing**, and it is usually the one you care about.
 
 ## What you learned

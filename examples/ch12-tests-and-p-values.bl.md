@@ -209,10 +209,12 @@ evenly.
 
 Which means:
 
-- α = 0.05 does not detect a real effect 95% of the time. It is a decision to
+- The significance threshold (called α, here 0.05) does not detect a real
+  effect 95% of the time. It is a decision to
   accept being wrong 5% of the time *when there is nothing there*.
 - A significant result from a single test is not proof of anything. It is an
-  outcome that happens 1 time in 20 by construction.
+  outcome that happens 1 time in 20 by construction when there is nothing to
+  find.
 - Every threshold is a choice about which error you would rather make.
 
 ## The two ways to be wrong
@@ -275,7 +277,10 @@ println("studies with at least one 'significant' result " + str(len(filter(studi
 **Two thirds of studies found something, and there was nothing to find.**
 
 This is not fraud, and no individual test misbehaved. Each was correct at its 5%
-rate. It is arithmetic: 1 − 0.95²⁰ ≈ 64%. Ask enough questions and one will
+rate. It is arithmetic. The chance that one test stays quiet is 0.95; that all
+twenty stay quiet, 0.95²⁰ ≈ 36%; so the chance that at least one fires is
+1 − 0.36 = 64%. (The simulation's two thirds is the same figure, within the
+noise of a thousand simulated studies.) Ask enough questions and one will
 answer.
 
 Twenty comparisons is not unusual. It is one outcome across four subgroups at
@@ -302,6 +307,11 @@ correctly.
 controls the chance of *any* false positive. **Benjamini-Hochberg** controls the
 *proportion* of your discoveries that are false — less strict, and usually the
 right choice when you are screening many candidates and expect some to be real.
+
+The two printed the same number above because, for the single smallest
+p-value, both multiply by the number of tests. They part company further down
+the list: Benjamini-Hochberg multiplies the second smallest by 20 ÷ 2, the third
+by 20 ÷ 3, and so on, so it lets more of the list through.
 
 The rule that matters more than either: **the number of tests you must adjust
 for is the number you ran, not the number you reported.**

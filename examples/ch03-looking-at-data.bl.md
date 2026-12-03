@@ -58,9 +58,10 @@ let svg = histogram(waiting, {
 There are two clusters: short waits around 55 minutes and long waits around 80.
 Between them, at 65 minutes, is a trough where almost nothing happens.
 
-The mean is 70.9. The median is 76. **Neither corresponds to a common outcome.**
-The mean in particular lands in the quiet zone — it describes a waiting time
-that Old Faithful rarely produces.
+The mean is 70.9. The median is 76. **Neither describes the geyser.** The mean
+lands in the quiet zone — a waiting time that Old Faithful rarely produces. The
+median sits inside the upper hump, so it describes the long waits and says
+nothing about the third of eruptions in the lower one.
 
 **Not true.** The average tells you what to expect.
 

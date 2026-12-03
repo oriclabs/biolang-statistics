@@ -83,7 +83,13 @@ println("lag-1 autocorrelation " +
 println("Ljung-Box p " + str(round(ordered.ljung_box_p_value, 7)))
 ```
 
-This detects ordered structure. BioLang does not currently fit a supported
+This detects ordered structure. Read it carefully, though: these 100 values are
+five experiments laid end to end, so part of this autocorrelation is simply the
+experiments differing from one another — the same structure the random-intercept
+recipe above described as clusters. Before calling a series autocorrelated,
+check whether a grouping variable already explains it.
+
+BioLang does not currently fit a supported
 ARIMA, state-space or interrupted-time-series model.
 
 ## Propensity score: only the first step
