@@ -68,8 +68,8 @@ println("p-value     " + str(round(test.p_value, 3)))
 control     mean 5.032, SD 0.583, n 10
 treatment 1 mean 4.661, SD 0.794, n 10
 difference  -0.371 (treatment 1 minus control)
-95% CI      -1.025 to 0.283
-p-value     0.249
+95% CI      -1.03 to 0.288
+p-value     0.25
 ```
 
 The p-value is well above 0.05. The interval says more. It runs from a loss of
@@ -84,7 +84,7 @@ println("as a share of the control mean: " +
 ```
 
 ```text
-as a share of the control mean: -20.4% to 5.6%
+as a share of the control mean: -20.5% to 5.7%
 ```
 
 The data are compatible with treatment 1 costing a fifth of the crop, with it
@@ -135,8 +135,8 @@ The answer barely moves, so the conclusion does not depend on that choice.
 ## 7. Report
 
 > Mean dried weight was 4.661 for ten treatment 1 plants and 5.032 for ten
-> control plants, a difference of −0.371 in the dataset’s units (95% CI −1.025
-> to 0.283; p = 0.249). The interval includes zero, a loss of about 20% of the
+> control plants, a difference of −0.371 in the dataset’s units (95% CI −1.03
+> to 0.288; p = 0.25). The interval includes zero, a loss of about 20% of the
 > control mean and a gain of about 6%. The experiment is too small to show
 > whether treatment 1 changes plant weight, and does not show that it has no
 > effect.
@@ -145,7 +145,7 @@ Three phrases to avoid, and what to write instead:
 
 | Do not write | Write |
 |---|---|
-| “Treatment 1 had no effect” | “The difference was −0.371 (95% CI −1.025 to 0.283)” |
+| “Treatment 1 had no effect” | “The difference was −0.371 (95% CI −1.03 to 0.288)” |
 | “There was no difference between the groups” | “The groups differed by −0.371; the interval includes zero” |
 | “The treatment does not work (p = 0.25)” | “The data are compatible with a loss of 20% and with a gain of 6%” |
 

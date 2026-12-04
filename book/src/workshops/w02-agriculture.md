@@ -59,7 +59,7 @@ ctrl mean 5.032
 trt1 mean 4.661
 trt2 mean 5.526
 ANOVA p 0.01591, eta2 0.2641
-BH-adjusted pairwise p [0.24902, 0.07028, 0.02256]
+BH-adjusted pairwise p [0.25038, 0.07185, 0.0279]
 ```
 
 ## 5. Decision

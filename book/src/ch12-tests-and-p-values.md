@@ -120,8 +120,8 @@ println("p  " + str(round(wrong.p_value, 5)))
 
 ```text
 t  -1.8608
-df 18.0
-p  0.07919
+df 17.776473516178495
+p  0.07939
 ```
 
 p = 0.079. Above the conventional 0.05. In a great many papers this becomes
@@ -232,7 +232,7 @@ println("p below 0.50 " + str(len(filter(p_values, |p| p < 0.50))))
 tests run    2000
 p below 0.05 107
 p below 0.01 24
-p below 0.50 975
+p below 0.50 974
 ```
 
 107 out of 2000 — 5.4% — of these tests found a "significant" difference between
@@ -304,7 +304,7 @@ for n in [10, 40] {
 ```
 
 ```text
-10 per group: p below 0.05 in 241 of 1000
+10 per group: p below 0.05 in 240 of 1000
 40 per group: p below 0.05 in 746 of 1000
 ```
 
@@ -356,7 +356,7 @@ println("studies with at least one 'significant' result " + str(len(filter(studi
 
 ```text
 studies of 20 comparisons, nothing real 1000
-studies with at least one 'significant' result 676
+studies with at least one 'significant' result 675
 ```
 
 **Two thirds of studies found something, and there was nothing to find.**
@@ -382,16 +382,16 @@ println("smallest after bonf  " + str(round(min(p_adjust(one, "bonferroni")), 4)
 ```
 
 ```text
-smallest raw p       0.00296
-smallest after bh    0.0591
-smallest after bonf  0.0591
+smallest raw p       0.00327
+smallest after bh    0.0654
+smallest after bonf  0.0654
 ```
 
 The best result is p = 0.003. Written up alone, that is a confident finding —
 well past 0.05, past 0.01. It is noise. Twenty coins were flipped and this is
 the one that came up heads.
 
-Adjusting for the twenty tests moves it to 0.059, and the finding evaporates,
+Adjusting for the twenty tests moves it to 0.065, and the finding evaporates,
 correctly.
 
 **Bonferroni** multiplies each p-value by the number of tests: simple, strict,

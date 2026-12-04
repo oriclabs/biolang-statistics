@@ -42,7 +42,7 @@ println("as 20 patients: p = " + str(round(wrong.p_value, 5)))
 ```
 
 ```text
-as 20 patients: p = 0.07919
+as 20 patients: p = 0.07939
 ```
 
 p = 0.079, above the conventional 0.05. In a great many papers this becomes "no

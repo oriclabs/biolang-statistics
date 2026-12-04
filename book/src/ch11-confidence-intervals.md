@@ -254,10 +254,10 @@ println("difference p " + str(round(ttest(pick("trt1"), pick("trt2")).p_value, 5
 ```
 
 ```text
-difference p 0.00752
+difference p 0.0093
 ```
 
-p = 0.0075. Strongly significant, from data whose intervals overlap.
+p = 0.0093. Strongly significant, from data whose intervals overlap.
 
 <div class="not-true">
 
@@ -286,7 +286,7 @@ println("95% CI          " + str(round(gap.confidence_lower, 3)) + " to " + str(
 
 ```text
 trt2 minus trt1 0.865
-95% CI          0.261 to 1.469
+95% CI          0.249 to 1.481
 ```
 
 Plants under treatment 2 weighed 0.865 more on average, in the units the

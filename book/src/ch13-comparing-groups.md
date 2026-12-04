@@ -86,23 +86,23 @@ compare("trt1", "trt2")
 ```
 
 ```text
-trt1 minus ctrl  -0.371   95% CI -1.025 to 0.283   p 0.24902
-trt2 minus ctrl  0.494   95% CI 0.008 to 0.98   p 0.04685
-trt2 minus trt1  0.865   95% CI 0.261 to 1.469   p 0.00752
+trt1 minus ctrl  -0.371   95% CI -1.03 to 0.288   p 0.25038
+trt2 minus ctrl  0.494   95% CI 0.005 to 0.983   p 0.0479
+trt2 minus trt1  0.865   95% CI 0.249 to 1.481   p 0.0093
 ```
 
 Read each line from the left: the difference in mean weight, the 95% interval
 for that difference, and only then the p-value.
 
 Treatment 2 plants weighed 0.494 more than the controls, and the interval for
-that difference runs from 0.008 to 0.98. It only just clears zero, which is
-p = 0.047 seen on the weight scale. Against treatment 1 the gap is 0.865, with
+that difference runs from 0.005 to 0.98. It only just clears zero, which is
+p = 0.048 seen on the weight scale. Against treatment 1 the gap is 0.865, with
 an interval from 0.26 to 1.47. Treatment 1 against the control is −0.371 with
 an interval from −1.03 to 0.28, which includes zero: these data cannot say
 which of those two groups is heavier.
 
-Treatment 2 beats the control at p = 0.047, and beats treatment 1 at p = 0.0075.
-Hold on to that 0.047; we come back to it.
+Treatment 2 beats the control at p = 0.048, and beats treatment 1 at p = 0.0093.
+Hold on to that 0.048; we come back to it.
 
 These calls use `ttest`'s default, which assumes the groups have equal spread.
 The three groups here are the same size and similarly spread, so the Welch
@@ -144,9 +144,9 @@ counts: groups with bigger means have bigger variance.
 
 <div class="plainly">
 
-**BioLang's default is Student's; Welch is one option away.** `ttest(a, b)` is
-the equal-variance test, and `ttest(a, b, {variance: "welch"})` is Welch's.
-R defaults the other way, which is worth knowing when you port code.
+**BioLang's default is Welch's, as R's is.** `ttest(a, b)` does not assume
+the groups share a variance; `ttest(a, b, {variance: "pooled"})` is Student's
+equal-variance test. Before version 1.7 the default was Student's.
 
 </div>
 
@@ -164,7 +164,7 @@ let august = by_month(8)
 
 println("n       " + str(len(june)) + " and " + str(len(august)))
 println("sd      " + str(round(stdev(june), 3)) + " and " + str(round(stdev(august), 3)))
-println("student p " + str(round(ttest(june, august).p_value, 6)))
+println("student p " + str(round(ttest(june, august, {variance: "pooled"}).p_value, 6)))
 println("welch   p " + str(round(ttest(june, august, {variance: "welch"}).p_value, 6)))
 ```
 
@@ -248,7 +248,7 @@ needs adjusting.
 
 ## Following up honestly
 
-Now return to that 0.047.
+Now return to that 0.048.
 
 ```bio
 let raw = [ttest(pick("ctrl"), pick("trt1")).p_value,
@@ -259,14 +259,14 @@ println("after bh " + str(map(p_adjust(raw, "bh"), |p| round(p, 5))))
 ```
 
 ```text
-raw      [0.24902, 0.04685, 0.00752]
-after bh [0.24902, 0.07028, 0.02256]
+raw      [0.25038, 0.0479, 0.0093]
+after bh [0.25038, 0.07185, 0.0279]
 ```
 
-Control versus treatment 2 was p = 0.047 — significant, just. Adjusted for the
-three comparisons it becomes p = 0.070, and it is not.
+Control versus treatment 2 was p = 0.048 — significant, just. Adjusted for the
+three comparisons it becomes p = 0.072, and it is not.
 
-Treatment 1 versus treatment 2 survives at p = 0.023.
+Treatment 1 versus treatment 2 survives at p = 0.028.
 
 That adjustment works for any pile of p-values. For the specific job of
 comparing every pair of groups after an ANOVA, the usual tool is **Tukey's
@@ -285,7 +285,7 @@ tukey    [0.39087, 0.198, 0.01201]
 The pairs are in the same order as above, and the verdict is the same: only
 treatment 1 versus treatment 2 survives.
 
-Nothing was done wrong to the 0.047; it simply was never a single test. It was
+Nothing was done wrong to the 0.048; it simply was never a single test. It was
 the second-best of three, and reporting it alone would have been reporting the
 result of a small search. This is [chapter 12's](ch12-tests-and-p-values.md)
 twenty comparisons at a realistic scale — three is enough to matter.
@@ -367,7 +367,7 @@ permutations        10000
 p                   0.046
 ```
 
-p = 0.046, against the t-test's 0.047. They agree here because the design makes
+p = 0.046, against the t-test's 0.048. They agree here because the design makes
 label shuffling reasonable and the mean difference behaves well. A permutation
 test still has an assumption: under its null, the labels must be exchangeable.
 Raw label shuffling can be wrong for strongly unequal spreads or clustered
