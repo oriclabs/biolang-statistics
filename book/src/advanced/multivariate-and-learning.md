@@ -274,6 +274,34 @@ None of these is automatically better than logistic regression. Compare them
 on the same untouched cases, with all preprocessing and tuning inside the
 training folds.
 
+Here is that discipline with linear discriminant analysis on the iris
+measurements. `lda` fits the rule, `lda_predict` applies it to flowers it has
+not seen, and `kfold` deals the 150 flowers into five folds, each held out
+once:
+
+```bio
+let flowers = rows(cm)
+let fitted_to_all = lda(flowers, species)
+println("accuracy on the flowers it was fitted to " + str(round(fitted_to_all.accuracy, 3)))
+
+let right = 0
+for fold in kfold(150, 5) {
+    let rule = lda(map(fold.train, |i| flowers[i]), map(fold.train, |i| species[i]))
+    let guess = lda_predict(rule, map(fold.test, |i| flowers[i])).predicted
+    right = right + len(filter(range(0, len(guess)), |j| guess[j] == species[fold.test[j]]))
+}
+println("accuracy on held-out flowers             " + str(round(right / 150.0, 3)))
+```
+
+```text
+accuracy on the flowers it was fitted to 0.98
+accuracy on held-out flowers             0.98
+```
+
+The two agree here because the species are well separated and the rule is
+simple. The held-out figure is the one to report; the gap between the two
+grows with the flexibility of the method and shrinks with the amount of data.
+
 ## Explaining a prediction
 
 "Variable importance" has several definitions that can disagree. Plots that

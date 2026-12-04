@@ -236,6 +236,31 @@ Counting how many fall inside a band cannot detect which side they fell out of.
 
 </div>
 
+A sharper comparison fits each candidate to the data and asks which describes
+it best. `fit_distribution` finds the parameter values that make the observed
+data most probable, and reports the AIC, where lower is better
+([model comparison](advanced/model-diagnostics-and-comparison.md) explains the
+score):
+
+```bio
+for name in ["normal", "lognormal", "gamma", "weibull"] {
+    let fit = fit_distribution(ozone, name)
+    println(name + "  AIC " + str(round(fit.aic, 1)))
+}
+```
+
+```text
+normal  AIC 1143.3
+lognormal  AIC 1091.8
+gamma  AIC 1087.1
+weibull  AIC 1089.2
+```
+
+The normal curve is last by a wide margin, which agrees with the Q-Q plot.
+The others are close to one another, and that is typical: data seldom single
+out one skewed distribution, and the choice among them should rest on how the
+values arise, as the start of this chapter argued.
+
 ## Three you will meet later
 
 **t**, **chi-square** and **F** are not models of data. They are the yardsticks

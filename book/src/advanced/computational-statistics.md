@@ -77,6 +77,33 @@ posterior probability along the grid until 2.5% and then 97.5% has been passed.
 That is not the repeated-sampling meaning of a 95% confidence interval
 described in [chapter 11](../ch11-confidence-intervals.md).
 
+For a proportion the grid is not needed. Both priors above belong to the
+**beta** family (the flat prior is Beta(1, 1); the sceptical one is Beta(2, 8)),
+and a beta prior with yes/no data gives a beta posterior: add the successes
+to the first number and the failures to the second. `bayes_proportion` in the
+`statistics` package does this exactly, and can also say how probable it is
+that the rate exceeds a value that matters:
+
+```bio
+import "statistics" as stat
+
+let exact = stat.bayes_proportion(7, 20, {prior_a: 2.0, prior_b: 8.0, threshold: 0.5})
+println("posterior " + "Beta(" + str(exact.posterior_a) + ", " + str(exact.posterior_b) + ")")
+println("mean " + str(round(exact.mean, 3)) + ", 95% credible interval " +
+        str(round(exact.lower, 3)) + " to " + str(round(exact.upper, 3)))
+println("probability the rate is above 0.5: " + str(round(exact.probability_above, 3)))
+```
+
+```text
+posterior Beta(9.0, 21.0)
+mean 0.3, 95% credible interval 0.153 to 0.472
+probability the rate is above 0.5: 0.012
+```
+
+The mean and interval match the grid. `bayes_rate` does the same for a count
+of events over an exposure, and `bayes_compare_proportions` gives the
+probability that one proportion is larger than another.
+
 The prior should be visible and defensible. Comparing reasonable priors, as
 above, is a sensitivity analysis. With little data the prior can matter
 greatly; with much informative data, reasonable priors usually lead to similar

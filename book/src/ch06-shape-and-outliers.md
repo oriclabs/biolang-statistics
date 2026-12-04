@@ -66,6 +66,25 @@ absolute value is near-symmetric, 0.5 to 1 is moderate, above 1 is strong.
 Ozone at 1.24 is strongly right-skewed, which is what
 [Figure 4.1](ch04-centre.md) showed.
 
+`skewness` returns the same coefficient on its own, and `kurtosis` its
+companion: how much of the spread comes from rare, far-out values, measured
+against a normal distribution, which scores 0.
+
+```bio
+println("skewness " + str(round(skewness(ozone), 4)))
+println("kurtosis " + str(round(kurtosis(ozone), 4)))
+```
+
+```text
+skewness 1.2418
+kurtosis 1.2903
+```
+
+A positive kurtosis means heavier tails than a normal curve of the same SD:
+more values near the centre and more far away, fewer in between. Like
+skewness it is one number standing in for a picture, and a few extreme
+values move it a long way.
+
 Do not take the thresholds too seriously. Skewness is a single number
 summarising shape, and this book's whole argument is that a single number
 summarising shape is not to be trusted on its own. It is a flag, not a verdict.

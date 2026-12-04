@@ -175,6 +175,11 @@ agreement.
 exponentiated coefficients are hazard ratios, conditional on a proportional-
 hazards relationship unless extended.
 
+**Conjugate prior** — a prior that combines with the data to give a posterior
+of the same family, so the answer can be written down without simulation: a
+beta prior for a proportion, a gamma prior for a rate. In BioLang,
+`bayes_proportion` and `bayes_rate` in the `statistics` package.
+
 **Credible interval** — the Bayesian counterpart of a confidence interval: a
 range that, given the model and the prior, contains the unknown quantity with a
 stated probability such as 95%. Unlike a confidence interval it is a direct
@@ -356,6 +361,10 @@ people in each risk set until their final observed follow-up.
 frequencies. It depends on category prevalence, so the full agreement table
 must remain visible.
 
+**Kurtosis** — how much of a distribution's spread comes from rare, far-out
+values. Reported as excess kurtosis, where a normal distribution scores 0 and
+heavier tails score above it. In BioLang, `kurtosis`.
+
 **Leverage** — how unusual an observation's predictor value is. High-leverage
 points can determine a slope on their own.
 
@@ -377,6 +386,11 @@ plus and minus 1.96 standard deviations of the differences. About 95% of
 differences between the methods are expected to fall inside, if the differences
 are roughly normal. Whether that range is acceptable is a practical judgement.
 See [agreement and reliability](advanced/agreement-and-reliability.md).
+
+**Linear discriminant analysis** — a classification rule that assigns a case
+to the group whose mean it is closest to, measuring distance with the spread
+shared by the groups. It gives a probability for each group. In BioLang,
+`lda` and `lda_predict`.
 
 **Link function** — the transformation connecting an outcome's expected value
 to an unrestricted linear predictor, such as logit for probability or log for
