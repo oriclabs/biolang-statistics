@@ -102,7 +102,30 @@ decision as directly as a prespecified model for the primary outcome.
 McNemar's test compares paired binary classifications by focusing on discordant
 pairs. Cochran's Q extends a related question to more than two paired binary
 conditions. Repeated categorical outcomes with covariates may require marginal
-or mixed logistic models.
+or mixed logistic models. `mcnemar_test` takes the 2 x 2 table of paired
+counts; [chapter 14](../ch14-counts-and-tables.md) works an example.
+
+For a measured outcome on the same subjects under three or more conditions,
+the **Friedman test** ranks the conditions within each subject and asks whether
+some condition tends to rank higher. Each row below is one subject:
+
+```bio
+let times = [[5.40, 5.50, 5.55], [5.85, 5.70, 5.75], [5.20, 5.60, 5.50], [5.55, 5.50, 5.40],
+             [5.90, 5.85, 5.70], [5.45, 5.55, 5.60], [5.40, 5.40, 5.35], [5.45, 5.50, 5.35]]
+let ranked = friedman_test(times)
+println("chi-square " + str(round(ranked.statistic, 3)) + " on " + str(ranked.df) + " df, p " + str(round(ranked.p_value, 3)))
+println("rank sums  " + str(ranked.rank_sums))
+```
+
+```text
+chi-square 0.839 on 2 df, p 0.657
+rank sums  [16.5, 17.5, 14.0]
+```
+
+With eight subjects the three rank sums would each be 16 if no condition
+tended to rank higher, and these are close to that: the test finds no evidence
+of a difference. A significant result would say only that some condition
+differs; paired comparisons with a multiplicity correction say which.
 
 Ordinary chi-square tests assume independent counts. Counting every visit as a
 new person makes the sample look larger than it is.

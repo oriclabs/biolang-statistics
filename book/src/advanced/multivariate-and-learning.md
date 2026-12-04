@@ -122,6 +122,38 @@ together; see [repeated and complex experimental designs](repeated-and-complex-d
 A two-dimensional map made by any of these is a compression. Report how much
 structure was retained and which preprocessing created the picture.
 
+## Distance that respects correlation
+
+Straight-line distance treats every variable as separate. When two variables
+rise and fall together, a point can be ordinary on each and still be unusual
+as a pair. **Mahalanobis distance** measures how far a point lies from the
+centre in units of the data's own spread and correlation. `mahalanobis` returns
+the squared distance for every row.
+
+```bio
+# The first 50 flowers are setosa: sepal length and width for each.
+let setosa = map(range(0, 50), |i| [cm[0][i], cm[1][i]])
+let d2 = mahalanobis(setosa)
+let far = filter(range(0, 50), |i| d2[i] > qchisq(0.975, 2))
+println("largest squared distance " + str(round(max(d2), 2)))
+println("flowers beyond the 97.5% chi-square limit: " + str(len(far)))
+```
+
+```text
+largest squared distance 10.19
+flowers beyond the 97.5% chi-square limit: 1
+```
+
+One flower in fifty lies beyond the limit, about what chance alone gives at
+the 97.5% level, so nothing here needs explaining. For normal data the squared
+distances follow a chi-square distribution with as
+many degrees of freedom as there are variables, which gives the limit used
+here. The same distance underlies **Hotelling's T²** (`hotelling_t2`), the
+two-group t-test for several measurements at once. **Classical
+multidimensional scaling** (`cmdscale`) goes the other way: given only a table
+of distances between items, it lays them out on a map that reproduces those
+distances as well as two or three dimensions allow.
+
 ## Overfitting: a rule that memorises
 
 A flexible rule can fit the data it was built from very well by fitting their
@@ -193,6 +225,35 @@ predictive value, as in
 Check calibration as well: whether events given a 20% probability happen about
 20% of the time. A threshold is a decision that uses costs and prevalence; it
 is not something a single score such as AUC can choose.
+
+`confusion_matrix` builds that table from the true and predicted labels, with
+the per-class measures beside it:
+
+```bio
+let truth = ["sick", "sick", "sick", "sick", "well", "well", "well", "well", "well", "well", "well", "well"]
+let called = ["sick", "sick", "well", "well", "well", "well", "well", "well", "well", "well", "well", "sick"]
+let result = confusion_matrix(truth, called)
+println(result.matrix)
+println("accuracy " + str(round(result.accuracy, 3)) + "   kappa " + str(round(result.kappa, 3)))
+println("recall for sick " + str(result.per_class[0].recall))
+```
+
+```text
+Table: 2 rows x 3 cols
+ actual | sick  | well 
+ <str>  | <int> | <int>
+ -------+-------+------
+ sick   | 2     | 2    
+ well   | 1     | 7    
+
+accuracy 0.75   kappa 0.4
+recall for sick 0.5
+```
+
+Three calls in four are right, yet half the sick are missed. Kappa, which
+discounts the agreement expected from the class sizes alone, is the more
+honest single number, and recall for the class that matters is more honest
+still.
 
 <div class="plainly">
 

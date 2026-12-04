@@ -63,7 +63,6 @@ import "statdata" as data
 let air = data.load("airquality")
 let ozone_all = col(air, "Ozone")
 let ozone = filter(ozone_all, |v| v != nil and v != "")
-fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
 
 println("days in table  " + str(nrow(air)))
 println("ozone present " + str(len(ozone)))

@@ -159,6 +159,17 @@ println("10% trimmed mean " + str(mean(trimmed)))
 10% trimmed mean 852.25
 ```
 
+`trimmed_mean` does the sorting and slicing for you; its second argument is
+the fraction removed from each end:
+
+```bio
+println("10% trimmed mean " + str(trimmed_mean(speed, 0.1)))
+```
+
+```text
+10% trimmed mean 852.25
+```
+
 Against the full mean of 852.4. On clean symmetric data trimming changes almost
 nothing — which is the point: it costs you very little when you did not need it,
 and protects you when you did.
@@ -185,6 +196,9 @@ harmonic   19.17358295022719
 ```
 
 Three legitimate averages of the same 116 numbers, ranging from 19 to 42.
+`geometric_mean(ozone)` and `harmonic_mean(ozone)` return the same two values
+on their own; both refuse data containing zero or a negative number, for which
+neither mean is defined.
 
 **Geometric mean** — multiply the values and take the *n*th root. Use it for
 things that compound or are ratios: growth rates, fold-changes, concentrations

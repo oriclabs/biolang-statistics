@@ -243,6 +243,31 @@ that tests hold a result against, to judge whether it is bigger than chance
 alone would produce. You do not need their formulas, and you will meet each
 where it is used, in chapters 11 to 14.
 
+Each has the same three functions as the normal: `d` for the height of the
+curve, `p` for the probability of falling at or below a value, and `q` for the
+value below which a given probability falls. So do the gamma, beta, log-normal
+and Weibull distributions (`pgamma`, `qbeta`, `plnorm`, `pweibull` and so on),
+with the same argument order as R.
+
+```bio
+println("chi-square, 3 df, above 7.81   " + str(round(1.0 - pchisq(7.81, 3), 4)))
+println("F(2, 27), 95th percentile      " + str(round(qf(0.95, 2, 27), 3)))
+println("t, 9 df, 97.5th percentile     " + str(round(qt(0.975, 9), 3)))
+println("gamma(shape 2, rate 0.5) <= 3  " + str(round(pgamma(3.0, 2, 0.5), 4)))
+println("beta(2, 5), median             " + str(round(qbeta(0.5, 2, 5), 4)))
+```
+
+```text
+chi-square, 3 df, above 7.81   0.0501
+F(2, 27), 95th percentile      3.354
+t, 9 df, 97.5th percentile     2.262
+gamma(shape 2, rate 0.5) <= 3  0.4422
+beta(2, 5), median             0.2644
+```
+
+The first three lines are the numbers printed in the back of older textbooks:
+7.81 is the chi-square value a 3-df test must exceed for p < 0.05.
+
 ## Choosing
 
 | The process that made your data | Distribution |

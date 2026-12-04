@@ -70,14 +70,13 @@ let air = data.load("airquality")
 let ozone = filter(col(air, "Ozone"), |v| v != nil and v != "")
 let speed = col(data.load("morley"), "Speed")
 
-fn iqr(x) { quantile(x, 0.75) - quantile(x, 0.25) }
-fn mad(x) {
-    let m = median(x)
-    median(map(x, |v| abs(v - m)))
-}
+# iqr(x) is quantile(x, 0.75) - quantile(x, 0.25).
+# mad(x, 1) is the median distance from the median. Called as mad(x) it
+# multiplies that by 1.4826, as R does, which makes it estimate the SD when
+# the data are normal; this chapter uses the raw value.
 
-println("ozone  sd " + str(stdev(ozone)) + "  iqr " + str(iqr(ozone)) + "  mad " + str(mad(ozone)))
-println("speed  sd " + str(stdev(speed)) + "  iqr " + str(iqr(speed)) + "  mad " + str(mad(speed)))
+println("ozone  sd " + str(stdev(ozone)) + "  iqr " + str(iqr(ozone)) + "  mad " + str(mad(ozone, 1)))
+println("speed  sd " + str(stdev(speed)) + "  iqr " + str(iqr(speed)) + "  mad " + str(mad(speed, 1)))
 ```
 
 ```text
@@ -161,7 +160,7 @@ left the median alone. Here is what it does to spread:
 
 ```bio
 let typo = concat(slice(speed, 0, 99), [8700.0])
-println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo)))
+println("sd  " + str(stdev(typo)) + "  iqr " + str(iqr(typo)) + "  mad " + str(mad(typo, 1)))
 ```
 
 ```text
@@ -196,11 +195,12 @@ Is ozone more variable than the speed of light measurements? SD says 33 versus
 79, so apparently not — but they are in different units on wildly different
 scales, and the comparison is meaningless.
 
-The **coefficient of variation** puts spread on the scale of the centre:
+The **coefficient of variation** puts spread on the scale of the centre: the
+SD divided by the mean, which is what `cv` returns.
 
 ```bio
-println("cv ozone " + str(stdev(ozone) / mean(ozone)))
-println("cv speed " + str(stdev(speed) / mean(speed)))
+println("cv ozone " + str(cv(ozone)))
+println("cv speed " + str(cv(speed)))
 ```
 
 ```text

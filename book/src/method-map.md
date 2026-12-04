@@ -135,8 +135,8 @@ For a short chooser limited to comparing groups, see
 | Problem | Common starting method | Alternative or extension | Why this method exists |
 |---|---|---|---|
 | Estimate one mean, population SD known | z interval/test | — | Known spread makes the standard normal reference appropriate; uncommon in practice (described, not used, in [chapter 12](ch12-tests-and-p-values.md)) |
-| Compare three or more repeated conditions | Repeated-measures ANOVA | Friedman test; mixed-effects model | Preserves dependence among measurements from the same subject |
-| Compare spread itself | Levene or Brown–Forsythe test | Robust scale modelling | A mean comparison cannot answer whether variability differs |
+| Compare three or more repeated conditions | Repeated-measures ANOVA | Friedman test (`friedman_test`); mixed-effects model | Preserves dependence among measurements from the same subject |
+| Compare spread itself | Levene or Brown–Forsythe test (`levene_test`) | Robust scale modelling | A mean comparison cannot answer whether variability differs |
 
 **Can more than one be possible?** Yes. Welch's t-test and a permutation test
 may agree closely when both are appropriate. Prefer Welch for a directly
@@ -180,7 +180,7 @@ follow-up analyses with multiplicity control.
 | One binary proportion | Exact binomial interval/test | One-proportion z approximation (the interval in [chapter 11](ch11-confidence-intervals.md)); Wilson interval | Exact is reliable for small samples or rare outcomes |
 | Counts across expected categories | Chi-square goodness-of-fit: `chi_square` | Exact multinomial method | Compares observed counts with a prespecified expected pattern |
 | Two independent categorical variables | Chi-square independence: `chi_square_contingency` | `fisher_exact` for a sparse 2 × 2 table | Compares observed cells with counts expected under independence |
-| Paired binary outcomes | McNemar's test (named in [chapter 14](ch14-counts-and-tables.md)) | Exact McNemar | Uses only subjects whose category changed |
+| Paired binary outcomes | McNemar's test (`mcnemar_test`, worked in [chapter 14](ch14-counts-and-tables.md)) | Exact McNemar | Uses only subjects whose category changed |
 
 **Names you will meet later**
 

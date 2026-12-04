@@ -392,7 +392,8 @@ expected events across event times. It is not an effect-size estimate.
 
 **MAD** — median absolute deviation: the median distance from the median. The
 median's counterpart to the standard deviation. (R's `mad()` multiplies this by
-1.4826 by default; this book uses the raw definition.)
+1.4826 by default, and so does BioLang's `mad(x)`; this book uses the raw
+definition, `mad(x, 1)`.)
 
 **MANOVA** — multivariate analysis of variance: a joint group comparison for
 several correlated numeric outcomes. A significant joint result still needs

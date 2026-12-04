@@ -114,6 +114,33 @@ the observations are independent, and that the sampling distribution of the
 difference is roughly normal — which, by [chapter 10](ch10-sampling.md), is
 usually satisfied for moderate samples even when the raw data is not normal.
 
+### Checking spread and shape with a test
+
+Two tests are often run before a comparison of means. `levene_test` asks
+whether the groups have the same spread, and `shapiro_wilk` whether one sample
+could have come from a normal distribution. Here they are on the three plant
+groups:
+
+```bio
+let by_group = [pick("ctrl"), pick("trt1"), pick("trt2")]
+let spread = levene_test(by_group)
+println("Levene  F " + str(round(spread.statistic, 3)) + "  p " + str(round(spread.p_value, 3)))
+let shape = shapiro_wilk(by_group[0])
+println("Shapiro-Wilk, controls  W " + str(round(shape.statistic, 3)) + "  p " + str(round(shape.p_value, 3)))
+```
+
+```text
+Levene  F 1.119  p 0.341
+Shapiro-Wilk, controls  W 0.957  p 0.747
+```
+
+Read both with care. A large p-value does not show that the spreads are equal
+or the data normal: with ten plants a group, these tests miss all but gross
+departures, and with thousands they flag differences too small to matter. They
+are a second opinion on what the plot already shows, and choosing the main
+test by their result makes its own p-value harder to interpret. Deciding in
+advance to use Welch's test avoids the question for spread.
+
 ### Equal variances, and BioLang's t-test
 
 The classic (Student) t-test additionally assumes both groups have the same

@@ -396,6 +396,30 @@ paired version, and it looks only at the disagreements: the cases that changed
 one way against the cases that changed the other. The agreements carry no
 information about change.
 
+In a survey, 1,600 people were asked twice, a month apart, whether they
+approved of the president. 794 approved both times and 570 disapproved both
+times. 150 changed from approve to disapprove and 86 the other way.
+
+```bio
+# Rows: first survey (approve, disapprove). Columns: second survey.
+let change = mcnemar_test([[794, 150], [86, 570]])
+println("changed their answer  " + str(change.discordant))
+println("chi-square            " + str(round(change.statistic, 2)))
+println("p-value               " + str(round(change.p_value, 6)))
+```
+
+```text
+changed their answer  236
+chi-square            16.82
+p-value               0.000041
+```
+
+Only the 236 who changed enter the calculation. If opinion had not shifted,
+they would split about evenly; 150 against 86 is too lopsided for that. A
+chi-square test on the same four counts would instead ask whether the two
+answers are associated, and of course they are: most people said the same
+thing twice.
+
 ## What to remember
 
 - `float()` your counts before dividing, or every proportion is zero.
